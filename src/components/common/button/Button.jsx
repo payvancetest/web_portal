@@ -1,6 +1,7 @@
 import React from "react";
 import "./Button.css";
 
+// reusable button component
 const Button = ({ text, onClick, type = "button", variant = "primary" }) => {
   return (
     <button

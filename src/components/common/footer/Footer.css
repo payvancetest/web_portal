@@ -1,0 +1,18 @@
+/* ===============================
+   Footer Styling
+   =============================== */
+.footer {
+  width: 100%;
+  color: #b0b7c3;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* ===============================
+    Added media queries for responsive design
+    Tablet & Small Desktop View
+   =============================== */
+@media (max-width: 600px) {
+  .footer { font-size: 12px; }
+}

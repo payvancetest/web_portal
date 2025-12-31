@@ -4,6 +4,4 @@ body {
   line-height: 1.5;
   font-weight: 400;
   min-height: 100vh;
-  display: flex;
-  place-items: center;
 }
