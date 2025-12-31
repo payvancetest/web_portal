@@ -1,10 +1,17 @@
 import './App.css'
 
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import SignIn from './pages/auth/login/signin/SignIn.jsx'
+
 function App() {
   return (
-    <div className="welcome-container">
-      <h1>Welcome!</h1>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/signin" element={<SignIn />} />
+        <Route path="/" element={<Navigate to="/signin" replace />} />
+        <Route path="*" element={<Navigate to="/signin" replace />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 

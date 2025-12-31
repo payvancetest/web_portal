@@ -1,0 +1,19 @@
+.signin-wrapper {
+  min-height: 100vh;
+  background: #f2f5f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.signin-options {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+.forgot {
+  color: #ff512f;
+  cursor: pointer;
+}

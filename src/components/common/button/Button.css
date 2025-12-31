@@ -1,0 +1,19 @@
+.btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-primary {
+  background: #ff512f;
+  border: none;
+  color: #fff;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+}
