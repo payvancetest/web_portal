@@ -1,0 +1,123 @@
+import React, { useState, useRef, useEffect } from 'react';
+import './SuperAdminSidebar.css';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+
+const SuperAdminSidebar = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [openMenu, setOpenMenu] = useState(false);
+  const menuRef = useRef(null);
+
+  // Close menu on outside click
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setOpenMenu(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const menuItems = [
+    { path: '/dashboard', icon: '📊', label: 'Dashboard' },
+    { path: '/subscriptionplan', icon: '👥', label: 'Add Subscription Plan Card' },
+    { path: '/addons', icon: '📈', label: 'AddOns' },
+    { path: '/vendordiscount', icon: '💬', label: 'Vendor Discount' },
+    { path: '/offermanagement', icon: '⚙️', label: 'Offfer Management' },
+    { path: '/referralconfiguration', icon: '⚙️', label: 'Referral Configuration' },
+  ];
+
+  return (
+    <aside className="superadmin-sidebar">
+      {/* Header */}
+      <div className="sidebar-header">
+        <span className="logo">Finalyst</span>
+        <span className="subtitle">Super Admin</span>
+      </div>
+
+      {/* Navigation */}
+      <nav className="sidebar-nav">
+        <ul>
+          {menuItems.map((item) => (
+            <li
+              key={item.path}
+              className={location.pathname === item.path ? 'active' : ''}
+            >
+              <Link to={item.path}>
+                <span className="icon">{item.icon}</span>
+                <span className="label">{item.label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {/* Footer */}
+      <div className="sidebar-footer" ref={menuRef}>
+        <div
+          className="user-profile"
+          onClick={() => setOpenMenu((prev) => !prev)}
+        >
+          <span className="avatar">SL</span>
+          <div className="user-info">
+            <span className="username">samidha lahane</span>
+            <span className="role">@samidhal0912</span>
+          </div>
+        </div>
+
+        {/* Dropdown */}
+{openMenu && (
+  <div className="profile-dropdown">
+    <Link
+      to="/upgrade-plan"
+      className="dropdown-item"
+      onClick={() => setOpenMenu(false)}
+    >
+      ⭐ Upgrade plan
+    </Link>
+
+    <Link
+      to="/personalization"
+      className="dropdown-item"
+      onClick={() => setOpenMenu(false)}
+    >
+      🎨 Personalization
+    </Link>
+
+    <Link
+      to="/settings"
+      className="dropdown-item"
+      onClick={() => setOpenMenu(false)}
+    >
+      ⚙️ Settings
+    </Link>
+
+    <div className="dropdown-divider" />
+
+    <Link
+      to="/help"
+      className="dropdown-item"
+      onClick={() => setOpenMenu(false)}
+    >
+      ❓ Help
+    </Link>
+
+    <button
+      className="dropdown-item logout"
+      onClick={() => {
+        setOpenMenu(false);
+        navigate('/signin');
+      }}
+    >
+      ↩ Log out
+    </button>
+  </div>
+)}
+
+      </div>
+    </aside>
+  );
+};
+
+export default SuperAdminSidebar;

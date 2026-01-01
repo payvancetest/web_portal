@@ -1,0 +1,86 @@
+/* Root navbar */
+.app-navbar {
+  position: fixed;
+  top: 0;
+  left: 260px; /* width of sidebar */
+  right: 0;
+  height: 56px;
+  background: #ffffff;
+  border-bottom: 1px solid #e6eaf0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  z-index: 900;
+}
+
+/* Left */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #212529;
+}
+
+/* Right */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Theme button container */
+.theme-button-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* New button (SignIn page style) */
+.navbar-btn {
+  background: #ffffff;
+  border: 1px solid #e6eaf0;
+  color: #212529;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.navbar-btn:hover {
+  background: #F8F9FA;
+}
+
+/* Avatar */
+.navbar-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e6eaf0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: #212529;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.navbar-avatar:hover {
+  background: #F8F9FA;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .app-navbar {
+    left: 0;
+  }
+}

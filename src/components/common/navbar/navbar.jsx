@@ -1,0 +1,64 @@
+// src/components/common/navbar/Navbar.jsx
+import React, { useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import ThemeDropdown from '../themedropdown/ThemeDropdown';
+import './Navbar.css';
+
+const Navbar = () => {
+  const location = useLocation();
+  const [isThemeDropdownOpen, setIsThemeDropdownOpen] = useState(false);
+  
+  // Determine page title and menu items based on current path
+  const getPageConfig = () => {
+    if (location.pathname === '/subscriptionplan') {
+      return {
+        title: 'Subscription Plans',
+        menuItems: ['Add Plan', 'Import', 'Export']
+      };
+    }
+    return {
+      title: 'Dashboard',
+      menuItems: ['New']
+    };
+  };
+
+  const { title, menuItems } = getPageConfig();
+
+  const handleThemeChange = (theme) => {
+    console.log('Theme changed to:', theme);
+    // Here you can implement actual theme switching logic
+  };
+
+  return (
+    <header className="app-navbar">
+      {/* Left section */}
+      <div className="navbar-left">
+        <span className="navbar-title">{title}</span>
+        {menuItems.map((item, index) => (
+          <button key={index} className="navbar-btn">
+            {item}
+          </button>
+        ))}
+      </div>
+
+      {/* Right section */}
+      <div className="navbar-right">
+        <div className="theme-button-container">
+          <button 
+            className="navbar-btn theme-btn"
+            onClick={() => setIsThemeDropdownOpen(!isThemeDropdownOpen)}
+          >
+            🌙
+          </button>
+          <ThemeDropdown 
+            isOpen={isThemeDropdownOpen}
+            onClose={() => setIsThemeDropdownOpen(false)}
+            onThemeChange={handleThemeChange}
+          />
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export default Navbar;

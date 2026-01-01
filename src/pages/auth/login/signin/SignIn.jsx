@@ -6,6 +6,9 @@ import Button from "../../../../components/common/button/Button.jsx";
 import Checkbox from "../../../../components/common/checkbox/Checkbox.jsx";
 import Footer from "../../../../components/common/footer/Footer.jsx";
 
+// React Router components forrouting
+import { useNavigate } from 'react-router-dom';
+
 // Page-specific styles
 import "./SignIn.css";
 
@@ -20,8 +23,12 @@ const SignIn = () => {
   // State to manage "Remember me" checkbox
   const [remember, setRemember] = useState(false);
 
-  // handle click for login - will be implemented with API call later
+  // React Router navigation hook
+  const navigate = useNavigate();
+
+  // handle click for login which navigate to the dashboard
   const handleLogin = () => {
+     navigate('/dashboard');
   };
 
   // Sliding interaction: controls whether Sign Up panel is shown
