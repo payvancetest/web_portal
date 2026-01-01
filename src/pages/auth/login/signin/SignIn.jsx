@@ -75,7 +75,7 @@ const SignIn = () => {
         
         {/* login button */}
           <div className="signin-submit">
-            <Button text="LOG IN" onClick={handleLogin} />
+            <Button text="Sign In" onClick={handleLogin} />
           </div>
 
         {/* footer */}
@@ -92,7 +92,7 @@ const SignIn = () => {
               <h2>Hey There!</h2>
               <p>Begin Your Journey With Creating an Account with us.</p>
               <div className="signin-right-action">
-                <Button text="Register" variant="outline" onClick={handleRegister} />
+                <Button text="Create Account" variant="outline" onClick={handleRegister} />
               </div>
             </>
           ) : (
