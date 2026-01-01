@@ -9,11 +9,14 @@ import Footer from "../../../../components/common/footer/Footer.jsx";
 // Page-specific styles
 import "./SignIn.css";
 
+
 const SignIn = () => {
   // State to store user email input
   const [email, setEmail] = useState("");
-  // State to store user password input
   const [password, setPassword] = useState("");
+  const [mobileNumber, setMobileNumber] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [rememberMe, setRememberMe] = useState(false);
   // State to manage "Remember me" checkbox
   const [remember, setRemember] = useState(false);
 
@@ -21,19 +24,28 @@ const SignIn = () => {
   const handleLogin = () => {
   };
 
-  // handle register button click - will be implemented later
+  // Sliding interaction: controls whether Sign Up panel is shown
+  const [showRegister, setShowRegister] = useState(false);
+
+  // handle register button click: trigger sliding animation
   const handleRegister = () => {
+    setShowRegister(true);
   };
+  const handleBackToSignIn = () => setShowRegister(false);
   
 
   return (
     <div className="signin-wrapper">
 
       {/* main container for sign in form */}
-      <div className="signin-card">
+      <div className={`signin-card ${showRegister ? 'register-active' : ''}`}>
         {/* left side - form fields */}
         <div className="signin-left">
-          <h2>Sign In</h2>
+          <div className="welcome-header">
+            <h2>Welcome Back!</h2>
+            <div className="gradient-line"></div>
+          </div>
+          <p>Sign in to continue to your account</p>
         
         {/* email input field */}
           <InputField
@@ -66,38 +78,89 @@ const SignIn = () => {
             <Button text="LOG IN" onClick={handleLogin} />
           </div>
 
-        {/* added line for other logins */}
-          <div className="signin-divider">
-            <span className="line"></span>
-            <span className="or-text">Use Your Other Existing Account</span>
-            <span className="line"></span>
-          </div>
-
-        {/* social login buttons */}
-          <div className="signin-socials" aria-label="social sign in options">
-            <button type="button" className="social-btn" aria-label="Facebook">f</button>
-            <button type="button" className="social-btn" aria-label="Twitter">t</button>
-            <button type="button" className="social-btn" aria-label="GitHub">{`{}`}</button>
-            <button type="button" className="social-btn" aria-label="LinkedIn">in</button>
-          </div>
-
         {/* footer */}
           <Footer>PayVance Innovations Private Limited © 2025</Footer>
         </div>
         
-        {/* right side - welcome message */}
+        {/* right side - welcome (slides left on register) */}
         <div className="signin-right">
           <div className="signin-right-icon" aria-hidden="true"></div>
-          <h2>Welcome</h2>
-          <p>Enter your personal details and start your journey</p>
-        
-        {/* Register button for the new user*/}
-          <div className="signin-right-action">
-            <Button text="Register" variant="outline" onClick={handleRegister} />
+          {/* on click of register button, show register panel */}
+          {!showRegister ? (
+            <>
+            {/* sign in form */}
+              <h2>Hey There!</h2>
+              <p>Begin Your Journey With Creating an Account with us.</p>
+              <div className="signin-right-action">
+                <Button text="Register" variant="outline" onClick={handleRegister} />
+              </div>
+            </>
+          ) : (
+            <>
+            {/* sign up form */}
+              <h2>Welcome Back!</h2>
+              <p>Already have an account? Sign in to continue.</p>
+              <div className="signin-right-action">
+                <Button text="Sign In" variant="outline" onClick={handleBackToSignIn} />
+              </div>
+            </>
+          )}
+        </div> {/* signin-right end */}
+
+        {/* Sign Up panel (appears on the right when register is active) */}
+        <div className="signup-panel">
+          {/* signup inner container */}
+          <div className="signup-inner">
+            {/* welcome header */}
+            <div className="welcome-header">
+              <h2>Create Account</h2>
+              <div className="gradient-line"></div>
+              <p>Sign up to continue to your account</p>
+            </div>
+            {/* welcome header div end */}
+            {/* reuable input field component */}
+            <InputField 
+              label="Full Name" 
+              type="text" 
+              value={fullName} 
+              onChange={(e) => setFullName(e.target.value)} 
+              placeholder="Enter your full name"
+            />
+            <InputField 
+              label="Mobile Number" 
+              type="tel" 
+              value={mobileNumber} 
+              onChange={(e) => setMobileNumber(e.target.value)}
+              placeholder="Enter your mobile number"
+            />
+            <InputField 
+              label="Email" 
+              type="email" 
+              value={email} 
+              onChange={(e) => setEmail(e.target.value)} 
+              placeholder="Enter your email"
+            />
+            <InputField label="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <div className="signin-divider">
+            <span className="line"></span>
+            <span className="or-text">Create Account and Start Your Journey</span>
+            <span className="line"></span>
           </div>
+            
+            <div className="signin-submit">
+              <Button text="Create Account" onClick={() => { /* hook signup later */ }} />
+            </div>
+            <div className="signup-back">
+              <button type="button" className="forgot" onClick={handleBackToSignIn}>Back to Sign In</button>
+              <Footer>PayVance Innovations Private Limited © 2025</Footer>  
+            </div>
+          </div>
+          {/* signup inner container end */}
         </div>
-      </div>
+        {/* signup panel end */}
+      </div> {/* signin card end */}
     </div>
+    // signin wrapper end
   );
 };
 

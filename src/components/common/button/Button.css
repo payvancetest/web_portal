@@ -9,17 +9,19 @@
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Primary  color */
+/* Primary button with gradient */
 .btn-primary {
-  background: #3B5BDB; 
+  background: linear-gradient(90deg, #7E56E4 0%, #9F52D0 50%, #BF4FBB 100%);
   border: none;
   color: #fff;
 }
 
 /* Hover effect for primary button */
 .btn-primary:hover {
-  background: #2B3A8F; /* darker hover */
+  box-shadow: 0 6px 20px rgba(126, 86, 228, 0.35);
+  background: linear-gradient(90deg, #8E66E8 0%, #AF62DC 50%, #CF5FC7 100%);
 }
+
 
 /* Outline Button 
   Transparent background

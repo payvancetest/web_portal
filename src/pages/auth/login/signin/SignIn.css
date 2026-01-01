@@ -22,24 +22,56 @@
   border-radius: 16px;
   box-shadow: 0 10px 30px rgba(31, 45, 61, 0.12);
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr; /* 50/50 split between left and right panels */
   overflow: hidden;
+  position: relative; /* enable absolute children for sliding panels */
 }
 
 /* ===============================
    Left Panel (Sign In Form)
    =============================== */
 .signin-left {
-  padding: 40px 48px;
+  padding: 100px 48px;
   background: #F8F9FA; /* left panel background */
   color: #212529; /* left panel text */
+  position: relative;
+  z-index: 1; /* ensure left content stays above base */
 }
-/* Left panel heading */
-.signin-left h2 {
-  margin: 0 0 18px;
+/* Welcome header section */
+.welcome-header {
+  margin-bottom: 12px;
+}
+.welcome-header p {
+  color: #6B7280;
+  margin: 0 0 24px;
+  font-size: 12px;
+}
+
+/* Panel headings with gradient text */
+.signin-left h2,
+.signup-inner h2 {
+  margin: 0 0 8px 0;
   font-size: 32px;
   line-height: 1.2;
-  color: #212529; /* dark gray heading on left */
+  background: linear-gradient(90deg, #7E56E4 0%, #9F52D0 50%, #BF4FBB 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+}
+
+/* Gradient line */
+.welcome-header .gradient-line {
+  height: 2px;
+  width: 80px;
+  background: linear-gradient(90deg, #7E56E4 0%, #9F52D0 50%, #BF4FBB 100%);
+
+}
+
+.signin-left p {
+  color: #6B7280;
+  margin: 0 0 24px;
+  font-size: 12px;
 }
 /* ===============================
    Remember Me & Forgot Password
@@ -53,16 +85,18 @@
 
 /* Forgot password link */
 .forgot {
-  color: #364FC7; 
+  color: #7E56E4; 
   cursor: pointer;
   background: transparent;
   border: none;
   padding: 0;
   font: inherit;
+  transition: color 0.2s ease;
 }
 
 /* Hover effect for link */
 .forgot:hover {
+  color: #9F52D0;
   text-decoration: underline;
 }
 /* focus state */
@@ -127,15 +161,49 @@
    Right Panel (Welcome Section)
    =============================== */
 .signin-right {
-  position: relative;
-  padding: 48px;
-  background: linear-gradient(135deg, #3B5BDB, #364FC7, #2B3A8F); /* primary gradient */
+  position: absolute; /* float over the card to allow sliding */
+  top: 0;
+  right: 0;
+  width: 41%;
+  height: 87%;
+  padding: 40px;
+
+background: linear-gradient(
+  135deg,
+  #6F5AE8 0%,     /* strong soft purple (top-left) */
+  #8B63E6 40%,    /* smooth mid purple */
+  #c565c1 100%    /* soft light pink (bottom-right) */
+);
+
+  
   color: #ffffff; /* right panel text */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  gap: 12px;
+  transition: transform 0.5s ease;
+  z-index: 2; /* above left by default */
 }
+
+/* Sign Up panel initially hidden off canvas to the right */
+.signup-panel {
+  /* part of the grid flow (right column); visible by default */
+  position: relative;
+  background: #F8F9FA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  z-index: 1;
+}
+
+.signup-inner { width: 100%; max-width: 320px; margin-top: 0px;}
+.signup-back { margin-top: 10px; text-align: center; }
+
+/* When register is active: slide gradient left, reveal signup panel */
+.register-active .signin-right { transform: translateX(-100%); }
 
 .signin-right h2 {
   margin: 8px 0 8px;
@@ -153,7 +221,7 @@
   line-height: 1;
 }
 
-.signin-right-action { width: 180px; }
+.signin-right-action { width: 180px; margin: 8px auto 0; }
 
 /* ===============================
     Added media queries for responsive design
@@ -163,7 +231,7 @@
 @media (max-width: 900px) {
   .signin-card {
     width: min(100%, 680px);
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     margin: 20px;
   }
 
@@ -171,15 +239,35 @@
     padding: 28px 24px;
   }
 
+  /* On small screens, avoid overlay: stack panels and toggle visibility */
   .signin-right {
+    position: static;
+    width:50%;
+    height: auto;
     padding: 28px 24px 36px;
     text-align: center;
+    transform: none !important;
+    z-index: auto;
   }
 
   .signin-right h2 { font-size: 28px; }
   .signin-left h2 { font-size: 28px; }
 
   .signin-right-action { width: 100%; }
+
+  .signup-panel {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 24px;
+    transform: none;
+    opacity: 1;
+    display: none; /* hidden by default on small screens */
+  }
+  .signup-inner { max-width: none; }
+  /* Show signup, hide gradient when active on small screens */
+  .register-active .signin-right { display: none; }
+  .register-active .signup-panel { display: block; }
 }
 
 @media (max-width: 600px) {
