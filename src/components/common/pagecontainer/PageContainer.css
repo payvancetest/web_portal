@@ -1,8 +1,8 @@
 /* In src/components/common/pagecontainer/PageContainer.css */
 .page-container {
   padding: 2rem;
-  height: calc(100vh - 4rem); /* Subtract padding */
-  background-color: #f8f9fa;
+  height: 100%; /* Subtract padding */
+  background-color: var(--bg-secondary);
   box-sizing: border-box; /* Include padding in height calculation */
 
 }

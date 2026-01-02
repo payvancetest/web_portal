@@ -11,15 +11,15 @@
 
 /* Primary button with gradient */
 .btn-primary {
-  background: linear-gradient(90deg, #7E56E4 0%, #9F52D0 50%, #BF4FBB 100%);
+  background: var(--gradient-primary);
   border: none;
-  color: #fff;
+  color: var(--text-inverse);
 }
 
 /* Hover effect for primary button */
 .btn-primary:hover {
-  box-shadow: 0 6px 20px rgba(126, 86, 228, 0.35);
-  background: linear-gradient(90deg, #8E66E8 0%, #AF62DC 50%, #CF5FC7 100%);
+  box-shadow: var(--shadow-md);
+  background: var(--gradient-primary);
 }
 
 
@@ -29,18 +29,18 @@
   Used for secondary actions */
 .btn-outline {
   background: transparent;
-  border: 2px solid #fff;
-  color: #fff;
+  border: 2px solid var(--text-inverse);
+  color: var(--text-inverse);
 }
 
 .btn-outline:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: #fff;
-  color: #fff;
+  background: var(--bg-overlay);
+  border-color: var(--text-inverse);
+  color: var(--text-inverse);
 }
 
 .btn-outline:focus-visible {
-  outline: 2px solid rgba(59, 91, 219, 0.35);
+  outline: 2px solid var(--border-focus);
   outline-offset: 2px;
 }
 
