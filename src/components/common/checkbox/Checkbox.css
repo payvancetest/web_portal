@@ -10,7 +10,7 @@
   cursor: pointer;
   user-select: none;
   font-size: 14px;
-  color: #333;
+  color: var(--text-primary);
 }
 
 /* Disabled state styling */
@@ -28,19 +28,19 @@
 .checkbox-box {
   width: 18px;
   height: 18px;
-  border: 1.5px solid #c8ced6;
+  border: 1.5px solid var(--border-primary);
   border-radius: 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #fff;
+  background: var(--bg-primary);
   transition: all 0.15s ease-in-out;
 }
 
 /* Checked state background and border */
 .checkbox-input:checked + .checkbox-box {
-  background: #3B5BDB;
-  border-color: #3B5BDB;
+  background: var(--purple-500);
+  border-color: var(--purple-500);
 }
 
 /* Checkmark icon shown when checkbox is checked */
@@ -51,7 +51,7 @@
   display: block;
   /* used only to display an SVG checkmark */
   mask: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\"><path fill=\"%23fff\" d=\"M6.173 12.414L2.464 8.707l1.414-1.414 2.295 2.294 5.657-5.657 1.414 1.414-7.07 7.07z\"/></svg>') center / contain no-repeat;
-  background: #fff;
+  background: var(--bg-primary);
 }
 
 /* ===============================

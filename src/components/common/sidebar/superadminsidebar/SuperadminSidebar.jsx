@@ -73,49 +73,49 @@ const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
         </div>
 
         {/* Dropdown */}
-{openMenu && (
-  <div className="profile-dropdown">
-    <Link
-      to="/upgrade-plan"
-      className="dropdown-item"
-      onClick={() => setOpenMenu(false)}
-    >
-      <i className="bi bi-star"></i> Upgrade plan
-    </Link>
+          {openMenu && (
+            <div className="profile-dropdown">
+              <Link
+                to="/upgrade-plan"
+                className="dropdown-item"
+                onClick={() => setOpenMenu(false)}
+              >
+                <i className="bi bi-star"></i> Upgrade plan
+              </Link>
 
-    <Link
-      to="/personalization"
-      className="dropdown-item"
-      onClick={() => setOpenMenu(false)}
-    >
-      <i className="bi bi-palette"></i> Personalization
-    </Link>
+              <Link
+                to="/personalization"
+                className="dropdown-item"
+                onClick={() => setOpenMenu(false)}
+              >
+                <i className="bi bi-palette"></i> Personalization
+              </Link>
 
-    <Link
-      to="/settings"
-      className="dropdown-item"
-      onClick={() => setOpenMenu(false)}
-    >
-      <i className="bi bi-gear"></i> Settings
-    </Link>
+              <Link
+                to="/settings"
+                className="dropdown-item"
+                onClick={() => setOpenMenu(false)}
+              >
+                <i className="bi bi-gear"></i> Settings
+              </Link>
 
-    <div className="dropdown-divider" />
+              <div className="dropdown-divider" />
 
-    <Link
-      to="/help"
-      className="dropdown-item"
-      onClick={() => setOpenMenu(false)}
-    >
-      <i className="bi bi-question-circle"></i> Help
-    </Link>
+              <Link
+                to="/help"
+                className="dropdown-item"
+                onClick={() => setOpenMenu(false)}
+              >
+                <i className="bi bi-question-circle"></i> Help
+              </Link>
 
-    <button
-      className="dropdown-item logout"
-      onClick={() => {
-        setOpenMenu(false);
-        navigate('/signin');
-      }}
-    >
+              <button
+                className="dropdown-item logout"
+                onClick={() => {
+                  setOpenMenu(false);
+                  navigate('/signin');
+                }}
+              >
       <i className="bi bi-box-arrow-right"></i> Log out  
     </button>
   </div>

@@ -28,8 +28,6 @@
 @media (max-width: 768px) {
   .main-screen-container {
     height: 100vh;
-    margin-left: 0;
-    width: 100%;
   }
   
   .main-screen-container.with-navbar {
@@ -54,8 +52,7 @@
 
 .main-screen-container > .main-content {
   flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
+
 }
 
 /* Scrollbar styling */
@@ -64,14 +61,14 @@
 }
 
 .main-screen-container > .main-content::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--bg-secondary);
 }
 
 .main-screen-container > .main-content::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
+  background: var(--text-tertiary);
   border-radius: 3px;
 }
 
 .main-screen-container > .main-content::-webkit-scrollbar-thumb:hover {
-  background: #a8a8a8;
+  background: var(--text-secondary);
 }
