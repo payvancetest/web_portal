@@ -1,0 +1,301 @@
+/* Root Sidebar */
+.superadmin-sidebar {
+  width: 260px;
+  height: 100vh;
+  background-color: #ffffff;
+  color: #212529;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  border-right: 1px solid #e6eaf0;
+  z-index: 1000;
+  transition: width 0.3s ease;
+}
+
+/* Header */
+.sidebar-header {
+  padding: 15px 18px;
+  border-bottom: 1px solid #e6eaf0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.collapse-btn {
+  background: none;
+  border: none;
+  color: #6B7280;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.collapse-btn:hover {
+  background: #F8F9FA;
+  color: #212529;
+}
+
+.collapse-btn i {
+  font-size: 16px;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 600;
+  color: #212529;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #6B7280;
+  margin-top: 4px;
+}
+
+/* Navigation */
+.sidebar-nav {
+  flex: 1;
+  padding: 12px 8px;
+  overflow-y: auto;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Item */
+.sidebar-nav li {
+  margin-bottom: 4px;
+  border-radius: 8px;
+  position: relative;
+}
+
+/* Active indicator (SignIn page style) */
+.sidebar-nav li.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background-color: #7E56E4;
+  border-radius: 2px;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 18px;
+  text-decoration: none;
+  color: #6B7280;
+  border-radius: 8px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-nav a:hover {
+  background-color: #F8F9FA;
+  color: #212529;
+}
+
+.sidebar-nav li.active a {
+  background-color: #F8F9FA;
+  color: #7E56E4;
+}
+
+/* Icons & labels */
+.icon {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Footer */
+.sidebar-footer {
+  padding: 14px;
+  border-top: 1px solid #e6eaf0;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.user-profile:hover {
+  background-color: #F8F9FA;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #F8F9FA;
+  border: 1px solid #e6eaf0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #212529;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.username {
+  font-size: 14px;
+  font-weight: 500;
+  color: #212529;
+}
+
+.role {
+  font-size: 12px;
+  color: #6B7280;
+}
+
+/* Footer dropdown */
+.profile-dropdown {
+  position: absolute;
+  bottom: 72px;
+  left: 14px;
+  width: 220px;
+  background: #ffffff;
+  border: 1px solid #e6eaf0;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(31, 45, 61, 0.12);
+  padding: 8px;
+  animation: fadeUp 0.15s ease-out;
+  z-index: 2000;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-item {
+  width: 100%;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  color: #212529;
+  text-align: left;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.15s ease;
+}
+
+.dropdown-item:hover {
+  background: #F8F9FA;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #e6eaf0;
+  margin: 6px 0;
+}
+
+.dropdown-item.logout {
+  color: #dc3545;
+}
+
+.dropdown-item.logout:hover {
+  background: rgba(220, 53, 69, 0.1);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .superadmin-sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .superadmin-sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+/* Collapsed State */
+.superadmin-sidebar.collapsed {
+  width: 60px;
+}
+
+.superadmin-sidebar.collapsed .header-content {
+  display: none;
+}
+
+.superadmin-sidebar.collapsed .logo,
+.superadmin-sidebar.collapsed .subtitle {
+  display: none;
+}
+
+.superadmin-sidebar.collapsed .collapse-btn {
+  margin: 0 auto;
+}
+
+.superadmin-sidebar.collapsed .label {
+  display: none;
+}
+
+.superadmin-sidebar.collapsed .sidebar-nav a {
+  justify-content: center;
+  padding: 10px 14px;
+}
+
+.superadmin-sidebar.collapsed .sidebar-nav li.active::before {
+  display: none;
+}
+
+.superadmin-sidebar.collapsed .user-profile {
+  justify-content: center;
+  padding: 10px;
+}
+
+.superadmin-sidebar.collapsed .user-info {
+  display: none;
+}
+
+.superadmin-sidebar.collapsed .avatar {
+  margin: 0 auto;
+}
+
+.profile-dropdown .dropdown-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  color: #212529;
+  text-decoration: none; /* important for Link */
+  text-align: left;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}

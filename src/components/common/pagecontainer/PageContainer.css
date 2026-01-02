@@ -1,0 +1,15 @@
+/* In src/components/common/pagecontainer/PageContainer.css */
+.page-container {
+  padding: 2rem;
+  height: calc(100vh - 4rem); /* Subtract padding */
+  background-color: #f8f9fa;
+  box-sizing: border-box; /* Include padding in height calculation */
+
+}
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Add any additional styles you want for the container */
