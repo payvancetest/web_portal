@@ -4,13 +4,13 @@
   top: 100%;
   right: 0;
   margin-top: 8px;
-  background: #ffffff;
-  border: 1px solid #e6eaf0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
   border-radius: 8px;
   padding: 8px;
   min-width: 140px;
   z-index: 1000;
-  box-shadow: 0 10px 30px rgba(31, 45, 61, 0.12);
+  box-shadow: var(--shadow-lg);
 }
 
 /* Theme Options */
@@ -21,7 +21,7 @@
   padding: 10px 12px;
   background: none;
   border: none;
-  color: #212529;
+  color: var(--text-primary);
   text-align: left;
   border-radius: 6px;
   cursor: pointer;
@@ -31,7 +31,7 @@
 }
 
 .theme-option:hover {
-  background: #F8F9FA;
+  background: var(--bg-secondary);
 }
 
 .theme-icon {

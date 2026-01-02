@@ -2,11 +2,13 @@
 import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import ThemeDropdown from '../themedropdown/ThemeDropdown';
+import { useTheme } from '../../../context/ThemeContext';
 import './Navbar.css';
 
 const Navbar = ({ isSidebarCollapsed }) => {
   const location = useLocation();
   const [isThemeDropdownOpen, setIsThemeDropdownOpen] = useState(false);
+  const { theme, setTheme } = useTheme();
   
   // Determine page title and menu items based on current path
   const getPageConfig = () => {
@@ -24,9 +26,10 @@ const Navbar = ({ isSidebarCollapsed }) => {
 
   const { title, menuItems } = getPageConfig();
 
-  const handleThemeChange = (theme) => {
-    console.log('Theme changed to:', theme);
-    // Here you can implement actual theme switching logic
+  const handleThemeChange = (selectedTheme) => {
+    console.log('Theme changed to:', selectedTheme);
+    // Set the theme using ThemeContext
+    setTheme(selectedTheme);
   };
 
   return (

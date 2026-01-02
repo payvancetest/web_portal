@@ -3,7 +3,7 @@
    =============================== */
 .footer {
   width: 100%;
-  color: #b0b7c3;
+  color: var(--text-quaternary);
   font-size: 12px;
   text-align: center;
   margin-top: 8px;
