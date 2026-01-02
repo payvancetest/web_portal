@@ -1,4 +1,7 @@
 import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { login } from "../../../../redux/slices/authSlice";
+import { authServices } from "../../../../services/apiService";
 
 // Common reusable UI components
 import InputField from "../../../../components/common/input/InputField.jsx";
@@ -23,14 +26,29 @@ const SignIn = () => {
   // State to manage "Remember me" checkbox
   const [remember, setRemember] = useState(false);
   const [type, setType] = useState("");
+  const dispatch = useDispatch();
+  const { loading, error } = useSelector((state) => state.auth);
+
 
   // React Router navigation hook
   const navigate = useNavigate();
 
-  // handle click for login which navigate to the dashboard
-  const handleLogin = () => {
-     navigate('/dashboard');
-  };
+  const handleLogin = async () => {
+  if (!email || !password) return;
+
+  try {
+   
+
+    const response = await authServices.login(email, password); // <-- call service
+    
+    // redirect if needed
+    // navigate(response.data.redirectUrl || "/dashboard");
+  } catch (err) {
+    console.error("Login failed:", err);
+  }
+};
+
+
 
   // Sliding interaction: controls whether Sign Up panel is shown
   const [showRegister, setShowRegister] = useState(false);
