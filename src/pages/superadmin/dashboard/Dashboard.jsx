@@ -1,14 +1,21 @@
 
 import React from 'react';
+// PageContainer: common wrapper
 import PageContainer from '../../../components/common/pagecontainer/PageContainer';
+// SuperAdminLayout: layout component
 import SuperAdminLayout from '../../../layouts/SuperAdminLayout';
+// Theme CSS
 import '../../../theme/LightTheme.css';
 import './Dashboard.css';
 
+// Dashboard component
 const Dashboard = () => {
   return (
+    // PageContainer: common wrapper
     <PageContainer>
+      {/* SuperAdminLayout: layout component */}
       <SuperAdminLayout>
+        {/* Dashboard content header*/}
         <div className="dashboard-content">
           <div className="dashboard-header">
             <h1 className="dashboard-title">Super Admin Dashboard</h1>
