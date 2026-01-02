@@ -22,9 +22,9 @@ const ThemeDropdown = ({ isOpen, onClose, onThemeChange }) => {
   }, [isOpen, onClose]);
 
   const themes = [
-    { name: 'Light', icon: '☀️', value: 'light' },
-    { name: 'Dark', icon: '🌙', value: 'dark' },
-    { name: 'Custom', icon: '🎨', value: 'custom' }
+    { name: 'Light', icon: <i className="bi bi-sun"></i>, value: 'light' },
+    { name: 'Dark', icon: <i className="bi bi-moon"></i>, value: 'dark' },
+    { name: 'Custom', icon: <i className="bi bi-palette"></i>, value: 'custom' }
   ];
 
   if (!isOpen) return null;

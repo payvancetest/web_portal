@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import './SuperAdminSidebar.css';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
-const SuperAdminSidebar = () => {
+const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const [openMenu, setOpenMenu] = useState(false);
@@ -20,20 +20,26 @@ const SuperAdminSidebar = () => {
   }, []);
 
   const menuItems = [
-    { path: '/dashboard', icon: '📊', label: 'Dashboard' },
-    { path: '/subscriptionplan', icon: '👥', label: 'Add Subscription Plan Card' },
-    { path: '/addons', icon: '📈', label: 'AddOns' },
-    { path: '/vendordiscount', icon: '💬', label: 'Vendor Discount' },
-    { path: '/offermanagement', icon: '⚙️', label: 'Offfer Management' },
-    { path: '/referralconfiguration', icon: '⚙️', label: 'Referral Configuration' },
+    { path: '/dashboard', icon: <i className="bi bi-house"></i>, label: 'Dashboard' },
+    { path: '/subscriptionplan', icon: <i className="bi bi-currency-dollar"></i>, label: 'Plans' },
+    { path: '/vendordiscount', icon: <i className="bi bi-percent"></i>, label: 'Discount and Offers' },
+    { path: '/offermanagement', icon: <i className="bi bi-check2"></i>, label: 'Approvals' },
+    { path: '/referralconfiguration', icon: <i className="bi bi-bar-chart"></i>, label: 'Audits' },
   ];
 
   return (
-    <aside className="superadmin-sidebar">
+    <aside className={`superadmin-sidebar ${isCollapsed ? 'collapsed' : ''}`}>
       {/* Header */}
       <div className="sidebar-header">
-        <span className="logo">Finalyst</span>
-        <span className="subtitle">Super Admin</span>
+        <div className="header-content">
+          <span className="logo">Finalyst</span>
+        </div>
+        <button 
+          className="collapse-btn"
+          onClick={() => setIsCollapsed(!isCollapsed)}
+        >
+          <i className={`bi ${isCollapsed ? 'bi-chevron-right' : 'bi-chevron-left'}`}></i>
+        </button>
       </div>
 
       {/* Navigation */}
@@ -74,7 +80,7 @@ const SuperAdminSidebar = () => {
       className="dropdown-item"
       onClick={() => setOpenMenu(false)}
     >
-      ⭐ Upgrade plan
+      <i className="bi bi-star"></i> Upgrade plan
     </Link>
 
     <Link
@@ -82,7 +88,7 @@ const SuperAdminSidebar = () => {
       className="dropdown-item"
       onClick={() => setOpenMenu(false)}
     >
-      🎨 Personalization
+      <i className="bi bi-palette"></i> Personalization
     </Link>
 
     <Link
@@ -90,7 +96,7 @@ const SuperAdminSidebar = () => {
       className="dropdown-item"
       onClick={() => setOpenMenu(false)}
     >
-      ⚙️ Settings
+      <i className="bi bi-gear"></i> Settings
     </Link>
 
     <div className="dropdown-divider" />
@@ -100,7 +106,7 @@ const SuperAdminSidebar = () => {
       className="dropdown-item"
       onClick={() => setOpenMenu(false)}
     >
-      ❓ Help
+      <i className="bi bi-question-circle"></i> Help
     </Link>
 
     <button
@@ -110,7 +116,7 @@ const SuperAdminSidebar = () => {
         navigate('/signin');
       }}
     >
-      ↩ Log out
+      <i className="bi bi-box-arrow-right"></i> Log out  
     </button>
   </div>
 )}

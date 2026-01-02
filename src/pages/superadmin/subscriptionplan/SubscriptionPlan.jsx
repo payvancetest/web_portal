@@ -9,7 +9,7 @@ const SubscriptionPlan = () => {
     
     <PageContainer>
       <SuperAdminLayout>
-        <div style={{ marginLeft: '250px', width: 'calc(100% - 250px)' }}>
+        <div >
           <h1>Subscription Plan</h1>
           <p>Welcome to your dashboard!</p>
         </div>

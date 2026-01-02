@@ -22,6 +22,7 @@ const SignIn = () => {
   const [rememberMe, setRememberMe] = useState(false);
   // State to manage "Remember me" checkbox
   const [remember, setRemember] = useState(false);
+  const [type, setType] = useState("");
 
   // React Router navigation hook
   const navigate = useNavigate();
@@ -148,6 +149,19 @@ const SignIn = () => {
               placeholder="Enter your email"
             />
             <InputField label="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <div className="form-group">
+              <label className="form-label"></label>
+              <select 
+                className="form-select"
+                value={type} 
+                onChange={(e) => setType(e.target.value)}
+              >
+                <option value="">Select Type</option>
+                <option value="ca">CA</option>
+                <option value="superadmin">Superadmin</option>
+                <option value="vendor">Vendor</option>
+              </select>
+            </div>
             <div className="signin-divider">
             <span className="line"></span>
             <span className="or-text">Create Account and Start Your Journey</span>

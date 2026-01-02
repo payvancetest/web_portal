@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom';
 import ThemeDropdown from '../themedropdown/ThemeDropdown';
 import './Navbar.css';
 
-const Navbar = () => {
+const Navbar = ({ isSidebarCollapsed }) => {
   const location = useLocation();
   const [isThemeDropdownOpen, setIsThemeDropdownOpen] = useState(false);
   
@@ -18,7 +18,7 @@ const Navbar = () => {
     }
     return {
       title: 'Dashboard',
-      menuItems: ['New']
+      menuItems:[]
     };
   };
 
@@ -30,10 +30,9 @@ const Navbar = () => {
   };
 
   return (
-    <header className="app-navbar">
+    <header className={`app-navbar ${isSidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
       {/* Left section */}
       <div className="navbar-left">
-        <span className="navbar-title">{title}</span>
         {menuItems.map((item, index) => (
           <button key={index} className="navbar-btn">
             {item}
@@ -48,7 +47,7 @@ const Navbar = () => {
             className="navbar-btn theme-btn"
             onClick={() => setIsThemeDropdownOpen(!isThemeDropdownOpen)}
           >
-            🌙
+            <i className="bi bi-moon"></i>
           </button>
           <ThemeDropdown 
             isOpen={isThemeDropdownOpen}

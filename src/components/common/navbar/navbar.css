@@ -12,6 +12,12 @@
   justify-content: space-between;
   padding: 0 16px;
   z-index: 900;
+  transition: left 0.3s ease;
+}
+
+/* Navbar when sidebar is collapsed */
+.app-navbar.sidebar-collapsed {
+  left: 60px; /* collapsed sidebar width */
 }
 
 /* Left */
