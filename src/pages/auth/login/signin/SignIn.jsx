@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 // Common reusable UI components
-import InputField from "../../../../components/common/input/InputField.jsx";
+import InputField from "../../../../components/common/inputfield/InputField.jsx";
 import Button from "../../../../components/common/button/Button.jsx";
 import Checkbox from "../../../../components/common/checkbox/Checkbox.jsx";
 import Footer from "../../../../components/common/footer/Footer.jsx";
@@ -61,6 +61,8 @@ const SignIn = () => {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            name="email"
+            validationType="EMAIL"
           />
         
         {/* password input field */}
@@ -69,6 +71,8 @@ const SignIn = () => {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            name="password"
+            validationType="EVERYTHING"
           />
         
         {/* remember me and forgot password */}
@@ -133,6 +137,8 @@ const SignIn = () => {
               value={fullName} 
               onChange={(e) => setFullName(e.target.value)} 
               placeholder="Enter your full name"
+              name="fullName"
+              validationType="NAME"
             />
             <InputField 
               label="Mobile Number" 
@@ -140,6 +146,8 @@ const SignIn = () => {
               value={mobileNumber} 
               onChange={(e) => setMobileNumber(e.target.value)}
               placeholder="Enter your mobile number"
+              name="mobileNumber"
+              validationType="MOBILE"
             />
             <InputField 
               label="Email" 
@@ -147,8 +155,17 @@ const SignIn = () => {
               value={email} 
               onChange={(e) => setEmail(e.target.value)} 
               placeholder="Enter your email"
+              name="signupEmail"
+              validationType="EMAIL"
             />
-            <InputField label="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <InputField 
+              label="Password" 
+              type="password" 
+              value={password} 
+              onChange={(e) => setPassword(e.target.value)}
+              name="signupPassword"
+              validationType="PASSWORD"
+            />
             <div className="form-group">
               <label className="form-label"></label>
               <select 
