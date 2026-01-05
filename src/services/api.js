@@ -3,6 +3,8 @@ export const API_ENDPOINTS = {
 
   AUTH: {
     LOGIN: "/api/auth/login",
+    ROLE: "/api/roles/dropdown",
+    SIGNUP: "/api/tenants/signup"
   },
 };
 

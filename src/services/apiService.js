@@ -30,13 +30,10 @@ api.interceptors.request.use(
 // API SERVICES
 // ======================================
 export const authServices = {
-  loginData: () => api.get(API_ENDPOINTS.AUTH.LOGIN_DATA),
   login: (email, password) =>
     api.post(API_ENDPOINTS.AUTH.LOGIN, {email, password }),
-};
-
-export const chatbotService = {
-  sendMessage: (data) => api.post(API_ENDPOINTS.CHATBOT.WEBHOOK, data),
+  getRoles: () => api.get(API_ENDPOINTS.AUTH.ROLE),
+  signup: (data) => api.post(API_ENDPOINTS.AUTH.SIGNUP, data),
 };
 
 // ======================================

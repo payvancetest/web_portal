@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { login } from "../../../../redux/slices/authSlice";
 import { authServices } from "../../../../services/apiService";
@@ -21,17 +21,31 @@ const SignIn = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");
+  const [roles, setRoles] = useState([]);
+  const [type, setType] = useState(""); // this will store `code`
   const [fullName, setFullName] = useState("");
+  const [organizationName, setOrganizationName] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
   // State to manage "Remember me" checkbox
   const [remember, setRemember] = useState(false);
-  const [type, setType] = useState("");
   const dispatch = useDispatch();
   const { loading, error } = useSelector((state) => state.auth);
 
 
   // React Router navigation hook
   const navigate = useNavigate();
+
+useEffect(() => {
+  const fetchRoles = async () => {
+    try {
+      const response = await authServices.getRoles();
+      setRoles(response?.data || []);
+    } catch (error) {
+      console.error("Failed to fetch roles:", error);
+    }
+  };
+  fetchRoles();
+}, []);
 
   const handleLogin = async () => {
   if (!email || !password) return;
@@ -42,12 +56,61 @@ const SignIn = () => {
     const response = await authServices.login(email, password); // <-- call service
     
     // redirect if needed
-    // navigate(response.data.redirectUrl || "/dashboard");
+    navigate(response.data.redirectUrl || "/dashboard");
   } catch (err) {
     console.error("Login failed:", err);
   }
 };
 
+const handleSignup = async () => {
+  if (
+    !fullName ||
+    !email ||
+    !password ||
+    !mobileNumber ||
+    !organizationName ||
+    !type
+  ) {
+    alert("Please fill all required fields");
+    return;
+  }
+
+  const payload = {
+    name: fullName,         
+    email: email,
+    password: password,
+    phone: mobileNumber,     
+    orgName: organizationName, 
+    role: type,              
+  };
+
+  try {
+    const response = await authServices.signup(payload);
+
+    console.log("Signup success:", response.data);
+
+    alert("Account created successfully. Please sign in.");
+
+    // Go back to sign-in view
+    setShowRegister(false);
+
+    // Optional: clear form
+    setFullName("");
+    setEmail("");
+    setPassword("");
+    setMobileNumber("");
+    setOrganizationName("");
+    setType("");
+
+  } catch (error) {
+    console.error("Signup failed:", error);
+
+    alert(
+      error?.response?.data?.message ||
+      "Signup failed. Please try again."
+    );
+  }
+};
 
 
   // Sliding interaction: controls whether Sign Up panel is shown
@@ -159,6 +222,13 @@ const SignIn = () => {
               onChange={(e) => setMobileNumber(e.target.value)}
               placeholder="Enter your mobile number"
             />
+             <InputField 
+              label="Organization Name" 
+              type="tel" 
+              value={organizationName} 
+              onChange={(e) => setOrganizationName(e.target.value)}
+              placeholder="Enter your organization name"
+            />
             <InputField 
               label="Email" 
               type="email" 
@@ -168,18 +238,23 @@ const SignIn = () => {
             />
             <InputField label="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
             <div className="form-group">
-              <label className="form-label"></label>
-              <select 
+              
+
+              <select
                 className="form-select"
-                value={type} 
-                onChange={(e) => setType(e.target.value)}
+                value={type}
+                onChange={(e) => setType(Number(e.target.value))}
               >
-                <option value="">Select Type</option>
-                <option value="ca">CA</option>
-                <option value="superadmin">Superadmin</option>
-                <option value="vendor">Vendor</option>
+                <option value="">Select Role</option>
+
+                {roles.map((role) => (
+                  <option key={role.code} value={role.code}>
+                    {role.value}
+                  </option>
+                ))}
               </select>
             </div>
+
             <div className="signin-divider">
             <span className="line"></span>
             <span className="or-text">Create Account and Start Your Journey</span>
@@ -187,7 +262,8 @@ const SignIn = () => {
           </div>
             
             <div className="signin-submit">
-              <Button text="Create Account" onClick={() => { /* hook signup later */ }} />
+              <Button text="Create Account" onClick={handleSignup} />
+
             </div>
             <div className="signup-back">
               <button type="button" className="forgot" onClick={handleBackToSignIn}>Back to Sign In</button>
