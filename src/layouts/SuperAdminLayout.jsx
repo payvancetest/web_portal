@@ -3,6 +3,7 @@ import SuperAdminSidebar from '../components/common/sidebar/superadminsidebar/Su
 import Navbar from '../components/common/navbar/Navbar';
 // Imported the MainScreenContainer component
 import MainScreenContainer from '../components/common/mainscreencontainer/MainScreenContainer';
+import Footer from '../components/common/footer/Footer';
 import { useEffect } from 'react';
 
 const SuperAdminLayout = ({ children }) => {
@@ -38,6 +39,7 @@ const SuperAdminLayout = ({ children }) => {
         </div>
       </MainScreenContainer>
       {/* End of MainScreenContainer */}
+      <Footer />
     </>
   );
 };

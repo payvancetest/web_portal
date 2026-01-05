@@ -60,7 +60,6 @@
   /* Shadow Colors - More Defined */
   --shadow-sm: 0 1px 2px rgba(240, 128, 60, 0.08);
   --shadow-md: 0 4px 6px rgba(240, 128, 60, 0.12);
-  --shadow-lg: 0 10px 30px rgba(240, 128, 60, 0.16);
   --shadow-xl: 0 20px 25px rgba(240, 128, 60, 0.20);
 
   /* Gradient Definitions - More Vibrant */
@@ -154,15 +153,24 @@
   color: var(--purple-500);
 }
 
+
+/* enhanced the colors for the specific menu items  */
 [data-theme="custom"] .sidebar-nav a:hover {
-  background-color: var(--bg-secondary);
-  color: var(--purple-500);
+  background: linear-gradient(135deg, var(--purple-100) 0%, var(--primary-100) 100%);
+  color: var(--purple-600);
+  transform: translateX(4px);
+  box-shadow: var(--shadow-md);
 }
 
 [data-theme="custom"] .sidebar-nav li.active a {
-  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--purple-50) 100%);
-  color: var(--purple-500);
+  background: linear-gradient(135deg, var(--purple-200) 0%, var(--primary-200) 100%);
+  color: var(--purple-700);
+  font-weight: 600;
+
 }
+
+
+
 
 [data-theme="custom"] .navbar {
   background: var(--navbar-bg);
@@ -175,8 +183,25 @@
 }
 
 [data-theme="custom"] .profile-dropdown {
-  background-color: var(--card-bg);
+  background-color: #d1d5db;
   border-color: var(--border-primary);
+}
+
+/* User profile hover effect */
+[data-theme="custom"] .user-profile {
+  cursor: pointer;
+}
+
+[data-theme="custom"] .user-profile:hover {
+  background: linear-gradient(135deg, var(--purple-50) 0%, var(--primary-50) 100%);
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: var(--shadow-md);
+}
+
+
+[data-theme="custom"] .user-profile:hover .role {
+  color: var(--primary-600);
 }
 
 [data-theme="custom"] .dropdown-item {

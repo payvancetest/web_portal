@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 // Common reusable UI components
 import InputField from "../../../../components/common/input/InputField.jsx";
@@ -6,14 +6,23 @@ import Button from "../../../../components/common/button/Button.jsx";
 import Checkbox from "../../../../components/common/checkbox/Checkbox.jsx";
 import Footer from "../../../../components/common/footer/Footer.jsx";
 
-// React Router components forrouting
+// Theme context for setting theme while signing in
+import { useTheme } from "../../../../context/ThemeContext.jsx";
+// React Router components for routing
 import { useNavigate } from 'react-router-dom';
 
 // Page-specific styles
 import "./SignIn.css";
 
-
 const SignIn = () => {
+
+  // Set theme default for this page
+  const { setTheme } = useTheme();
+
+  useEffect(() => {
+    setTheme("light");
+  }, []);
+  
   // State to store user email input
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

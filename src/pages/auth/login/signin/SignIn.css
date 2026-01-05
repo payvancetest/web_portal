@@ -83,6 +83,41 @@
   margin: 10px 0;
 }
 
+/* Form select styling */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-select {
+  width: 100%;
+  padding: 10px  12px;
+  border: 1.5px solid var(--border-primary);
+  border-radius: 6px;
+  background: var(--bg-primary);
+  color: #8a93a2;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: var(--purple-500);
+  box-shadow: 0 0 0 3px rgba(126, 86, 152, 0.1);
+}
+
+/* Select options styling */
+.form-select option {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 8px 12px;
+}
+
+.form-select option:hover {
+  background: var(--bg-secondary);
+}
+
 /* Forgot password link */
 .forgot {
   color: #7E56E4; 

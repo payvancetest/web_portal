@@ -1,6 +1,6 @@
 // In src/components/common/pagecontainer/PageContainer.jsx
 import React from 'react';
-import './PageContainer.css';
+import './PageContainer.css';;
 
 const PageContainer = ({ children, className = '' }) => {
   return (
