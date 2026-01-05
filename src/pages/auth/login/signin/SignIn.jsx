@@ -5,7 +5,6 @@ import { toast } from "react-toastify";
 import InputField from "../../../../components/common/input/InputField.jsx";
 import Button from "../../../../components/common/button/Button.jsx";
 import Checkbox from "../../../../components/common/checkbox/Checkbox.jsx";
-import Footer from "../../../../components/common/footer/Footer.jsx";
 import { useNavigate } from 'react-router-dom';
 import "./SignIn.css";
 
@@ -43,9 +42,10 @@ useEffect(() => {
   try {
     const response = await authServices.login(email, password); // <-- call service
     navigate(response.data.redirectUrl || "/dashboard");
-  } catch (err) {
-    toast.error("Login failed:", err);
-  }
+  } catch (error) {
+  toast.error(error.response.data || "Login failed. Please try again.");
+}
+
 };
 
 const handleSignup = async () => {
@@ -71,7 +71,7 @@ const handleSignup = async () => {
   };
   try {
     const response = await authServices.signup(payload);
-    toast.success("Account created successfully. Please sign in.");
+    toast.success(response.data || "Registered successfully. Verify email.");
     setShowRegister(false);
     setFullName("");
     setEmail("");
@@ -82,7 +82,7 @@ const handleSignup = async () => {
 
   } catch (error) {
     toast.error(
-      error?.response?.data?.message ||
+     error.response.data ||
       "Signup failed. Please try again."
     );
   }
@@ -145,8 +145,7 @@ const handleSignup = async () => {
             <Button text="Sign In" onClick={handleLogin} />
           </div>
 
-        {/* footer */}
-          <Footer>PayVance Innovations Private Limited © 2025</Footer>
+       
         </div>
         
         {/* right side - welcome (slides left on register) */}
@@ -245,7 +244,7 @@ const handleSignup = async () => {
             </div>
             <div className="signup-back">
               <button type="button" className="forgot" onClick={handleBackToSignIn}>Back to Sign In</button>
-              <Footer>PayVance Innovations Private Limited © 2025</Footer>  
+             
             </div>
           </div>
           {/* signup inner container end */}
