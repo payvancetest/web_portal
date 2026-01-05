@@ -1,32 +1,23 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { login } from "../../../../redux/slices/authSlice";
 import { authServices } from "../../../../services/apiService";
-
-// Common reusable UI components
+import { toast } from "react-toastify";
 import InputField from "../../../../components/common/input/InputField.jsx";
 import Button from "../../../../components/common/button/Button.jsx";
 import Checkbox from "../../../../components/common/checkbox/Checkbox.jsx";
 import Footer from "../../../../components/common/footer/Footer.jsx";
-
-// React Router components forrouting
 import { useNavigate } from 'react-router-dom';
-
-// Page-specific styles
 import "./SignIn.css";
 
 
 const SignIn = () => {
-  // State to store user email input
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");
   const [roles, setRoles] = useState([]);
-  const [type, setType] = useState(""); // this will store `code`
+  const [type, setType] = useState(""); 
   const [fullName, setFullName] = useState("");
   const [organizationName, setOrganizationName] = useState("");
-  const [rememberMe, setRememberMe] = useState(false);
-  // State to manage "Remember me" checkbox
   const [remember, setRemember] = useState(false);
   const dispatch = useDispatch();
   const { loading, error } = useSelector((state) => state.auth);
@@ -41,7 +32,7 @@ useEffect(() => {
       const response = await authServices.getRoles();
       setRoles(response?.data || []);
     } catch (error) {
-      console.error("Failed to fetch roles:", error);
+      toast.error("Failed to fetch roles:", error);
     }
   };
   fetchRoles();
@@ -49,16 +40,11 @@ useEffect(() => {
 
   const handleLogin = async () => {
   if (!email || !password) return;
-
   try {
-   
-
     const response = await authServices.login(email, password); // <-- call service
-    
-    // redirect if needed
     navigate(response.data.redirectUrl || "/dashboard");
   } catch (err) {
-    console.error("Login failed:", err);
+    toast.error("Login failed:", err);
   }
 };
 
@@ -71,7 +57,7 @@ const handleSignup = async () => {
     !organizationName ||
     !type
   ) {
-    alert("Please fill all required fields");
+    toast.error("Please fill all required fields");
     return;
   }
 
@@ -83,18 +69,10 @@ const handleSignup = async () => {
     orgName: organizationName, 
     role: type,              
   };
-
   try {
     const response = await authServices.signup(payload);
-
-    console.log("Signup success:", response.data);
-
-    alert("Account created successfully. Please sign in.");
-
-    // Go back to sign-in view
+    toast.success("Account created successfully. Please sign in.");
     setShowRegister(false);
-
-    // Optional: clear form
     setFullName("");
     setEmail("");
     setPassword("");
@@ -103,9 +81,7 @@ const handleSignup = async () => {
     setType("");
 
   } catch (error) {
-    console.error("Signup failed:", error);
-
-    alert(
+    toast.error(
       error?.response?.data?.message ||
       "Signup failed. Please try again."
     );
@@ -120,6 +96,8 @@ const handleSignup = async () => {
   const handleRegister = () => {
     setShowRegister(true);
   };
+
+  // handle back to sign in button click
   const handleBackToSignIn = () => setShowRegister(false);
   
 
