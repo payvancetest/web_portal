@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { VALIDATION_PATTERNS } from "../../../config/validateField";
 import "./InputField.css";
 import { ToastContainer, toast } from "react-toastify";
-import { parseAmount } from "../AmountInput/parseAmount";
+import { parseAmount } from "./parseAmount";
 import CustomDatePicker from "./calender/CustomDatePicker";
 import { normalizeDate } from "../../../utils/dateUtils";
 import "./calender/DatePickerFix.css";
