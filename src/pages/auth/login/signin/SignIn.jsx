@@ -27,8 +27,8 @@ import OptionInputBox from "../../../../components/common/optioninputbox/OptionI
 import { useTheme } from "../../../../context/ThemeContext.jsx";
 import { useNavigate } from 'react-router-dom';
 import { formConfig } from "../../../../config/formConfig.js";
-
 import "./SignIn.css";
+import { login } from "../../../../redux/slices/authSlice";
 
 const SignIn = () => {
   const { setTheme } = useTheme();
@@ -67,15 +67,24 @@ useEffect(() => {
 }, []);
 
 /* Handle login button click for the sign in form */
-  const handleLogin = async () => {
+const handleLogin = async () => {
   if (!email || !password) return;
   try {
-    const response = await authServices.login(email, password); 
-    navigate(response.data.redirectUrl || "/dashboard");
+     const result = await dispatch(
+      login({ username: email, password })
+    ).unwrap();
+
+    const roleId = result.roleId;
+    if (roleId === 4 || roleId === 5) {
+      navigate("/profile");
+    } else {
+      navigate("/dashboard");
+    }
   } catch (error) {
-  toast.error(error.response.data || "Login failed. Please try again.");
-}
+    toast.error(error.response.data || "Login failed. Please try again.");
+  }
 };
+
 
 /* Handle signup button click for the sign up form  */
 const handleSignup = async () => {

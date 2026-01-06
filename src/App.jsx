@@ -12,6 +12,7 @@ import Dashboard from './pages/superadmin/Dashboard/Dashboard.jsx'
 
 // Subscription Plan component
 import SubscriptionPlan from './pages/superadmin/subscriptionplan/SubscriptionPlan.jsx'
+import ProfilePage from './pages/profile/ProfilePage.jsx';
 
 
 /**
@@ -46,6 +47,10 @@ function App() {
         <Route
           path="/subscriptionplan"
           element={<SubscriptionPlan />}
+        />
+        <Route
+          path="/profile"
+          element={<ProfilePage/>}
         />
       </Routes>
     </BrowserRouter>
