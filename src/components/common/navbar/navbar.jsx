@@ -15,7 +15,8 @@ const Navbar = ({ isSidebarCollapsed }) => {
     if (location.pathname === '/subscriptionplan') {
       return {
         title: 'Subscription Plans',
-        menuItems: ['Add Plan', 'Import', 'Export']
+        // menu items for subscription plan
+        menuItems: ['Subscription Plans', 'Add-on Plans']
       };
     }
     return {
