@@ -1,11 +1,17 @@
 /* src/components/common/popups/PopUp.css */
+/* ================================
+   Popup Component Global Styles
+   Description: Styles for popup overlay,
+   container, header, content & animations
+================================ */
+
 .popup-overlay {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: var(--overlay-bg, rgba(0, 0, 0, 0.5));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -14,9 +20,10 @@
 }
 
 .popup-container {
-    background: white;
+    background: var(--bg-primary, white);
+    border: 1px solid var(--border-primary, #e5e7eb);
     border-radius: 12px;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    box-shadow: var(--shadow-large, 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04));
     max-height: 90vh;
     overflow-y: auto;
     animation: slideUp 0.3s ease-out;
@@ -36,21 +43,21 @@
     justify-content: space-between;
     align-items: center;
     padding: 20px 24px 16px;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--border-primary, #e5e7eb);
 }
 
 .popup-title {
     margin: 0;
     font-size: 1.25rem;
     font-weight: 600;
-    color: #111827;
+    color: var(--text-primary, #111827);
 }
 
 .popup-close-btn {
     background: none;
     border: none;
     font-size: 1.5rem;
-    color: #6b7280;
+    color: var(--text-secondary, #6b7280);
     cursor: pointer;
     padding: 4px;
     border-radius: 4px;
@@ -64,13 +71,13 @@
 }
 
 .popup-close-btn:hover {
-    background-color: #f3f4f6;
-    color: #374151;
+    background-color: var(--bg-tertiary, #f3f4f6);
+    color: var(--text-primary, #374151);
 }
 
 /* Content */
 .popup-content {
-    padding: 20px 24px;
+    padding: 2px 10px 10px 10px;
 }
 
 /* Animations */

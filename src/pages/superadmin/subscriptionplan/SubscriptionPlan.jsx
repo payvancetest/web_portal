@@ -5,23 +5,53 @@ import SuperAdminLayout from '../../../layouts/SuperAdminLayout';
 import PageContainer from '../../../components/common/pagecontainer/PageContainer';
 import SubscriptionCard from '../../../components/common/subscriptioncard/SubscriptionCard';
 import PopUp from '../../../components/common/popups/PopUp';
+// import InputField from '../../../components/common/inputfield/InputField';
+import InputField from '../../../components/common/inputfield/InputField';
+// import OptionInputBox from '../../../components/common/optioninputbox/OptionInputBox';
+import OptionInputBox from '../../../components/common/optioninputbox/OptionInputBox';
+// import Checkbox from '../../../components/common/checkbox/Checkbox';
+import Checkbox from '../../../components/common/checkbox/Checkbox';
 
 const SubscriptionPlan = () => {
   const [isCreatePopupOpen, setIsCreatePopupOpen] = useState(false);
 
-  const handleEditPlan = (plan) => {
-    console.log('Editing plan:', plan);
-    // TODO: Implement edit functionality
-  };
+  // form data for create plan
+  const [formData, setFormData] = useState({
+    planCode: '',
+    planName: '',
+    allowedUsers: '',
+    allowedCompany: '',
+    periodType: 'monthly',
+    planPrice: '',
+    status: 'active',
+    databaseShared: true
+  });
 
+    // handle edit plan
+      const handleEditPlan = (plan) => {
+      
+        // TODO: Implement edit functionality
+      };
+// handle create plan
   const handleCreatePlan = () => {
     setIsCreatePopupOpen(true);
   };
 
+// handle close create popup
   const handleCloseCreatePopup = () => {
     setIsCreatePopupOpen(false);
   };
 
+// handle input change
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+// plans data now its hardcoded
   const plans = [
     {
       id: 1,
@@ -82,17 +112,24 @@ const SubscriptionPlan = () => {
   ];
 
   return (
+    // page container component
     <PageContainer>
+      {/* // super admin layout component */}
       <SuperAdminLayout>
+        {/* // subscription container div start */}
         <div className="subscription-container">
+          // subscription header div start
           <div className="subscription-header">
+            {/* subscription title and subtitle div start */}
             <div>
               <h1 className="subscription-title">Subscription Plans</h1>
               <p className="subscription-subtitle">Manage subscription plans and pricing</p>
             </div>
-            <button className="create-plan-btn" onClick={handleCreatePlan}>+ Create Plan</button>
+            {/* subscription create plan button */}
+            <button className="create-plan-btn" onClick={handleCreatePlan}>Create Plan</button>
           </div>
 
+          {/* subscription plans grid div start */}
           <div className="plans-grid">
             {plans.map((plan) => (
               <SubscriptionCard 
@@ -104,29 +141,111 @@ const SubscriptionPlan = () => {
           </div>
         </div>
         
+        {/* // subscription create popup div start */}
         <PopUp 
           isOpen={isCreatePopupOpen}
           onClose={handleCloseCreatePopup}
           title="Create New Subscription Plan"
           size="large"
         >
-          <div>
-            <h3>Create a new subscription plan</h3>
-            <p>Form fields for creating a new subscription plan will go here.</p>
-            <div style={{ marginTop: '20px' }}>
-              <button 
-                className="create-plan-btn" 
-                onClick={handleCloseCreatePopup}
-                style={{ marginRight: '10px' }}
-              >
-                Cancel
-              </button>
-              <button className="create-plan-btn">
+          {/* added input fields */}
+          <div className="create-plan-form">
+            <div className="form-row">
+              <InputField
+                label="Plan Code"
+                name="planCode"
+                value={formData.planCode}
+                onChange={handleInputChange}
+                validationType="EVERYTHING"
+                required
+                classN="large"
+              />
+              <InputField
+                label="Plan Name"
+                name="planName"
+                value={formData.planName}
+                onChange={handleInputChange}
+                validationType="EVERYTHING"
+                required
+                classN="large"
+              />
+            
+              <InputField
+                label="Allowed Users"
+                name="allowedUsers"
+                value={formData.allowedUsers}
+                onChange={handleInputChange}
+                type="number"
+                validationType="NUMBER"
+                required
+                classN="large"
+              />
+              <InputField
+                label="Allowed Company"
+                name="allowedCompany"
+                value={formData.allowedCompany}
+                onChange={handleInputChange}
+                type="number"
+                validationType="NUMBER"
+                required
+                classN="large"
+              />
+            </div>
+            
+            <div className="form-row">
+              <OptionInputBox
+                label="Period Type"
+                name="periodType"
+                value={formData.periodType}
+                onChange={handleInputChange}
+                options={[
+                  { value: 'monthly', label: 'Monthly' },
+                  { value: 'yearly', label: 'Yearly' }
+                ]}
+                required
+                classN="large"
+              />
+              <InputField
+                label="Plan Price (INR)"
+                name="planPrice"
+                value={formData.planPrice}
+                onChange={handleInputChange}
+                validationType="AMOUNT"
+                required
+                classN="large"
+              />
+            
+              <OptionInputBox
+                label="Status"
+                name="status"
+                value={formData.status}
+                onChange={handleInputChange}
+                options={[
+                  { code: 'active', value: 'Active' },
+                  { code: 'inactive', value: 'Inactive' }
+                ]}
+                required
+                classN="large"
+              />
+              <Checkbox
+                label="Shared by default"
+                checked={formData.databaseShared}
+                onChange={(e) => setFormData(prev => ({...prev, databaseShared: e.target.checked}))}
+                id="database-shared"
+              />
+            </div>
+            
+            <div className="form-actions">
+              
+              {/* create plan button */}
+              <button className="btn btn-primary">
                 Create Plan
               </button>
             </div>
           </div>
+          {/* popup footer div end */}
         </PopUp>
+        {/*  popup div end */}
       </SuperAdminLayout>
     </PageContainer>
   );

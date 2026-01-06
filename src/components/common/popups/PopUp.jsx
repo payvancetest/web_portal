@@ -1,7 +1,20 @@
 // src/components/common/popups/PopUp.jsx
+
 import React from 'react';
 import './PopUp.css';
 
+/**
+ * Reusable Popup Component
+ *
+ * Props:
+ * - isOpen (boolean): Controls popup visibility
+ * - onClose (function): Callback fired when popup closes
+ * - children (node): Popup content/body
+ * - title (string): Optional popup header title
+ * - showCloseButton (boolean): Toggles header close button
+ * - closeOnBackdropClick (boolean): Enables closing when clicking outside popup
+ * - size (string): Size variant - 'small' | 'medium' | 'large'
+ */
 const PopUp = ({ 
   isOpen, 
   onClose, 
@@ -9,52 +22,60 @@ const PopUp = ({
   title,
   showCloseButton = true,
   closeOnBackdropClick = true,
-  size = 'medium' // small, medium, large
+  size = 'medium' // default size
 }) => {
+
+  // If popup is closed, don't render anything
   if (!isOpen) return null;
 
+  /**
+   * Handles click events on the overlay
+   * Ensures popup only closes when clicking the backdrop,
+   * NOT when clicking inside the popup content area
+   */
   const handleBackdropClick = (e) => {
     if (closeOnBackdropClick && e.target === e.currentTarget) {
       onClose();
     }
   };
-// Function in the PopUp component is used to dynamically apply different CSS classes based on the size
-// Returns the appropriate CSS 
-// Size logic is centralized in one function
-  const getSizeClass = () => {
-    switch (size) {
-      case 'small':
-        return 'popup-small';
-      case 'large':
-        return 'popup-large';
-      default:
-        return 'popup-medium';
-    }
-  };
 
   return (
+    // Overlay background wrapper
     <div className="popup-overlay" onClick={handleBackdropClick}>
-      <div className={`popup-container ${getSizeClass()}`}>
+
+      {/* Popup container with dynamic size class */}
+      <div className={`popup-container popup-${size}`}>
+
+        {/* Optional Header Section */}
         {title && (
           <div className="popup-header">
+
+            {/* Title Text */}
             <h3 className="popup-title">{title}</h3>
+
+            {/* Close Button (optional) */}
             {showCloseButton && (
               <button 
                 className="popup-close-btn" 
                 onClick={onClose}
-                aria-label="Close popup"
+                aria-label="Close popup" // accessibility support
               >
                 ×
               </button>
             )}
           </div>
+          // <POPUP-HEADER/>
         )}
         
+        {/* Popup Content Area */}
         <div className="popup-content">
           {children}
         </div>
-      </div>
+      {/*  popup-content*/}
+      </div> 
+      {/*  popup-overlay*/}
     </div>
+    
   );
 };
 
