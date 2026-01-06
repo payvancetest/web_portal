@@ -20,7 +20,7 @@ const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
   }, []);
 
   const menuItems = [
-    { path: '/superadmindashboard', icon: <i className="bi bi-house"></i>, label: 'Dashboard' },
+    { path: '/dashboard', icon: <i className="bi bi-house"></i>, label: 'Dashboard' },
     { path: '/subscriptionplan', icon: <i className="bi bi-currency-dollar"></i>, label: 'Plans' },
     { path: '/vendordiscount', icon: <i className="bi bi-percent"></i>, label: 'Discount and Offers' },
     { path: '/offermanagement', icon: <i className="bi bi-check2"></i>, label: 'Approvals' },

@@ -71,7 +71,7 @@ useEffect(() => {
   if (!email || !password) return;
   try {
     const response = await authServices.login(email, password); 
-    navigate(response.data.redirectUrl || "/dashboard");
+    navigate(response.data.redirectUrl || "/vendordashboard");
   } catch (error) {
   toast.error(error.response.data || "Login failed. Please try again.");
 }
