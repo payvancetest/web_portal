@@ -1,0 +1,130 @@
+/* src/components/common/subscriptioncard/SubscriptionCard.css */
+.subscription-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+}
+
+.subscription-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.subscription-card-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.subscription-card-desc {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+.subscription-status-badge {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+}
+
+
+.subscription-card-price {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--link-primary);
+    margin: 0;
+}
+
+.subscription-card-period {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+.subscription-card-stats {
+    background-color: var(--bg-tertiary);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.subscription-stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.subscription-stat-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.025em;
+}
+
+.subscription-stat-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.subscription-card-features {
+    flex-grow: 1;
+    margin-bottom: 24px;
+}
+
+.subscription-features-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+}
+
+.subscription-features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.subscription-feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.subscription-feature-item i {
+    color: var(--success);
+    font-weight: 700;
+}
+
+.subscription-edit-btn {
+    width: 100%;
+    background-color: var(--text-primary);
+    color: var(--text-inverse);
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.subscription-edit-btn:hover {
+    opacity: 0.9;
+}

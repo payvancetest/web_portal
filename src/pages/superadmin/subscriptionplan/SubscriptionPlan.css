@@ -1,0 +1,46 @@
+/* src/pages/superadmin/subscriptionplan/SubscriptionPlan.css */
+.subscription-container {
+    padding: 20px;
+    background-color: var(--bg-secondary);
+    min-height: 100vh;
+}
+
+.subscription-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 10px;
+}
+
+.subscription-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.subscription-subtitle {
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+.create-plan-btn {
+    background-color: var(--button-primary-bg);
+    color: var(--text-inverse);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.create-plan-btn:hover {
+    background-color: var(--button-primary-hover);
+}
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
