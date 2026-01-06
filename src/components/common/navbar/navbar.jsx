@@ -14,17 +14,15 @@ const Navbar = ({ isSidebarCollapsed }) => {
   const getPageConfig = () => {
     if (location.pathname === '/subscriptionplan') {
       return {
-        title: 'Subscription Plans',
         menuItems: ['Add Plan', 'Import', 'Export']
       };
     }
     return {
-      title: 'Dashboard',
       menuItems:[]
     };
   };
 
-  const { title, menuItems } = getPageConfig();
+  const { menuItems } = getPageConfig();
 
   const handleThemeChange = (selectedTheme) => {
     console.log('Theme changed to:', selectedTheme);
