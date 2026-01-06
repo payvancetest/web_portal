@@ -27,22 +27,22 @@ const SubscriptionPlan = () => {
     databaseShared: true
   });
 
-    // handle edit plan
-      const handleEditPlan = (plan) => {
-      
-        // TODO: Implement edit functionality
-      };
-// handle create plan
+  // handle edit plan
+  const handleEditPlan = (plan) => {
+
+    // TODO: Implement edit functionality
+  };
+  // handle create plan
   const handleCreatePlan = () => {
     setIsCreatePopupOpen(true);
   };
 
-// handle close create popup
+  // handle close create popup
   const handleCloseCreatePopup = () => {
     setIsCreatePopupOpen(false);
   };
 
-// handle input change
+  // handle input change
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({
@@ -51,7 +51,7 @@ const SubscriptionPlan = () => {
     }));
   };
 
-// plans data now its hardcoded
+  // plans data now its hardcoded
   const plans = [
     {
       id: 1,
@@ -118,7 +118,7 @@ const SubscriptionPlan = () => {
       <SuperAdminLayout>
         {/* // subscription container div start */}
         <div className="subscription-container">
-          // subscription header div start
+          {/* // subscription header div start */}
           <div className="subscription-header">
             {/* subscription title and subtitle div start */}
             <div>
@@ -132,17 +132,17 @@ const SubscriptionPlan = () => {
           {/* subscription plans grid div start */}
           <div className="plans-grid">
             {plans.map((plan) => (
-              <SubscriptionCard 
-                key={plan.id} 
-                plan={plan} 
+              <SubscriptionCard
+                key={plan.id}
+                plan={plan}
                 onEdit={handleEditPlan}
               />
             ))}
           </div>
         </div>
-        
+
         {/* // subscription create popup div start */}
-        <PopUp 
+        <PopUp
           isOpen={isCreatePopupOpen}
           onClose={handleCloseCreatePopup}
           title="Create New Subscription Plan"
@@ -169,7 +169,9 @@ const SubscriptionPlan = () => {
                 required
                 classN="large"
               />
-            
+            </div>
+
+            <div className="form-row">
               <InputField
                 label="Allowed Users"
                 name="allowedUsers"
@@ -191,7 +193,7 @@ const SubscriptionPlan = () => {
                 classN="large"
               />
             </div>
-            
+
             <div className="form-row">
               <OptionInputBox
                 label="Period Type"
@@ -199,8 +201,8 @@ const SubscriptionPlan = () => {
                 value={formData.periodType}
                 onChange={handleInputChange}
                 options={[
-                  { value: 'monthly', label: 'Monthly' },
-                  { value: 'yearly', label: 'Yearly' }
+                  { code: 'monthly', value: 'Monthly' },
+                  { code: 'yearly', value: 'Yearly' }
                 ]}
                 required
                 classN="large"
@@ -214,7 +216,9 @@ const SubscriptionPlan = () => {
                 required
                 classN="large"
               />
-            
+            </div>
+
+            <div className="form-row">
               <OptionInputBox
                 label="Status"
                 name="status"
@@ -227,18 +231,18 @@ const SubscriptionPlan = () => {
                 required
                 classN="large"
               />
-              <Checkbox
-                label="Shared by default"
-                checked={formData.databaseShared}
-                onChange={(e) => setFormData(prev => ({...prev, databaseShared: e.target.checked}))}
-                id="database-shared"
-              />
+              <div style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
+                <Checkbox
+                  label="Shared by default"
+                  checked={formData.databaseShared}
+                  onChange={(e) => setFormData(prev => ({ ...prev, databaseShared: e.target.checked }))}
+                  id="database-shared"
+                />
+              </div>
             </div>
-            
+
             <div className="form-actions">
-              
-              {/* create plan button */}
-              <button className="btn btn-primary">
+              <button className="btn-full btn-primary">
                 Create Plan
               </button>
             </div>
