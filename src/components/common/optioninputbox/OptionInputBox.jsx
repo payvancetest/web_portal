@@ -12,9 +12,9 @@
  * - size (string): Size modifier (e.g., "small").
  */
 
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import "./OptionInputBox.css";
-import { VALIDATION_PATTERNS } from "../../Config/validateField";
+import { VALIDATION_PATTERNS } from "../../../config/validateField.js";
 import { ToastContainer, toast } from "react-toastify";
 
 const OptionInputBox = ({
@@ -75,7 +75,7 @@ const OptionInputBox = ({
       className={`select-container ${value ? "filled" : ""} ${classN}`}
       style={{
         width:
-          classN === "large" ? "96%" : classN === "medium" ? "60%" : "22.2%",
+          classN === "large" ? "100%" : classN === "medium" ? "60%" : "22.2%",
       }}
     >
       {options && options.length > 0 ? (

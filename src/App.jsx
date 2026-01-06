@@ -1,6 +1,10 @@
 import './App.css'
 // React Router components for client-side routing
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+// Sign In page component
 import SignIn from './pages/auth/login/signin/SignIn.jsx'
 import Dashboard from './pages/superadmin/Dashboard/Dashboard.jsx' 
 import VendorDashboard from './pages/vendor/dashboard/VendorDashboard.jsx'
@@ -15,6 +19,17 @@ function App() {
   return (
     // BrowserRouter enables routing using browser 
     <BrowserRouter>
+     {/* Toast container (add only once in whole app) */}
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        closeOnClick
+        pauseOnHover
+        draggable
+        theme="light"
+        newestOnTop
+      />
       <Routes>
         {/* Sign In page route*/}
         <Route path="/signin" element={<SignIn />} />

@@ -81,8 +81,8 @@ const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
         >
           <span className="avatar">SL</span>
           <div className="user-info">
-            <span className="username">samidha lahane</span>
-            <span className="role">@samidhal0912</span>
+            <span className="username">Samidha Lahane</span>
+            <span className="role">Super Admin</span>
           </div>
         </div>
 
@@ -94,7 +94,7 @@ const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
                 className="dropdown-item"
                 onClick={() => setOpenMenu(false)}
               >
-                <i className="bi bi-star"></i> Upgrade plan
+                <i className="bi bi-star"></i> Upgrade Plan
               </Link>
 
               <Link
