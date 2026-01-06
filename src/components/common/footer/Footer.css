@@ -1,12 +1,16 @@
 /* ===============================
    Footer Styling
-   =============================== */
+   ===============================
+    /* This footer width of the page and stays at the bottom */
 .footer {
-  width: 100%;
+  width: 113%;
   color: var(--text-quaternary);
   font-size: 12px;
   text-align: center;
-  margin-top: 8px;
+ /* added the needed CSS */
+  margin-top: 0;
+  position: relative;
+  z-index: 1;
 }
 
 /* ===============================
