@@ -6,9 +6,16 @@ import "react-toastify/dist/ReactToastify.css";
 
 // Sign In page component
 import SignIn from './pages/auth/login/signin/SignIn.jsx'
+// Dashboard component
 import Dashboard from './pages/superadmin/Dashboard/Dashboard.jsx' 
+// Vendor Dashboard component
 import VendorDashboard from './pages/vendor/dashboard/VendorDashboard.jsx'
+// Subscription Plan component
 import SubscriptionPlan from './pages/superadmin/subscriptionplan/SubscriptionPlan.jsx'
+// License Inventory component
+import LicenseInventory from './pages/vendor/licenseInventory/LicenseInventory.jsx'
+// Assigned Clients component
+import AssignedClients from './pages/vendor/assignedclients/AssignedClients.jsx'
 
 
 /**
@@ -38,15 +45,16 @@ function App() {
 
         {/* Dashboard route */}
         <Route path="/dashboard" element={<Dashboard />} />
+        {/* License Inventory route */}
+        <Route path="/licenseinventory" element={<LicenseInventory />} />
+
         {/* Vendor Dashboard route */}
         <Route path="/vendordashboard" element={<VendorDashboard />} />
-        
-        
-
-        <Route
-          path="/subscriptionplan"
-          element={<SubscriptionPlan />}
-        />
+         {/* Subscription Plan route */}
+        <Route path="/subscriptionplan" element={<SubscriptionPlan />} />
+        {/* Assigned Clients route */}
+        <Route path="/assignedclients" element={<AssignedClients />} />
+    
       </Routes>
     </BrowserRouter>
   )

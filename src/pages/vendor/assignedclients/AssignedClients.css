@@ -1,0 +1,54 @@
+/* Subscription Plans Page Styles */
+.assigned-clients-page {
+  padding: 24px;
+}
+
+.assigned-clients-header {
+  margin-bottom: 32px;
+}
+
+.assigned-clients-title {
+  color: var(--text-primary);
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+}
+
+.assigned-clients-subtitle {
+  color: var(--text-primary);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.assigned-clients-content {
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--border-primary);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .assigned-clients-page {
+    padding: 16px;
+  }
+  
+  .assigned-clients-title {
+    font-size: 24px;
+  }
+  
+  .assigned-clients-subtitle {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .assigned-clients-page {
+    padding: 12px;
+  }
+  
+  .assigned-clients-title {
+    font-size: 20px;
+  }
+}

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import './VendorSidebar.css';
+import '../Sidebar.css';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 const VendorSidebar = ({ isCollapsed, setIsCollapsed }) => {
@@ -26,7 +26,7 @@ const VendorSidebar = ({ isCollapsed, setIsCollapsed }) => {
   ];
 
   return (
-    <aside className={`vendor-sidebar ${isCollapsed ? 'collapsed' : ''}`}>
+    <aside className={`sidebar ${isCollapsed ? 'collapsed' : ''}`}>
       {/* Header */}
       <div className="sidebar-header">
         <div className="header-content">

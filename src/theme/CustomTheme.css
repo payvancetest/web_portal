@@ -177,7 +177,7 @@
   border-color: var(--navbar-border);
 }
 
-[data-theme="custom"] .superadmin-sidebar {
+[data-theme="custom"] .sidebar {
   background: var(--sidebar-bg);
   border-color: var(--sidebar-border);
 }
