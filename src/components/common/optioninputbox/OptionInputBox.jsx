@@ -75,7 +75,7 @@ const OptionInputBox = ({
       className={`select-container ${value ? "filled" : ""} ${classN}`}
       style={{
         width:
-          classN === "large" ? "96%" : classN === "medium" ? "60%" : "22.2%",
+          classN === "large" ? "100%" : classN === "medium" ? "60%" : "22.2%",
       }}
     >
       {options && options.length > 0 ? (

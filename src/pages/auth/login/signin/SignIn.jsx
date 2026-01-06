@@ -23,23 +23,22 @@ import Button from "../../../../components/common/button/Button.jsx";
 import Checkbox from "../../../../components/common/checkbox/Checkbox.jsx";
 import Footer from "../../../../components/common/footer/Footer.jsx";
 import InputField from "../../../../components/common/inputfield/InputField.jsx";
-import { OptionInputBox } from "../../../../components/common/optioninputbox/OptionInputBox.jsx";
-// Theme context for setting theme while signing in
+import OptionInputBox from "../../../../components/common/optioninputbox/OptionInputBox.jsx";
 import { useTheme } from "../../../../context/ThemeContext.jsx";
-// React Router components for routing
 import { useNavigate } from 'react-router-dom';
+import { formConfig } from "../../../../config/formConfig.js";
+
 import "./SignIn.css";
 
 const SignIn = () => {
-
-  // Set theme default for this page
   const { setTheme } = useTheme();
 
+  /* Set theme to light on component mount */
   useEffect(() => {
     setTheme("light");
   }, []);
   
-  // State to store user email input
+/* State variables for form fields and UI control */
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");
@@ -50,11 +49,11 @@ const SignIn = () => {
   const [remember, setRemember] = useState(false);
   const dispatch = useDispatch();
   const { loading, error } = useSelector((state) => state.auth);
-
-
-  // React Router navigation hook
   const navigate = useNavigate();
 
+  /* Fetch roles on component mount 
+     called only once when component mounts
+  */
 useEffect(() => {
   const fetchRoles = async () => {
     try {
@@ -67,17 +66,18 @@ useEffect(() => {
   fetchRoles();
 }, []);
 
+/* Handle login button click for the sign in form */
   const handleLogin = async () => {
   if (!email || !password) return;
   try {
-    const response = await authServices.login(email, password); // <-- call service
+    const response = await authServices.login(email, password); 
     navigate(response.data.redirectUrl || "/dashboard");
   } catch (error) {
   toast.error(error.response.data || "Login failed. Please try again.");
 }
-
 };
 
+/* Handle signup button click for the sign up form  */
 const handleSignup = async () => {
   if (
     !fullName ||
@@ -119,21 +119,20 @@ const handleSignup = async () => {
 };
 
 
-  // Sliding interaction: controls whether Sign Up panel is shown
+/* State to control display of sign up panel */
   const [showRegister, setShowRegister] = useState(false);
 
-  // handle register button click: trigger sliding animation
+/* handle create account button click */
   const handleRegister = () => {
     setShowRegister(true);
   };
 
-  // handle back to sign in button click
+/* handle back to sign in button click */
   const handleBackToSignIn = () => setShowRegister(false);
   
 
   return (
     <div className="signin-wrapper">
-
       {/* main container for sign in form */}
       <div className={`signin-card ${showRegister ? 'register-active' : ''}`}>
         {/* left side - form fields */}
@@ -146,7 +145,7 @@ const handleSignup = async () => {
         
         {/* email input field */}
           <InputField
-            label="Email"
+            label={formConfig.signin.email.label}
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -156,7 +155,7 @@ const handleSignup = async () => {
         
         {/* password input field */}
           <InputField
-            label="Password"
+            label={formConfig.signin.password.label}
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -221,66 +220,57 @@ const handleSignup = async () => {
             {/* welcome header div end */}
             {/* reuable input field component */}
             <InputField 
-              label="Full Name" 
+              label={formConfig.signin.fullname.label}
               type="text" 
               value={fullName} 
               onChange={(e) => setFullName(e.target.value)} 
-              placeholder="Enter your full name"
               name="fullName"
               validationType="NAME"
+              max={50}
             />
             <InputField
-              label="Mobile Number" 
+              label={formConfig.signin.mobileno.label}
               type="tel" 
               value={mobileNumber} 
               onChange={(e) => setMobileNumber(e.target.value)}
-              placeholder="Enter your mobile number"
               name="mobileNumber"
               validationType="MOBILE"
             />
              <InputField 
-              label="Organization Name" 
+              label={formConfig.signin.organization.label}
               type="tel" 
               value={organizationName} 
               onChange={(e) => setOrganizationName(e.target.value)}
-              placeholder="Enter your organization name"
+              max={50}
+              validationType="ALPHANUMERIC"
             />
             <InputField 
-              label="Email" 
+              label={formConfig.signin.email.label} 
               type="email" 
               value={email} 
               onChange={(e) => setEmail(e.target.value)} 
-              placeholder="Enter your email"
               name="signupEmail"
               validationType="EMAIL"
             />
             <InputField 
-              label="Password" 
+              label={formConfig.signin.password.label} 
               type="password" 
               value={password} 
               onChange={(e) => setPassword(e.target.value)}
               name="signupPassword"
               validationType="PASSWORD"
             />
-            <div className="form-group">
-              
-
-              <OptionInputBox
-                className="form-select"
-                value={type}
-                onChange={(e) => setType(Number(e.target.value))}
-              >
-                <option value="">Select Role</option>
-
-                {roles.map((role) => (
-                  <option key={role.code} value={role.code}>
-                    {role.value}
-                  </option>
-                ))}
-              </OptionInputBox>
-            </div>
-
-            <div className="signin-divider">
+          
+             <OptionInputBox
+              label={formConfig.signin.role.label}
+              name="role"
+              value={type}
+              classN="large"
+              options={roles}
+              onChange={(e) => setType(e.target.value)}
+            />
+         
+           <div className="signin-divider">
             <span className="line"></span>
             <span className="or-text">Create Account and Start Your Journey</span>
             <span className="line"></span>
