@@ -3,8 +3,8 @@
 /* CSS Custom Properties (Variables) */
 :root[data-theme="dark"] {
   /* Primary Brand Colors - Dark Versions */
-  --primary-50: #111827;
-  --primary-100: #1f2937;
+  --primary-50: #1f2937;
+  --primary-100: #111827;
   --primary-200: #374151;
   --primary-300: #4b5563;
   --primary-400: #6b7280;

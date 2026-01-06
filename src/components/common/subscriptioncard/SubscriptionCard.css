@@ -1,6 +1,6 @@
 /* src/components/common/subscriptioncard/SubscriptionCard.css */
 .subscription-card {
-    background: var(--card-bg);
+    background: var(--primary-50);
     border-radius: 12px;
     padding: 24px;
     box-shadow: var(--shadow-md);
@@ -22,7 +22,7 @@
 }
 
 .subscription-card-desc {
-    color: var(--text-secondary);
+    color: var(--text-primary);
     font-size: 0.9rem;
     margin-top: 4px;
 }
@@ -46,7 +46,7 @@
 }
 
 .subscription-card-period {
-    color: var(--text-secondary);
+    color: var(--text-primary);
     font-size: 0.9rem;
     margin-top: 4px;
 }
@@ -88,7 +88,7 @@
     display: block;
     font-size: 0.75rem;
     font-weight: 700;
-    color: var(--text-secondary);
+    color: var(--text-primary);
     margin-bottom: 12px;
     letter-spacing: 0.05em;
 }
@@ -115,7 +115,7 @@
 
 .subscription-edit-btn {
     width: 100%;
-    background-color: var(--text-primary);
+    background-color: var(--purple-500);
     color: var(--text-inverse);
     border: none;
     padding: 12px;

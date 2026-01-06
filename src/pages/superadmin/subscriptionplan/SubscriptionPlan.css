@@ -20,7 +20,7 @@
 }
 
 .subscription-subtitle {
-    color: var(--text-secondary);
+    color: var(--text-primary);
     margin-top: 5px;
 }
 
@@ -41,6 +41,19 @@
 
 .plans-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 24px;
+}
+
+/* Responsive grid layout */
+@media (max-width: 1200px) {
+    .plans-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .plans-grid {
+        grid-template-columns: 1fr;
+    }
 }
