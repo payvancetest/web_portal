@@ -6,7 +6,7 @@ import MainScreenContainer from '../components/common/mainscreencontainer/MainSc
 import Footer from '../components/common/footer/Footer';
 import { useEffect } from 'react';
 
-const SuperAdminLayout = ({ children }) => {
+const VendorLayout = ({ children }) => {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   // Auto-collapse sidebar on width < 1024px
@@ -44,4 +44,4 @@ const SuperAdminLayout = ({ children }) => {
   );
 };
 
-export default SuperAdminLayout;
+export default VendorLayout;

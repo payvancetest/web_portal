@@ -1,8 +1,8 @@
 // src/components/common/navbar/Navbar.jsx
 import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import ThemeDropdown from '../themedropdown/ThemeDropdown';
-import { useTheme } from '../../../context/ThemeContext';
+import ThemeDropdown from '../../themedropdown/ThemeDropdown';
+import { useTheme } from '../../../../context/ThemeContext';
 import './Navbar.css';
 
 const Navbar = ({ isSidebarCollapsed }) => {

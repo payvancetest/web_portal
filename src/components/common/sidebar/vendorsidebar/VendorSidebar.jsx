@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import './VendorSidebar.css';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
-const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
+const VendorSidebar = ({ isCollapsed, setIsCollapsed }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const [openMenu, setOpenMenu] = useState(false);
@@ -20,13 +20,13 @@ const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
   }, []);
 
   const menuItems = [
-    { path: '/dashboard', icon: <i className="bi bi-house"></i>, label: 'Dashboard' },
+    { path: '/vendordashboard', icon: <i className="bi bi-house"></i>, label: 'Dashboard' },
     { path: '/licenseinventory', icon: <i className="bi bi-currency-dollar"></i>, label: 'License Inventory' },
     { path: '/assignedclients', icon: <i className="bi bi-percent"></i>, label: 'Assigned Clients' },
   ];
 
   return (
-    <aside className={`superadmin-sidebar ${isCollapsed ? 'collapsed' : ''}`}>
+    <aside className={`vendor-sidebar ${isCollapsed ? 'collapsed' : ''}`}>
       {/* Header */}
       <div className="sidebar-header">
         <div className="header-content">
@@ -138,4 +138,4 @@ const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
   );
 };
 
-export default SuperAdminSidebar;
+export default VendorSidebar;

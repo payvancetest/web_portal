@@ -1,13 +1,13 @@
 
 import React from 'react';
-// PageContainer: common wrapper
 import PageContainer from '../../../components/common/pagecontainer/PageContainer';
+import VendorLayout from '../../../layouts/VendorLayout';
 // Theme CSS
 import '../../../theme/LightTheme.css';
-import './Dashboard.css';
+import './VendorDashboard.css';
 
 // Dashboard component
-const Dashboard = () => {
+const VendorDashboard = () => {
   return (
     // PageContainer: common wrapper
     <PageContainer>
@@ -25,4 +25,4 @@ const Dashboard = () => {
   );
 };
 
-export default Dashboard;
+export default VendorDashboard;

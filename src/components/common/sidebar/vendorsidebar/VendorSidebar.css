@@ -1,5 +1,5 @@
 /* Root Sidebar */
-.superadmin-sidebar {
+.vendor-sidebar {
   width: 260px;
   height: 100vh;
   background-color: var(--sidebar-bg);
@@ -240,11 +240,11 @@
 }
 
 /* Custom tooltips for collapsed sidebar */
-.superadmin-sidebar.collapsed .sidebar-nav li {
+.vendor-sidebar.collapsed .sidebar-nav li {
   position: relative;
 }
 
-.superadmin-sidebar.collapsed .sidebar-nav li::before {
+.vendor-sidebar.collapsed .sidebar-nav li::before {
   content: attr(title);
   position: absolute;
   left: 100%;
@@ -266,13 +266,13 @@
   pointer-events: none;
 }
 
-.superadmin-sidebar.collapsed .sidebar-nav li:hover::before {
+.vendor-sidebar.collapsed .sidebar-nav li:hover::before {
   opacity: 1;
   visibility: visible;
 }
 
 /* Collapsed state dropdown positioning in sidebar */
-.superadmin-sidebar.collapsed .profile-dropdown {
+.vendor-sidebar.collapsed .profile-dropdown {
   left: 15px;
   bottom: 80px;
   z-index: 3000;
@@ -334,37 +334,37 @@
 } */
 
 /* Collapsed State */
-.superadmin-sidebar.collapsed {
+.vendor-sidebar.collapsed {
   width: 60px;
   /* Ensure no horizontal overflow when collapsed */
   overflow-x: hidden;
 }
 
-.superadmin-sidebar.collapsed .header-content {
+.vendor-sidebar.collapsed .header-content {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.superadmin-sidebar.collapsed .logo,
-.superadmin-sidebar.collapsed .subtitle {
+.vendor-sidebar.collapsed .logo,
+.vendor-sidebar.collapsed .subtitle {
   display: none;
 }
 
-.superadmin-sidebar.collapsed .logo-icon {
+.vendor-sidebar.collapsed .logo-icon {
   display: block;
   font-size: 24px;
 }
 
-.superadmin-sidebar.collapsed .collapse-btn {
+.vendor-sidebar.collapsed .collapse-btn {
   margin: 0 auto;
 }
 
-.superadmin-sidebar.collapsed .label {
+.vendor-sidebar.collapsed .label {
   display: none;
 }
 
-.superadmin-sidebar.collapsed .sidebar-nav a {
+.vendor-sidebar.collapsed .sidebar-nav a {
   justify-content: center;
   padding: 10px 14px;
   /* Ensure consistent spacing and prevent text overflow when collapsed */
@@ -372,11 +372,11 @@
   overflow: hidden;
 }
 
-.superadmin-sidebar.collapsed .sidebar-nav li.active::before {
+.vendor-sidebar.collapsed .sidebar-nav li.active::before {
   display: none;
 }
 
-.superadmin-sidebar.collapsed .user-profile {
+.vendor-sidebar.collapsed .user-profile {
   justify-content: center;
   padding: 10px;
   /* Ensure consistent spacing and prevent text overflow when collapsed */
@@ -384,11 +384,11 @@
   overflow: hidden;
 }
 
-.superadmin-sidebar.collapsed .user-info {
+.vendor-sidebar.collapsed .user-info {
   display: none;
 }
 
-.superadmin-sidebar.collapsed .avatar {
+.vendor-sidebar.collapsed .avatar {
   margin: 0 auto;
 }
 
