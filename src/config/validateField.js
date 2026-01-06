@@ -25,11 +25,11 @@ export const VALIDATION_PATTERNS = {
   },
   
   // Mobile number validation (10 digits)
-  MOBILE: {
-    pattern: /^[6-9]\d{9}$/,
-    message: "Please enter a valid 10-digit mobile number"
-  },
-  
+ MOBILE: {
+  pattern: /^[6-9]?\d{0,9}$/,
+  message: "Please enter a valid 10-digit mobile number",
+},
+
   PHONE: {
     pattern: /^[0-9]*$/,
     message: "Invalid phone number",
