@@ -5,9 +5,8 @@ import "./Footer.css";
  * Used to display footer text or custom content
  */
 const Footer = ({ text, children }) => {
-  // Prefer children content if provided,
-  const content = children ?? text;
-  // Footer container
+  // Prefer children content if provided, otherwise use text, otherwise use default
+  const content = children ?? text ?? "v1.0.0 | 2024 Finalyst. All rights reserved.";  // Footer container
   return <div className="footer">{content}</div>;
 };
 

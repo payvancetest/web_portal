@@ -12,20 +12,71 @@
   border-right: 1px solid var(--sidebar-border);
   z-index: 1000;
   transition: width 0.3s ease;
+  /* Prevent horizontal overflow and enable vertical scrolling */
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 /* Header */
 .sidebar-header {
   padding: 15px 18px;
-  border-bottom: 1px solid var(--sidebar-border);
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-
+/* Professional logo styling for sidebar header */
 .header-content {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icon {
+  font-size: 20px;
+  color: var(--purple-500);
+  transition: color 0.2s ease;
+}
+
+.logo-icon:hover {
+  color: var(--purple-600);
+}
+
+.logo-icon.clickable {
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.logo-icon.clickable:hover {
+  color: var(--purple-600);
+  transform: scale(1.1);
+}
+
+/* Collapsed logo container , Users see the layout-sidebar-reverse icon*/
+.collapsed-logo-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.collapsed-logo-container .hover-icon {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  pointer-events: none;
+}
+
+.collapsed-logo-container:hover .hover-icon {
+  opacity: 1;
+  visibility: visible;
+}
+
+.collapsed-logo-container:hover .logo-icon.clickable {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .collapse-btn {
@@ -64,6 +115,8 @@
   flex: 1;
   padding: 12px 8px;
   overflow-y: auto;
+  /* Ensure no horizontal overflow in navigation - prevents horizontal scrollbars */
+  overflow-x: hidden;
 }
 
 .sidebar-nav ul {
@@ -127,7 +180,6 @@
 /* Footer */
 .sidebar-footer {
   padding: 14px;
-  border-top: 1px solid var(--sidebar-border);
 }
 
 .user-profile {
@@ -187,6 +239,46 @@
   z-index: 2000;
 }
 
+/* Custom tooltips for collapsed sidebar */
+.superadmin-sidebar.collapsed .sidebar-nav li {
+  position: relative;
+}
+
+.superadmin-sidebar.collapsed .sidebar-nav li::before {
+  content: attr(title);
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 10px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-primary);
+  box-shadow: var(--shadow-md);
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  z-index: 4000;
+  pointer-events: none;
+}
+
+.superadmin-sidebar.collapsed .sidebar-nav li:hover::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Collapsed state dropdown positioning in sidebar */
+.superadmin-sidebar.collapsed .profile-dropdown {
+  left: 15px;
+  bottom: 80px;
+  z-index: 3000;
+  position: fixed;
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -244,15 +336,24 @@
 /* Collapsed State */
 .superadmin-sidebar.collapsed {
   width: 60px;
+  /* Ensure no horizontal overflow when collapsed */
+  overflow-x: hidden;
 }
 
 .superadmin-sidebar.collapsed .header-content {
-  display: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .superadmin-sidebar.collapsed .logo,
 .superadmin-sidebar.collapsed .subtitle {
   display: none;
+}
+
+.superadmin-sidebar.collapsed .logo-icon {
+  display: block;
+  font-size: 24px;
 }
 
 .superadmin-sidebar.collapsed .collapse-btn {
@@ -266,6 +367,9 @@
 .superadmin-sidebar.collapsed .sidebar-nav a {
   justify-content: center;
   padding: 10px 14px;
+  /* Ensure consistent spacing and prevent text overflow when collapsed */
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .superadmin-sidebar.collapsed .sidebar-nav li.active::before {
@@ -275,6 +379,9 @@
 .superadmin-sidebar.collapsed .user-profile {
   justify-content: center;
   padding: 10px;
+  /* Ensure consistent spacing and prevent text overflow when collapsed */
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .superadmin-sidebar.collapsed .user-info {
@@ -288,6 +395,8 @@
 .profile-dropdown .dropdown-item {
   display: flex;
   align-items: center;
+  /* Added the gap between the icon and names */
+  gap: 12px;
   width: 100%;
   padding: 10px 12px;
   background: none;
