@@ -23,11 +23,22 @@ import InputField from "../../../../components/common/input/InputField.jsx";
 import Button from "../../../../components/common/button/Button.jsx";
 import Checkbox from "../../../../components/common/checkbox/Checkbox.jsx";
 import Footer from "../../../../components/common/footer/Footer.jsx";
+// Theme context for setting theme while signing in
+import { useTheme } from "../../../../context/ThemeContext.jsx";
+// React Router components for routing
 import { useNavigate } from 'react-router-dom';
 import "./SignIn.css";
 
-
 const SignIn = () => {
+
+  // Set theme default for this page
+  const { setTheme } = useTheme();
+
+  useEffect(() => {
+    setTheme("light");
+  }, []);
+  
+  // State to store user email input
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");
@@ -138,6 +149,8 @@ const handleSignup = async () => {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            name="email"
+            validationType="EMAIL"
           />
         
         {/* password input field */}
@@ -146,6 +159,8 @@ const handleSignup = async () => {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            name="password"
+            validationType="EVERYTHING"
           />
         
         {/* remember me and forgot password */}
@@ -210,6 +225,8 @@ const handleSignup = async () => {
               value={fullName} 
               onChange={(e) => setFullName(e.target.value)} 
               placeholder="Enter your full name"
+              name="fullName"
+              validationType="NAME"
             />
             <InputField 
               label="Mobile Number" 
@@ -217,6 +234,8 @@ const handleSignup = async () => {
               value={mobileNumber} 
               onChange={(e) => setMobileNumber(e.target.value)}
               placeholder="Enter your mobile number"
+              name="mobileNumber"
+              validationType="MOBILE"
             />
              <InputField 
               label="Organization Name" 
@@ -231,8 +250,17 @@ const handleSignup = async () => {
               value={email} 
               onChange={(e) => setEmail(e.target.value)} 
               placeholder="Enter your email"
+              name="signupEmail"
+              validationType="EMAIL"
             />
-            <InputField label="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <InputField 
+              label="Password" 
+              type="password" 
+              value={password} 
+              onChange={(e) => setPassword(e.target.value)}
+              name="signupPassword"
+              validationType="PASSWORD"
+            />
             <div className="form-group">
               
 

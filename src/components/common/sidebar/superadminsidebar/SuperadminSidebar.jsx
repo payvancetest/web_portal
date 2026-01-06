@@ -32,13 +32,26 @@ const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
       {/* Header */}
       <div className="sidebar-header">
         <div className="header-content">
-          <span className="logo">Finalyst</span>
+          {/* sidebar header now has a professional logo that provides visual branding */}
+          {!isCollapsed ? (
+            <>
+              <i className="bi bi-lightning-charge-fill logo-icon"></i>
+              <span className="logo">Finalyst</span>
+            </>
+          ) : (
+            // an elegant hover effect that reveals the brand logo
+            <div className="collapsed-logo-container" onClick={() => setIsCollapsed(false)}>
+              <i className="bi bi-layout-sidebar-reverse logo-icon clickable"></i>
+              <i className="bi bi-lightning-charge-fill logo-icon hover-icon"></i>
+            </div>
+          )}
         </div>
         <button 
           className="collapse-btn"
           onClick={() => setIsCollapsed(!isCollapsed)}
         >
-          <i className={`bi ${isCollapsed ? 'bi-chevron-right' : 'bi-chevron-left'}`}></i>
+          {/* when the sidebar collapse at that time the icon like chatgpt show  */}
+          <i className={`bi ${isCollapsed ? '' : 'bi-layout-sidebar-reverse'}`}></i>
         </button>
       </div>
 
@@ -49,6 +62,7 @@ const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
             <li
               key={item.path}
               className={location.pathname === item.path ? 'active' : ''}
+              title={isCollapsed ? item.label : ''}
             >
               <Link to={item.path}>
                 <span className="icon">{item.icon}</span>

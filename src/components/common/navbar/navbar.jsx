@@ -8,7 +8,7 @@ import './Navbar.css';
 const Navbar = ({ isSidebarCollapsed }) => {
   const location = useLocation();
   const [isThemeDropdownOpen, setIsThemeDropdownOpen] = useState(false);
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, isDark, isCustom } = useTheme();
   
   // Determine page title and menu items based on current path
   const getPageConfig = () => {
@@ -50,7 +50,13 @@ const Navbar = ({ isSidebarCollapsed }) => {
             className="navbar-btn theme-btn"
             onClick={() => setIsThemeDropdownOpen(!isThemeDropdownOpen)}
           >
-            <i className="bi bi-moon"></i>
+            {isCustom ? (
+              <i className="bi bi-palette-fill"></i>
+            ) : isDark ? (
+              <i className="bi bi-moon-fill"></i>
+            ) : (
+              <i className="bi bi-sun-fill"></i>
+            )}
           </button>
           <ThemeDropdown 
             isOpen={isThemeDropdownOpen}

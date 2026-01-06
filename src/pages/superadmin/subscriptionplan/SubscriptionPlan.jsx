@@ -6,16 +6,16 @@ import PageContainer from '../../../components/common/pagecontainer/PageContaine
 
 const SubscriptionPlan = () => {
   return (
-    
     <PageContainer>
       <SuperAdminLayout>
-        <div >
-          <h1>Subscription Plan</h1>
-          <p>Welcome to your dashboard!</p>
+        <div className="subscription-plan-page">
+          <div className="plans-header">
+            <h1 className="plans-title">Subscription Plans</h1>
+            <p className="plans-subtitle">Manage your subscription plans and pricing</p>
+          </div>
         </div>
       </SuperAdminLayout>
     </PageContainer>
-   
   );
 };
 

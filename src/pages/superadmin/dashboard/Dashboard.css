@@ -19,7 +19,7 @@
 }
 
 .dashboard-subtitle {
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-size: 1rem;
   margin: 0;
 }
@@ -69,7 +69,7 @@
 }
 
 .card-title {
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-size: 0.875rem;
   font-weight: 500;
   margin: 0 0 0.25rem 0;

@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 // Import theme CSS files directly
 import '../theme/LightTheme.css';
 import '../theme/DarkTheme.css';
+import '../theme/CustomTheme.css';
 
 // Create the theme context
 const ThemeContext = createContext();
@@ -47,6 +48,8 @@ export const ThemeProvider = ({ children }) => {
     // Set the data-theme attribute
     if (theme === 'dark') {
       root.setAttribute('data-theme', 'dark');
+    } else if (theme === 'custom') {
+      root.setAttribute('data-theme', 'custom');
     } else {
       root.removeAttribute('data-theme');
     }
@@ -58,10 +61,23 @@ export const ThemeProvider = ({ children }) => {
       metaThemeColor.name = 'theme-color';
       document.head.appendChild(metaThemeColor);
     }
-    metaThemeColor.content = theme === 'dark' ? '#111827' : '#ffffff';
+    
+    if (theme === 'dark') {
+      metaThemeColor.content = '#111827';
+    } else if (theme === 'custom') {
+      metaThemeColor.content = '#fefbf8';
+    } else {
+      metaThemeColor.content = '#ffffff';
+    }
     
     // Update body class for additional theme targeting
-    document.body.className = theme === 'dark' ? 'dark-mode' : 'light-mode';
+    if (theme === 'dark') {
+      document.body.className = 'dark-mode';
+    } else if (theme === 'custom') {
+      document.body.className = 'custom-mode';
+    } else {
+      document.body.className = 'light-mode';
+    }
   }, [theme]);
 
   // Theme context value
@@ -71,8 +87,10 @@ export const ThemeProvider = ({ children }) => {
     toggleTheme,
     isLight: theme === 'light',
     isDark: theme === 'dark',
+    isCustom: theme === 'custom',
     isDarkMode: theme === 'dark',
-    isLightMode: theme === 'light'
+    isLightMode: theme === 'light',
+    isCustomMode: theme === 'custom'
   };
 
   return (
