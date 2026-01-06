@@ -1,3 +1,20 @@
+/**
+ * Copyright: © 2025 Payvance Innovation Pvt. Ltd.
+ *
+ * Organization: Payvance Innovation Pvt. Ltd.
+ *
+ * This is unpublished, proprietary, confidential source code of Payvance Innovation Pvt. Ltd.
+ * Payvance Innovation Pvt. Ltd. retains all title to and intellectual property rights in these materials.
+ *
+ **/
+
+/**
+ *
+ * author                version        date        change description
+ * Samidha Lahane        1.0.0         01/01/2026   component created
+ * Neha Tembhe           1.0.0         05/01/2026   Integrated signin api
+ *
+ **/
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { authServices } from "../../../../services/apiService";
@@ -31,8 +48,8 @@ useEffect(() => {
     try {
       const response = await authServices.getRoles();
       setRoles(response?.data || []);
-    } catch (error) {
-      toast.error("Failed to fetch roles:", error);
+    } catch {
+      toast.error("Failed to fetch roles");
     }
   };
   fetchRoles();
