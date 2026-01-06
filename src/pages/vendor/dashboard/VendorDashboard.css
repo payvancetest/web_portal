@@ -1,9 +1,9 @@
 /* Dashboard Styles - Using LightTheme.css Variables */
 
 .vendor-dashboard-content {
-  padding: 2rem;
   background-color: var(--bg-secondary);
-  min-height: 100vh;
+  min-height: calc(100vh - var(--navbar-height));
+  margin-top: var(--navbar-height);
 }
 
 /* Dashboard Header */

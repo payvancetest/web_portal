@@ -13,7 +13,7 @@ const AssignedClients = () => {
     <PageContainer>
       <VendorLayout>
         
-        <div className="assigned-clients-page">
+        <div className="assigned-clients-content">
           <div className="assigned-clients-header">
             <h1 className="assigned-clients-title">Assigned Clients</h1>
             <p className="assigned-clients-subtitle">Manage and issue licences to your clients</p>

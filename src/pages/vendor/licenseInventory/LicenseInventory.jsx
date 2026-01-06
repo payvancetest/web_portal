@@ -13,7 +13,7 @@ const LicenseInventory = () => {
     <PageContainer>
       <VendorLayout>
         
-        <div className="license-inventory-page">
+        <div className="license-inventory-content">
           <div className="license-inventory-header">
             <h1 className="license-inventory-title">License Inventory</h1>
             <p className="license-inventory-subtitle">Manage your licence batch requests</p>
