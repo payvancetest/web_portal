@@ -1,14 +1,25 @@
 // src/pages/superadmin/subscriptionplan/SubscriptionPlan.jsx
-import React from 'react';
+import React, { useState } from 'react';
 import './SubscriptionPlan.css';
 import SuperAdminLayout from '../../../layouts/SuperAdminLayout';
 import PageContainer from '../../../components/common/pagecontainer/PageContainer';
 import SubscriptionCard from '../../../components/common/subscriptioncard/SubscriptionCard';
+import PopUp from '../../../components/common/popups/PopUp';
 
 const SubscriptionPlan = () => {
+  const [isCreatePopupOpen, setIsCreatePopupOpen] = useState(false);
+
   const handleEditPlan = (plan) => {
     console.log('Editing plan:', plan);
     // TODO: Implement edit functionality
+  };
+
+  const handleCreatePlan = () => {
+    setIsCreatePopupOpen(true);
+  };
+
+  const handleCloseCreatePopup = () => {
+    setIsCreatePopupOpen(false);
   };
 
   const plans = [
@@ -79,7 +90,7 @@ const SubscriptionPlan = () => {
               <h1 className="subscription-title">Subscription Plans</h1>
               <p className="subscription-subtitle">Manage subscription plans and pricing</p>
             </div>
-            <button className="create-plan-btn">+ Create Plan</button>
+            <button className="create-plan-btn" onClick={handleCreatePlan}>+ Create Plan</button>
           </div>
 
           <div className="plans-grid">
@@ -92,6 +103,30 @@ const SubscriptionPlan = () => {
             ))}
           </div>
         </div>
+        
+        <PopUp 
+          isOpen={isCreatePopupOpen}
+          onClose={handleCloseCreatePopup}
+          title="Create New Subscription Plan"
+          size="large"
+        >
+          <div>
+            <h3>Create a new subscription plan</h3>
+            <p>Form fields for creating a new subscription plan will go here.</p>
+            <div style={{ marginTop: '20px' }}>
+              <button 
+                className="create-plan-btn" 
+                onClick={handleCloseCreatePopup}
+                style={{ marginRight: '10px' }}
+              >
+                Cancel
+              </button>
+              <button className="create-plan-btn">
+                Create Plan
+              </button>
+            </div>
+          </div>
+        </PopUp>
       </SuperAdminLayout>
     </PageContainer>
   );
