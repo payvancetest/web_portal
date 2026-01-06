@@ -12,9 +12,9 @@
  * - size (string): Size modifier (e.g., "small").
  */
 
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import "./OptionInputBox.css";
-import { VALIDATION_PATTERNS } from "../../Config/validateField";
+import { VALIDATION_PATTERNS } from "../../../config/validateField.js";
 import { ToastContainer, toast } from "react-toastify";
 
 const OptionInputBox = ({

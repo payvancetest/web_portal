@@ -19,10 +19,11 @@ import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { authServices } from "../../../../services/apiService";
 import { toast } from "react-toastify";
-import InputField from "../../../../components/common/input/InputField.jsx";
 import Button from "../../../../components/common/button/Button.jsx";
 import Checkbox from "../../../../components/common/checkbox/Checkbox.jsx";
 import Footer from "../../../../components/common/footer/Footer.jsx";
+import InputField from "../../../../components/common/inputfield/InputField.jsx";
+import { OptionInputBox } from "../../../../components/common/optioninputbox/OptionInputBox.jsx";
 // Theme context for setting theme while signing in
 import { useTheme } from "../../../../context/ThemeContext.jsx";
 // React Router components for routing
@@ -228,7 +229,7 @@ const handleSignup = async () => {
               name="fullName"
               validationType="NAME"
             />
-            <InputField 
+            <InputField
               label="Mobile Number" 
               type="tel" 
               value={mobileNumber} 
@@ -264,7 +265,7 @@ const handleSignup = async () => {
             <div className="form-group">
               
 
-              <select
+              <OptionInputBox
                 className="form-select"
                 value={type}
                 onChange={(e) => setType(Number(e.target.value))}
@@ -276,7 +277,7 @@ const handleSignup = async () => {
                     {role.value}
                   </option>
                 ))}
-              </select>
+              </OptionInputBox>
             </div>
 
             <div className="signin-divider">
