@@ -1,11 +1,13 @@
 /* src/pages/superadmin/subscriptionplan/SubscriptionPlan.css */
 
+/* subscription plan container */
 .subscription-container {
     padding: 24px;
     background-color: var(--bg-secondary);
     min-height: calc(100vh - 64px);
 }
 
+/* subscription header */
 .subscription-header {
     display: flex;
     justify-content: space-between;
@@ -14,6 +16,7 @@
     margin-top: 10px;
 }
 
+/* subscription title */
 .subscription-title {
     font-size: 24px;
     font-weight: 700;
@@ -21,12 +24,14 @@
     margin: 0;
 }
 
+/* subscription subtitle */
 .subscription-subtitle {
     color: var(--text-secondary);
     font-size: 14px;
     margin-top: 4px;
 }
 
+/* create plan button */
 .create-plan-btn {
     background-color: var(--button-primary-bg);
     color: var(--text-inverse);
@@ -41,12 +46,14 @@
     margin-top: 15px;
 }
 
+/* create plan button hover */
 .create-plan-btn:hover {
     background-color: var(--button-primary-hover);
     transform: translateY(-1px);
     box-shadow: var(--shadow-md, 0 4px 8px rgba(126, 86, 228, 0.3));
 }
 
+/* plans grid */
 .plans-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -60,6 +67,7 @@
     }
 }
 
+/* Responsive grid layout */
 @media (max-width: 768px) {
     .plans-grid {
         grid-template-columns: 1fr;

@@ -10,17 +10,20 @@
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* when hover of mouse cursor */
 .subscription-card:hover {
     transform: translateY(-8px);
     box-shadow: var(--shadow-xl, 0 20px 40px rgba(126, 86, 228, 0.12));
 }
 
+/* header section */
 .subscription-card-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
 }
 
+/* name section */
 .subscription-card-name {
     font-size: 24px;
     font-weight: 800;
@@ -29,12 +32,7 @@
     letter-spacing: -0.02em;
 }
 
-.subscription-card-desc {
-    color: var(--text-secondary, #666666);
-    font-size: 14px;
-    margin-top: 4px;
-    font-weight: 400;
-}
+
 
 .subscription-status-badge {
     background: var(--success-bg, rgba(34, 197, 94, 0.1));
