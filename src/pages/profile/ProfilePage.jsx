@@ -1,40 +1,44 @@
 import { useSelector } from "react-redux";
 import CAPersonalInfo from "./ca/CAPersonalInfo";
+import VendorPersonalInfo from "./vendor/VendorPersonalInfo";
 import BankDetails from "./common/BankDetails";
 import AddressDetails from "./common/AddressDetails";
-import VendorPersonalInfo from "./vendor/VendorPersonalInfo";
 import SuperAdminLayout from "../../layouts/SuperAdminLayout";
-import PageContainer from "../../components/common/pagecontainer/PageContainer";
+import Button from "../../components/common/button/Button";
 
 const ProfilePage = () => {
-  // Example: roleId from redux auth state
   const roleId = useSelector((state) => state.auth.roleId);
 
-  return (
-    <PageContainer>
-      <SuperAdminLayout>
-    <div className="profile-page">
-      {/* CA PROFILE */}
-      {roleId === 5 && (
-        <>
-       
-          <CAPersonalInfo />
-          <BankDetails />
-          <AddressDetails />
-        </>
-      )}
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Submit profile form");
+  };
 
-      {/* VENDOR PROFILE */}
-      {roleId === 4 && (
-        <>
-          <VendorPersonalInfo />
+  return (
+    <SuperAdminLayout>
+      <form className="form-page" onSubmit={handleSubmit}>
+        <h2 className="form-heading">Profile Details</h2>
+
+        <div className="form-card">
+
+          {/* CA PROFILE */}
+          {roleId === 5 && <CAPersonalInfo />}
+
+          {/* VENDOR PROFILE */}
+          {roleId === 4 && <VendorPersonalInfo />}
+
+          {/* COMMON SECTIONS */}
           <BankDetails />
           <AddressDetails />
-        </>
-      )}
-    </div>
+
+          {/* SUBMIT */}
+          <div className="profile-footer">
+            <Button text="Submit" type="submit" />
+          </div>
+
+        </div>
+      </form>
     </SuperAdminLayout>
-    </PageContainer>
   );
 };
 
