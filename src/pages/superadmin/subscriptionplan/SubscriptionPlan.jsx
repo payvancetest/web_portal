@@ -11,6 +11,7 @@ import OptionInputBox from '../../../components/common/optioninputbox/OptionInpu
 import Checkbox from '../../../components/common/checkbox/Checkbox';
 import Toggle from '../../../components/common/togglebutton/Toggle';
 import SubscriptionCard from '../../../components/common/subscriptioncard/SubscriptionCard';
+import PageHeader from '../../../components/common/pageheader/PageHeader';
 
 // import plan services
 import { planServices } from '../../../services/apiService';
@@ -168,16 +169,12 @@ const fetchPlans = async () => {
       <SuperAdminLayout>
         {/* // subscription container div start */}
         <div className="subscription-container">
-          {/* // subscription header div start */}
-          <div className="subscription-header">
-            {/* subscription title and subtitle div start */}
-            <div>
-              <h1 className="subscription-title">Subscription Plans</h1>
-              <p className="subscription-subtitle">Manage subscription plans and pricing</p>
-            </div>
-            {/* subscription create plan button */}
-            <button className="create-plan-btn" onClick={handleCreatePlan}>Create Plan</button>
-          </div>
+          {/* Page Header Component */}
+          <PageHeader 
+            title="Subscription Plans"
+            subtitle="Manage subscription plans and pricing"
+            button={<button className="create-plan-btn" onClick={handleCreatePlan}>Create Plan</button>}
+          />
 
           {/* subscription plans grid div start */}
           <div className="plans-grid">

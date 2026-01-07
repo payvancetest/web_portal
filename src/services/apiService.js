@@ -53,6 +53,24 @@ export const planServices = {
 };
 
 // ======================================
+// ADD-ON SERVICES
+// ======================================
+export const addonServices = {
+  // create add-on
+  createAddon: (data) =>
+    api.post(API_ENDPOINTS.ADDONS.CREATE, data),
+
+  // fetch all add-ons
+  getAllAddons: () =>
+    api.get(API_ENDPOINTS.ADDONS.LIST),
+
+  // fetch add-on by id
+  getAddonById: (id) =>
+    api.get(API_ENDPOINTS.ADDONS.GET_BY_ID(id)),
+};
+
+
+// ======================================
 // DEFAULT EXPORT (optional)
 // ======================================
 export default api;

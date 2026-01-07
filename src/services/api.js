@@ -14,6 +14,12 @@ export const API_ENDPOINTS = {
     // fetch plan by id
     GET_BY_ID: (id) => `/api/admin/plans/${id}` 
   },
+
+    ADDONS: {
+    CREATE: "/api/admin/addons",
+    LIST: "/api/admin/addons",
+    GET_BY_ID: (id) => `/api/v1/addons/${id}`
+  }
 };
 
 

@@ -1,0 +1,51 @@
+/* src/pages/superadmin/subscriptionplan/AddonPlans.css */
+
+/* Add-on plan page styles */
+.addon-plan-page {
+  padding: 59px;
+  min-height: 100%;
+  background-color: var(--bg-secondary);
+}
+
+/* Page header */
+.addon-plan-header {
+  margin-bottom: 32px;
+  margin-top: 2rem;
+}
+
+/* Add-on plans content */
+.addon-plans-content {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-height: calc(100vh - 200px);
+}
+
+/* Add-on plans grid */
+.addon-plans-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  padding: 16px 0;
+  min-width: max-content;
+}
+
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .addon-plan-page {
+    padding: 16px;
+  }
+  
+  .addon-plan-title {
+    font-size: 24px;
+  }
+  
+  .addon-plans-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .no-addon-plans {
+    padding: 40px 16px;
+  }
+}
