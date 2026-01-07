@@ -11,7 +11,7 @@ import SubscriptionCard from "../../../components/common/subscriptioncard/Subscr
 import PageContainer from "../../../components/common/pagecontainer/PageContainer";
 import Footer from "../../../components/common/footer/Footer";
 
-// ✅ Add-on services
+// Add-on services
 import { addonServices } from "../../../services/apiService";
 
 const AddonPlan = () => {
@@ -20,7 +20,7 @@ const AddonPlan = () => {
   const [loadingAddons, setLoadingAddons] = useState(false);
   const [addons, setAddons] = useState([]);
 
-  // ✅ Add-on form data (matches backend)
+  // Add-on form data (matches backend)
   const [formData, setFormData] = useState({
     code: "",
     name: "",
@@ -110,7 +110,7 @@ const handleSubmitCreateAddon = async () => {
   try {
     const response = await addonServices.createAddon(payload);
     console.log("API RESPONSE →", response.data);
-    alert("Add-on created successfully ✅");
+    alert("Add-on created successfully ");
 
 
       setIsCreatePopupOpen(false);
