@@ -24,6 +24,13 @@ const Navbar = ({ isSidebarCollapsed }) => {
         menuItems: ['Subscription Plans', 'Add-on Plans']
       };
     }
+    // The dashboard page will now display only the title "Dashboard" without any menu items
+    if (location.pathname === '/dashboard') {
+      return {
+        title: 'Dashboard',
+        menuItems: []
+      };
+    }
     return {
       title: 'Dashboard',
       menuItems:['Subscription Plans', 'Add-on Plans']

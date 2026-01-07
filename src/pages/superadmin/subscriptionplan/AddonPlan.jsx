@@ -8,6 +8,8 @@ import PopUp from "../../../components/common/popups/PopUp";
 import InputField from "../../../components/common/inputfield/InputField";
 import OptionInputBox from "../../../components/common/optioninputbox/OptionInputBox";
 import SubscriptionCard from "../../../components/common/subscriptioncard/SubscriptionCard";
+import PageContainer from "../../../components/common/pagecontainer/PageContainer";
+import Footer from "../../../components/common/footer/Footer";
 
 // ✅ Add-on services
 import { addonServices } from "../../../services/apiService";
@@ -140,28 +142,26 @@ const handleSubmitCreateAddon = async () => {
   };
 
   return (
-    <SuperAdminLayout>
-      <div className="addon-plan-page">
-        <PageHeader
-          title="Add-ons"
-          subtitle="Manage usage-based add-ons"
-          button={
-            <button
-              className="create-plan-btn"
-              onClick={handleCreateAddon}
-            >
-              Create Add-on
-            </button>
-          }
-        />
+    // page container component
+    <PageContainer>
+      {/* // super admin layout component */}
+      <SuperAdminLayout>
+        {/* // subscription container div start */}
+        <div className="subscription-container">
+          {/* Page Header Component */}
+          <PageHeader 
+            title="Add-ons"
+            subtitle="Manage usage-based add-ons"
+            button={<button className="create-plan-btn" onClick={handleCreateAddon}>Create Add-on</button>}
+          />
 
-        <div className="addon-plans-content">
-          <div className="addon-plans-grid">
-            {loadingAddons ? (
-              <p>Loading add-ons...</p>
-            ) : addons.length === 0 ? (
-              <p>No add-ons found</p>
-            ) : (
+          {/* subscription plans grid div start */}
+          <div className="plans-grid">
+              {loadingAddons ? (
+                <p>Loading add-ons...</p>
+              ) : addons.length === 0 ? (
+                <p>No add-ons found</p>
+              ) : (
               addons.map((addon) => (
                 <SubscriptionCard
                   key={addon.id}
@@ -170,12 +170,13 @@ const handleSubmitCreateAddon = async () => {
                 />
               ))
             )}
+            
           </div>
         </div>
 
-        {/* ===============================
-            Create Add-on Popup
-        =============================== */}
+        <Footer />
+
+        {/* // subscription create popup div start */}
         <PopUp
           isOpen={isCreatePopupOpen}
           onClose={handleCloseCreatePopup}
@@ -255,8 +256,8 @@ const handleSubmitCreateAddon = async () => {
             </div>
           </div>
         </PopUp>
-      </div>
-    </SuperAdminLayout>
+      </SuperAdminLayout>
+    </PageContainer>
   );
 };
 

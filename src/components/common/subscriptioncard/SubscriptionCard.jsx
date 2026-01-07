@@ -43,23 +43,11 @@ const SubscriptionCard = ({
       </div>
 
       {/* ---------- Stats Section ---------- */}
-      {/* Displays key metrics like code, subscribers, and revenue */}
+      {/* Displays key metrics like code */}
       <div className="subscription-card-stats">
         <div className="subscription-stat-item">
           <span className="subscription-stat-label">CODE</span>
           <span className="subscription-stat-value">{stats.code}</span>
-        </div>
-
-        {/* Subscribers Count */}
-        <div className="subscription-stat-item">
-          <span className="subscription-stat-label">SUBSCRIBERS</span>
-          <span className="subscription-stat-value">{stats.subscribers}</span>
-        </div>
-
-        {/* Revenue Generated */}
-        <div className="subscription-stat-item">
-          <span className="subscription-stat-label">REVENUE</span>
-          <span className="subscription-stat-value">{stats.revenue}</span>
         </div>
       </div>
 

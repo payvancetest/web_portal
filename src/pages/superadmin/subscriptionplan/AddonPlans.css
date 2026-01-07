@@ -15,9 +15,11 @@
 
 /* Add-on plans content */
 .addon-plans-content {
-  overflow-x: auto;
+  overflow-x: scroll;
   overflow-y: hidden;
   max-height: calc(100vh - 200px);
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 
 /* Add-on plans grid */
@@ -25,7 +27,6 @@
   display: flex;
   flex-direction: row;
   gap: 24px;
-  padding: 16px 0;
   min-width: max-content;
 }
 
