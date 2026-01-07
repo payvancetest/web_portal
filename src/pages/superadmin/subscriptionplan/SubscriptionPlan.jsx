@@ -12,8 +12,14 @@ import OptionInputBox from '../../../components/common/optioninputbox/OptionInpu
 // import Checkbox from '../../../components/common/checkbox/Checkbox';
 import Checkbox from '../../../components/common/checkbox/Checkbox';
 
+// import plan services
+import { planServices } from '../../../services/apiService';
+
 const SubscriptionPlan = () => {
   const [isCreatePopupOpen, setIsCreatePopupOpen] = useState(false);
+
+// state for create plan 
+const [isSubmitting, setIsSubmitting] = useState(false);
 
   // form data for create plan
   const [formData, setFormData] = useState({
@@ -50,6 +56,81 @@ const SubscriptionPlan = () => {
       [name]: value
     }));
   };
+  // ======================================
+// CREATE PLAN API CALL
+// ======================================
+const handleSubmitCreatePlan = async () => {
+  setIsSubmitting(true);
+
+  // payload for create plan
+  const payload = {
+    code: formData.planCode,
+    name: formData.planName,
+    is_active: formData.status === '1' ? '1' : '0',
+    is_separate_db: formData.databaseShared ? '0' : '1',
+    plan_limitation: {
+      allowed_user_count: Number(formData.allowedUsers),
+      allowed_company_count: Number(formData.allowedCompany),
+    },
+    plan_price: {
+      billing_period: formData.periodType,
+      currency: 'INR',
+      amount: Number(formData.planPrice),
+    },
+  };
+
+  // create plan api call response
+  try {
+    const response = await planServices.createPlan(payload);
+    console.log('Plan created:', response.data);
+
+    alert('Subscription plan created successfully ✅');
+
+    // close popup
+    setIsCreatePopupOpen(false);
+
+    // reset form (optional but recommended)
+    setFormData({
+      planCode: '',
+      planName: '',
+      allowedUsers: '',
+      allowedCompany: '',
+      periodType: 'monthly',
+      planPrice: '',
+      status: 'active',
+      databaseShared: true,
+    });
+
+    // 🔜 later you can refresh plan list here
+  } catch (error) {
+  console.error("Create plan full error:", error);
+
+  if (error.response) {
+    // Server responded but with error status
+    console.error("Status:", error.response.status);
+    console.error("Response data:", error.response.data);
+    console.error("Headers:", error.response.headers);
+
+    alert(
+      error.response.data?.message ||
+      error.response.data?.error ||
+      "Server rejected the request"
+    );
+  } else if (error.request) {
+    // Request was sent but no response
+    console.error("No response received:", error.request);
+    alert("No response from server. Check backend / network.");
+  } else {
+    // Something else failed
+    console.error("Error message:", error.message);
+    alert(error.message);
+  }
+}
+ finally {
+    setIsSubmitting(false);
+  }
+};
+
 
   // plans data now its hardcoded
   const plans = [
@@ -242,9 +323,14 @@ const SubscriptionPlan = () => {
             </div>
 
             <div className="form-actions">
-              <button className="btn-full btn-primary">
-                Create Plan
+              <button
+                  className="btn-full btn-primary"
+                  onClick={handleSubmitCreatePlan}
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? 'Creating...' : 'Create Plan'}
               </button>
+
             </div>
           </div>
           {/* popup footer div end */}

@@ -37,6 +37,14 @@ export const authServices = {
 };
 
 // ======================================
+// PLAN SERVICES
+// ======================================
+export const planServices = {
+  createPlan: (data) =>
+    api.post(API_ENDPOINTS.PLANS.CREATE, data),
+};
+
+// ======================================
 // DEFAULT EXPORT (optional)
 // ======================================
 export default api;

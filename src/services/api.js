@@ -6,6 +6,10 @@ export const API_ENDPOINTS = {
     ROLE: "/api/roles/dropdown",
     SIGNUP: "/api/tenants/signup"
   },
+  // ADMIN ENDPOINTS
+    PLANS: {
+    CREATE: "/api/admin/plans",
+  },
 };
 
 
