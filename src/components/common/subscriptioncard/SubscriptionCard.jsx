@@ -30,7 +30,9 @@ const SubscriptionCard = ({
           <p className="subscription-card-desc">{subtitle}</p>
         </div>
           {/* Status badge (e.g., Active / Inactive) */}
-        <span className="subscription-status-badge">{status}</span>
+        <span className={`subscription-status-badge ${status.toLowerCase() === 'active' ? 'status-active' : 'status-inactive'}`}>
+          {status}
+        </span>
       </div>
 
       {/* ---------- Pricing Section ---------- */}

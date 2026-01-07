@@ -65,8 +65,10 @@
 
 /* added the horizontal scroll */
 .plans-grid .subscription-card {
-    min-width: 320px;
     flex-shrink: 0;
+    /* added the margin for the card */
+    margin-top: 10px;
+    margin-bottom: 10px;
 }
 
 /* Responsive grid layout */
@@ -74,6 +76,7 @@
     .plans-grid {
         flex-wrap: wrap;
     }
+
     /* added the horizontal scroll with respect to the screen size */
     .plans-grid .subscription-card {
         min-width: calc(50% - 12px);
@@ -87,11 +90,11 @@
         flex-wrap: wrap;
         flex-direction: column;
     }
-    
+
     .plans-grid .subscription-card {
         min-width: 100%;
     }
-    
+
     .form-row {
         grid-template-columns: 1fr;
         gap: 20px;

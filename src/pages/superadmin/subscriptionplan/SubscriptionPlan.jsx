@@ -3,14 +3,14 @@ import React, { useState, useEffect } from 'react';
 import './SubscriptionPlan.css';
 import SuperAdminLayout from '../../../layouts/SuperAdminLayout';
 import PageContainer from '../../../components/common/pagecontainer/PageContainer';
-import SubscriptionCard from '../../../components/common/subscriptioncard/SubscriptionCard';
+import Button from '../../../components/common/button/Button';
 import PopUp from '../../../components/common/popups/PopUp';
-// import InputField from '../../../components/common/inputfield/InputField';
 import InputField from '../../../components/common/inputfield/InputField';
-// import OptionInputBox from '../../../components/common/optioninputbox/OptionInputBox';
 import OptionInputBox from '../../../components/common/optioninputbox/OptionInputBox';
 // import Checkbox from '../../../components/common/checkbox/Checkbox';
 import Checkbox from '../../../components/common/checkbox/Checkbox';
+import Toggle from '../../../components/common/togglebutton/Toggle';
+import SubscriptionCard from '../../../components/common/subscriptioncard/SubscriptionCard';
 
 // import plan services
 import { planServices } from '../../../services/apiService';
@@ -181,11 +181,11 @@ const fetchPlans = async () => {
 
           {/* subscription plans grid div start */}
           <div className="plans-grid">
-            {loadingPlans ? (
-              <p>Loading subscription plans...</p>
-            ) : plans.length === 0 ? (
-              <p>No subscription plans found</p>
-            ) : (
+              {loadingPlans ? (
+                <p>Loading subscription plans...</p>
+              ) : plans.length === 0 ? (
+                <p>No subscription plans found</p>
+              ) : (
               plans.map((plan) => (
                 <SubscriptionCard
                   key={plan.id}
@@ -235,7 +235,6 @@ const fetchPlans = async () => {
                 value={formData.allowedUsers}
                 onChange={handleInputChange}
                 type="number"
-                validationType="NUMBER"
                 required
                 classN="large"
               />
@@ -245,7 +244,6 @@ const fetchPlans = async () => {
                 value={formData.allowedCompany}
                 onChange={handleInputChange}
                 type="number"
-                validationType="NUMBER"
                 required
                 classN="large"
               />
@@ -288,14 +286,13 @@ const fetchPlans = async () => {
                 required
                 classN="large"
               />
-              <div style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
-                <Checkbox
-                  label="Shared by default"
-                  checked={formData.databaseShared}
-                  onChange={(e) => setFormData(prev => ({ ...prev, databaseShared: e.target.checked }))}
-                  id="database-shared"
-                />
-              </div>
+              <Toggle
+                isOn={!formData.databaseShared}
+                onToggle={(newValue) => setFormData(prev => ({ ...prev, databaseShared: !newValue }))}
+                labelOn="Separate Database"
+                labelOff="Shared Database"
+                size="medium"
+              />
             </div>
 
             <div className="form-actions">
