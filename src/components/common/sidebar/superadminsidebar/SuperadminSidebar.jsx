@@ -64,6 +64,7 @@ const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
           {menuItems.map((item) => (
             <li
               key={item.path}
+              // it checks the current path and if it matches the item path then it will add active class
               className={(location.pathname === item.path) || (item.label === 'Plans' && isPlanRelatedRoute) ? 'active' : ''}
               title={isCollapsed ? item.label : ''}
             >
