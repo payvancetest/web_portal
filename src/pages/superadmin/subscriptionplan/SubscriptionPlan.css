@@ -55,23 +55,43 @@
 
 /* plans grid */
 .plans-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
     gap: 24px;
+    /* added the horizontal scroll */
+    max-height: 70vh;
+    overflow-x: auto;
+    padding-right: 8px;
+}
+
+/* added the horizontal scroll */
+.plans-grid .subscription-card {
+    min-width: 320px;
+    flex-shrink: 0;
 }
 
 /* Responsive grid layout */
 @media (max-width: 1190px) {
     .plans-grid {
-        grid-template-columns: repeat(2, 1fr);
+        flex-wrap: wrap;
+    }
+    /* added the horizontal scroll with respect to the screen size */
+    .plans-grid .subscription-card {
+        min-width: calc(50% - 12px);
     }
 }
 
 /* Responsive grid layout */
 @media (max-width: 768px) {
     .plans-grid {
-        grid-template-columns: 1fr;
+        /* added the horizontal scroll with respect to the screen size */
+        flex-wrap: wrap;
+        flex-direction: column;
     }
+    
+    .plans-grid .subscription-card {
+        min-width: 100%;
+    }
+    
     .form-row {
         grid-template-columns: 1fr;
         gap: 20px;

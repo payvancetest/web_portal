@@ -1,5 +1,5 @@
 // src/pages/superadmin/subscriptionplan/SubscriptionPlan.jsx
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './SubscriptionPlan.css';
 import SuperAdminLayout from '../../../layouts/SuperAdminLayout';
 import PageContainer from '../../../components/common/pagecontainer/PageContainer';
@@ -20,6 +20,17 @@ const SubscriptionPlan = () => {
 
 // state for create plan 
 const [isSubmitting, setIsSubmitting] = useState(false);
+
+// state for plans for subscription card
+const [plans, setPlans] = useState([]);
+// state for loading 
+const [loadingPlans, setLoadingPlans] = useState(false);
+
+  // Fetch plans on component mount
+  useEffect(() => {
+    fetchPlans();
+  }, []);
+
 
   // form data for create plan
   const [formData, setFormData] = useState({
@@ -66,7 +77,8 @@ const handleSubmitCreatePlan = async () => {
   const payload = {
     code: formData.planCode,
     name: formData.planName,
-    is_active: formData.status === '1' ? '1' : '0',
+    // description: formData.planDescription,active/inactive
+    is_active: formData.status === 'active' ? '1' : '0',
     is_separate_db: formData.databaseShared ? '0' : '1',
     plan_limitation: {
       allowed_user_count: Number(formData.allowedUsers),
@@ -82,9 +94,6 @@ const handleSubmitCreatePlan = async () => {
   // create plan api call response
   try {
     const response = await planServices.createPlan(payload);
-    console.log('Plan created:', response.data);
-
-    alert('Subscription plan created successfully ✅');
 
     // close popup
     setIsCreatePopupOpen(false);
@@ -101,96 +110,56 @@ const handleSubmitCreatePlan = async () => {
       databaseShared: true,
     });
 
+    // fetch plans again to show the newly created plan
+    await fetchPlans();
+
     // 🔜 later you can refresh plan list here
-  } catch (error) {
-  console.error("Create plan full error:", error);
-
-  if (error.response) {
-    // Server responded but with error status
-    console.error("Status:", error.response.status);
-    console.error("Response data:", error.response.data);
-    console.error("Headers:", error.response.headers);
-
-    alert(
-      error.response.data?.message ||
-      error.response.data?.error ||
-      "Server rejected the request"
-    );
-  } else if (error.request) {
-    // Request was sent but no response
-    console.error("No response received:", error.request);
-    alert("No response from server. Check backend / network.");
-  } else {
-    // Something else failed
-    console.error("Error message:", error.message);
-    alert(error.message);
   }
-}
  finally {
     setIsSubmitting(false);
   }
 };
 
 
-  // plans data now its hardcoded
-  const plans = [
-    {
-      id: 1,
-      name: "Starter",
-      subtitle: "Perfect for small businesses",
-      status: "ACTIVE",
-      price: "999",
-      period: "per 1 month",
+// ======================================
+// FETCH PLANS API CALL
+// ======================================
+const fetchPlans = async () => {
+  setLoadingPlans(true);
+  try {
+    const response = await planServices.getAllPlans();
+    // backend usually sends array directly or inside data
+    const apiPlans = response.data;
+
+    // Map backend response → UI card format
+    const mappedPlans = apiPlans.map((plan) => ({
+      id: plan.id,
+      name: plan.name,
+      subtitle: plan.code,
+      status: plan.is_active === "1" ? "ACTIVE" : "INACTIVE",
+      price: plan.plan_price?.amount ?? 0,
+      period:
+        plan.plan_price?.billing_period === "yearly"
+          ? "per 12 months"
+          : "per 1 month",
       stats: {
-        code: "SUB-START",
-        subscribers: "45",
-        revenue: "₹45k"
+        code: plan.code,
+        subscribers: "-",
+        revenue: "-"
       },
       features: [
-        "Up to 5 licenses",
-        "Basic support",
-        "Email notifications"
+        `Users: ${plan.plan_limitation?.allowed_user_count}`,
+        `Companies: ${plan.plan_limitation?.allowed_company_count}`,
+        plan.is_separate_db === "1" ? "Separate DB" : "Shared DB"
       ]
-    },
-    {
-      id: 2,
-      name: "Professional",
-      subtitle: "For growing teams",
-      status: "ACTIVE",
-      price: "2,499",
-      period: "per 1 month",
-      stats: {
-        code: "SUB-PRO",
-        subscribers: "128",
-        revenue: "₹320k"
-      },
-      features: [
-        "Up to 25 licenses",
-        "Priority support",
-        "Advanced analytics",
-        "API access"
-      ]
-    },
-    {
-      id: 3,
-      name: "Enterprise",
-      subtitle: "For large organizations",
-      status: "ACTIVE",
-      price: "9,999",
-      period: "per 12 months",
-      stats: {
-        code: "SUB-ENT",
-        subscribers: "23",
-        revenue: "₹230k"
-      },
-      features: [
-        "Unlimited licenses",
-        "24/7 dedicated support",
-        "Custom integrations",
-        "White label"
-      ]
-    }
-  ];
+    }));
+
+    setPlans(mappedPlans);
+  } finally {
+    setLoadingPlans(false);
+  }
+};
+
 
   return (
     // page container component
@@ -212,14 +181,21 @@ const handleSubmitCreatePlan = async () => {
 
           {/* subscription plans grid div start */}
           <div className="plans-grid">
-            {plans.map((plan) => (
-              <SubscriptionCard
-                key={plan.id}
-                plan={plan}
-                onEdit={handleEditPlan}
-              />
-            ))}
+            {loadingPlans ? (
+              <p>Loading subscription plans...</p>
+            ) : plans.length === 0 ? (
+              <p>No subscription plans found</p>
+            ) : (
+              plans.map((plan) => (
+                <SubscriptionCard
+                  key={plan.id}
+                  plan={plan}
+                  onEdit={handleEditPlan}
+                />
+              ))
+            )}
           </div>
+
         </div>
 
         {/* // subscription create popup div start */}

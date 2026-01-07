@@ -9,6 +9,10 @@ export const API_ENDPOINTS = {
   // ADMIN ENDPOINTS
     PLANS: {
     CREATE: "/api/admin/plans",
+    // fetch all plans
+    LIST: "/api/admin/plans",       
+    // fetch plan by id
+    GET_BY_ID: (id) => `/api/admin/plans/${id}` 
   },
 };
 

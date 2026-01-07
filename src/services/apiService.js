@@ -42,6 +42,14 @@ export const authServices = {
 export const planServices = {
   createPlan: (data) =>
     api.post(API_ENDPOINTS.PLANS.CREATE, data),
+
+  // fetch all plans
+  getAllPlans: () =>
+    api.get(API_ENDPOINTS.PLANS.LIST),
+
+  // fetch plan by id
+  getPlanById: (id) =>
+    api.get(API_ENDPOINTS.PLANS.GET_BY_ID(id)),
 };
 
 // ======================================
