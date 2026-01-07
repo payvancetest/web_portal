@@ -40,7 +40,7 @@ const Navbar = ({ isSidebarCollapsed }) => {
   const { title, menuItems } = getPageConfig();
 
   const handleThemeChange = (selectedTheme) => {
-    console.log('Theme changed to:', selectedTheme);
+
     // Set the theme using ThemeContext
     setTheme(selectedTheme);
   };

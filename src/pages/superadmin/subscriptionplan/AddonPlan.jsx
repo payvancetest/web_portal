@@ -37,21 +37,25 @@ const AddonPlan = () => {
   // ===============================
   // Handlers
   // ===============================
+
+  // Handle input changes
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  // Handle create add-on
   const handleCreateAddon = () => {
     setIsCreatePopupOpen(true);
   };
 
+  // Handle close create popup
   const handleCloseCreatePopup = () => {
     setIsCreatePopupOpen(false);
   };
 
+  // Handle edit add-on
   const handleEditAddon = (addon) => {
-    console.log("Edit addon:", addon);
   };
 
   // ===============================
@@ -60,8 +64,10 @@ const AddonPlan = () => {
   const fetchAddons = async () => {
     setLoadingAddons(true);
     try {
+      // Fetch add-ons from API
       const response = await addonServices.getAllAddons();
 
+      // Map API response to UI format
       const mappedAddons = response.data.map((addon) => ({
         id: addon.id,
         name: addon.name,
@@ -81,9 +87,7 @@ const AddonPlan = () => {
       }));
 
       setAddons(mappedAddons);
-    } catch (error) {
-      console.error("Failed to fetch add-ons:", error);
-      alert("Failed to load add-ons");
+    
     } finally {
       setLoadingAddons(false);
     }
@@ -92,9 +96,11 @@ const AddonPlan = () => {
   // ===============================
   // Create Add-on
   // ===============================
+  // Handle create add-on submit
 const handleSubmitCreateAddon = async () => {
   setIsSubmitting(true);
 
+  // Payload for create add-on
   const payload = {
     code: formData.code,
     name: formData.name,
@@ -104,15 +110,10 @@ const handleSubmitCreateAddon = async () => {
     status: formData.status,
   };
 
-  // 🔴 ADD THIS
-  console.log("CREATE ADDON PAYLOAD →", payload);
-
   try {
+    // Create add-on in API
     const response = await addonServices.createAddon(payload);
-    console.log("API RESPONSE →", response.data);
-    alert("Add-on created successfully ");
-
-
+    // create add-on popup
       setIsCreatePopupOpen(false);
       setFormData({
         code: "",
@@ -124,18 +125,6 @@ const handleSubmitCreateAddon = async () => {
       });
 
       await fetchAddons();
-    } catch (error) {
-      console.error("Create add-on error:", error);
-
-      if (error.response) {
-        alert(
-          error.response.data?.message ||
-            error.response.data?.error ||
-            "Server rejected the request"
-        );
-      } else {
-        alert("Network / server error");
-      }
     } finally {
       setIsSubmitting(false);
     }
@@ -172,19 +161,23 @@ const handleSubmitCreateAddon = async () => {
             )}
             
           </div>
+          {/* subscription plans grid div end */}
         </div>
+        {/* subscription create popup div end */}
 
         <Footer />
 
-        {/* // subscription create popup div start */}
+      {/* popup div start */}
         <PopUp
           isOpen={isCreatePopupOpen}
           onClose={handleCloseCreatePopup}
           title="Create New Add-on"
           size="large"
         >
+          {/* create plan form div start */}
           <div className="create-plan-form">
             <div className="form-row">
+              {/* add-on code input field */}
               <InputField
                 label="Add-on Code"
                 name="code"
@@ -195,6 +188,7 @@ const handleSubmitCreateAddon = async () => {
                 classN="large"
                 placeholder="WHATSAPP_MSG"
               />
+              {/* add-on name input field */}
               <InputField
                 label="Add-on Name"
                 name="name"
@@ -208,6 +202,7 @@ const handleSubmitCreateAddon = async () => {
             </div>
 
             <div className="form-row">
+              {/* add-on unit input field */}
               <InputField
                 label="Unit"
                 name="unit"
@@ -218,6 +213,7 @@ const handleSubmitCreateAddon = async () => {
                 classN="large"
                 placeholder="msg"
               />
+              {/* add-on unit price input field */}
               <InputField
                 label="Unit Price (INR)"
                 name="unit_price"
@@ -231,6 +227,7 @@ const handleSubmitCreateAddon = async () => {
             </div>
 
             <div className="form-row">
+              {/* add-on status input field */}
               <OptionInputBox
                 label="Status"
                 name="status"
@@ -245,7 +242,9 @@ const handleSubmitCreateAddon = async () => {
               />
             </div>
 
+            {/* form actions div start */}
             <div className="form-actions">
+              {/* button to create add-on */}
               <button
                 className="btn-full btn-primary"
                 onClick={handleSubmitCreateAddon}
@@ -256,6 +255,7 @@ const handleSubmitCreateAddon = async () => {
             </div>
           </div>
         </PopUp>
+        {/* popup div end */}
       </SuperAdminLayout>
     </PageContainer>
   );

@@ -193,9 +193,11 @@ const fetchPlans = async () => {
             )}
             
           </div>
+          {/* subscription create popup div end */}
         </div>
 
         {/* // subscription create popup div start */}
+        {/* popup div start */}
         <PopUp
           isOpen={isCreatePopupOpen}
           onClose={handleCloseCreatePopup}
@@ -205,6 +207,7 @@ const fetchPlans = async () => {
           {/* added input fields */}
           <div className="create-plan-form">
             <div className="form-row">
+              {/* plan code */}
               <InputField
                 label="Plan Code"
                 name="planCode"
@@ -214,6 +217,7 @@ const fetchPlans = async () => {
                 required
                 classN="large"
               />
+              {/* plan name */}
               <InputField
                 label="Plan Name"
                 name="planName"
@@ -226,6 +230,7 @@ const fetchPlans = async () => {
             </div>
 
             <div className="form-row">
+              {/* allowed users */}
               <InputField
                 label="Allowed Users"
                 name="allowedUsers"
@@ -235,6 +240,7 @@ const fetchPlans = async () => {
                 required
                 classN="large"
               />
+              {/* allowed company */}
               <InputField
                 label="Allowed Company"
                 name="allowedCompany"
@@ -247,6 +253,7 @@ const fetchPlans = async () => {
             </div>
 
             <div className="form-row">
+              {/* period type */}
               <OptionInputBox
                 label="Period Type"
                 name="periodType"
@@ -259,6 +266,7 @@ const fetchPlans = async () => {
                 required
                 classN="large"
               />
+              {/* plan price */}
               <InputField
                 label="Plan Price (INR)"
                 name="planPrice"
@@ -271,6 +279,7 @@ const fetchPlans = async () => {
             </div>
 
             <div className="form-row">
+              {/* status */}
               <OptionInputBox
                 label="Status"
                 name="status"
@@ -282,7 +291,8 @@ const fetchPlans = async () => {
                 ]}
                 required
                 classN="large"
-              />
+              />  
+              {/* database shared or  not */}
               <Toggle
                 isOn={!formData.databaseShared}
                 onToggle={(newValue) => setFormData(prev => ({ ...prev, databaseShared: !newValue }))}
@@ -303,7 +313,7 @@ const fetchPlans = async () => {
 
             </div>
           </div>
-          {/* popup footer div end */}
+          {/* create plan form div end */}
         </PopUp>
         {/*  popup div end */}
       </SuperAdminLayout>
