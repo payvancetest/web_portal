@@ -4,8 +4,6 @@
 
 .form-page {
   padding: 20px;
-  height: calc(100vh - 50px); /* below navbar */
-  overflow-y: auto;          /* ENABLE SCROLL */
   box-sizing: border-box;
   margin-top: 25px;
 }
@@ -26,10 +24,14 @@
    =============================== */
 
 .form-card {
-  background: #ffffff;
+  background: #ffffffc8;
   padding: 20px;
-  border-radius: 10px;
+  /* border-radius: 10px; */
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  border: 1px solid #000000; 
+  height: calc(100vh - 220px);
+  overflow-y: auto;            /* ENABLE SCROLL */
+  
 }
 
 /* ===============================
@@ -44,13 +46,15 @@
   margin-bottom: 0;
 }
 
-.form-section-title {
-  font-size: 16px;
+.profile-section-title {
+  font-size: 15px;
   font-weight: 600;
+  color: white;
+  padding: 6px 0;
   margin-bottom: 14px;
-  color: #374151;
-  border-bottom: 1px solid #e5e7eb;
-  padding-bottom: 6px;
+  border-bottom: 1px solid #cfd8d8;
+  background-color: #2f4f4f;
+  padding-left: 10px;
 }
 
 /* ===============================

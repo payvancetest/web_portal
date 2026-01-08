@@ -15,9 +15,9 @@
   width: 100%;
   padding: 12px 16px;
   padding-right: 40px; /* space for arrow */
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  font-size: 14px;
+  border: 2px solid grey;
+  border-radius: 6px;
+  font-size: 12px;
   outline: none;
   background-color: #ffffff;
   color: #374151;
@@ -53,8 +53,8 @@ select option:disabled {
   transform: translateY(-50%);
   background-color: #ffffff;
   padding: 0 4px;
-  color: #9ca3af;
-  font-size: 14px;
+  color: black;
+  font-size: 12px;
   font-weight: 500;
   transition: all 0.2s ease;
   pointer-events: none;
@@ -127,4 +127,12 @@ table .select-container::after {
     font-size: 16px; /* prevent iOS zoom */
     padding: 14px 16px;
   }
+}
+.custom-select-arrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  cursor: pointer;
 }
