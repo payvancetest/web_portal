@@ -1,6 +1,7 @@
 import { useState } from "react";
 import InputField from "../../../components/common/inputfield/InputField";
 import OptionInputBox from "../../../components/common/optioninputbox/OptionInputBox";
+import { formConfig } from "../../../config/formConfig";
 
 const VendorPersonalInfo = () => {
   const [vendorData, setVendorData] = useState({
@@ -29,7 +30,7 @@ const VendorPersonalInfo = () => {
       {/* Row 1 */}
       <div className="form-row-4">
         <InputField
-          label="Vendor / Business Name"
+          label={formConfig.vendorprofile.vendorname.label}
           name="businessName"
           value={vendorData.businessName}
           onChange={(e) => handleChange("businessName", e.target.value)}
@@ -39,7 +40,7 @@ const VendorPersonalInfo = () => {
         />
 
         <InputField
-          label="Mobile Number"
+          label={formConfig.signin.mobileno.label}
           name="mobile"
           value={vendorData.mobile}
           onChange={(e) => handleChange("mobile", e.target.value)}
@@ -49,7 +50,7 @@ const VendorPersonalInfo = () => {
         />
 
         <InputField
-          label="Email ID"
+          label={formConfig.signin.email.label}
           name="email"
           value={vendorData.email}
           onChange={(e) => handleChange("email", e.target.value)}
@@ -58,7 +59,7 @@ const VendorPersonalInfo = () => {
         />
 
         <InputField
-          label="Years of Experience"
+          label={formConfig.vendorprofile.yearofexperience.label}
           name="yearsOfExperience"
           value={vendorData.yearsOfExperience}
           onChange={(e) => handleChange("yearsOfExperience", e.target.value)}
@@ -71,7 +72,7 @@ const VendorPersonalInfo = () => {
       {/* Row 2 */}
       <div className="form-row-4">
         <InputField
-          label="Password"
+          label={formConfig.signin.password.label}
           type="password"
           name="password"
           value={vendorData.password}
@@ -81,7 +82,7 @@ const VendorPersonalInfo = () => {
         />
 
         <InputField
-          label="Confirm Password"
+          label={formConfig.signin.confirmPassword.label}
           type="password"
           name="confirmPassword"
           value={vendorData.confirmPassword}
@@ -91,7 +92,7 @@ const VendorPersonalInfo = () => {
         />
 
         <OptionInputBox
-          label="Vendor Type"
+          label={formConfig.vendorprofile.vendortype.label}
           name="vendorType"
           value={vendorData.vendorType}
           onChange={(value) => handleChange("vendorType", value)}
@@ -105,7 +106,7 @@ const VendorPersonalInfo = () => {
         />
 
         <InputField
-          label="GST No"
+          label={formConfig.vendorprofile.gstno.label}
           name="gstNo"
           value={vendorData.gstNo}
           onChange={(e) => handleChange("gstNo", e.target.value)}
@@ -116,7 +117,7 @@ const VendorPersonalInfo = () => {
       {/* Row 3 */}
       <div className="form-row-4">
       <InputField
-        label="CIN No"
+        label={formConfig.vendorprofile.cinno.label}
         name="cinNo"
         value={vendorData.cinNo}
         onChange={(e) => handleChange("cinNo", e.target.value)}
@@ -125,7 +126,7 @@ const VendorPersonalInfo = () => {
       />
 
       <InputField
-        label="PAN No"
+        label={formConfig.vendorprofile.panno.label}
         name="panNo"
         value={vendorData.panNo}
         onChange={(e) => handleChange("panNo", e.target.value)}
@@ -134,7 +135,7 @@ const VendorPersonalInfo = () => {
       />
 
       <InputField
-        label="TAN No"
+        label={formConfig.vendorprofile.tanno.label}
         name="tanNo"
         value={vendorData.tanNo}
         onChange={(e) => handleChange("tanNo", e.target.value)}
@@ -143,7 +144,7 @@ const VendorPersonalInfo = () => {
       />
 
       <InputField
-        label="Aadhaar No"
+        label={formConfig.caprofile.aadhaar.label}
         name="aadhaarNo"
         value={vendorData.aadhaarNo}
         onChange={(e) => handleChange("aadhaarNo", e.target.value)}
@@ -151,7 +152,6 @@ const VendorPersonalInfo = () => {
         required
       />
     </div>
-
     </div>
   );
 };

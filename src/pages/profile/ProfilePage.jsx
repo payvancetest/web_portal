@@ -17,8 +17,13 @@ const ProfilePage = () => {
   return (
     <SuperAdminLayout>
       <form className="form-page" onSubmit={handleSubmit}>
-        <h2 className="form-heading">Profile Details</h2>
-
+        <h2 className="form-heading">
+        {roleId === 5
+          ? "CA Profile Details"
+          : roleId === 4
+          ? "Vendor Profile Details"
+          : "Profile Details"}
+        </h2>
         <div className="form-card">
 
           {/* CA PROFILE */}

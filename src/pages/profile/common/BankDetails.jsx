@@ -1,5 +1,6 @@
 import { useState } from "react";
 import InputField from "../../../components/common/inputfield/InputField";
+import { formConfig } from "../../../config/formConfig";
 
 const BankDetails = () => {
   const [bankData, setBankData] = useState({
@@ -19,7 +20,7 @@ const BankDetails = () => {
 
       <div className="form-row-4">
         <InputField
-          label="Bank Name"
+          label={formConfig.bankdetails.bankname.label}
           name="bankName"
           value={bankData.bankName}
           onChange={(e) => handleChange("bankName", e.target.value)}
@@ -29,7 +30,7 @@ const BankDetails = () => {
         />
 
         <InputField
-          label="Branch Name"
+          label={formConfig.bankdetails.branchname.label}
           name="branchName"
           value={bankData.branchName}
           onChange={(e) => handleChange("branchName", e.target.value)}
@@ -39,7 +40,7 @@ const BankDetails = () => {
         />
 
         <InputField
-          label="Account Number"
+          label={formConfig.bankdetails.accountno.label}
           name="accountNumber"
           value={bankData.accountNumber}
           onChange={(e) => handleChange("accountNumber", e.target.value)}
@@ -49,7 +50,7 @@ const BankDetails = () => {
         />
 
         <InputField
-          label="IFSC Code"
+          label={formConfig.bankdetails.ifsccode.label}
           name="ifscCode"
           value={bankData.ifscCode}
           onChange={(e) => handleChange("ifscCode", e.target.value)}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import InputField from "../../../components/common/inputfield/InputField";
+import { formConfig } from "../../../config/formConfig";
 
 const AddressDetails = () => {
   const [addressData, setAddressData] = useState({
@@ -28,7 +29,7 @@ const AddressDetails = () => {
       {/* Row 1 */}
       <div className="form-row-4">
         <InputField
-          label="House / Building No"
+          label={formConfig.address.houseno.label}
           name="houseNo"
           value={addressData.houseNo}
           onChange={(e) => handleChange("houseNo", e.target.value)}
@@ -38,7 +39,7 @@ const AddressDetails = () => {
         />
 
         <InputField
-          label="House / Building Name"
+          label={formConfig.address.housename.label}
           name="buildingName"
           value={addressData.buildingName}
           onChange={(e) => handleChange("buildingName", e.target.value)}
@@ -47,7 +48,7 @@ const AddressDetails = () => {
         />
 
         <InputField
-          label="Road / Area / Place"
+          label={formConfig.address.roadareaplace.label}
           name="area"
           value={addressData.area}
           onChange={(e) => handleChange("area", e.target.value)}
@@ -57,7 +58,7 @@ const AddressDetails = () => {
         />
 
         <InputField
-          label="Landmark"
+          label={formConfig.address.landmark.label}
           name="landmark"
           value={addressData.landmark}
           onChange={(e) => handleChange("landmark", e.target.value)}
@@ -69,7 +70,7 @@ const AddressDetails = () => {
       {/* Row 2 */}
       <div className="form-row-4">
         <InputField
-          label="Country"
+          label={formConfig.address.country.label}
           name="country"
           value={addressData.country}
           onChange={(e) => handleChange("country", e.target.value)}
@@ -79,7 +80,7 @@ const AddressDetails = () => {
         />
 
         <InputField
-          label="Pincode"
+          label={formConfig.address.pincode.label}
           name="pincode"
           value={addressData.pincode}
           onChange={(e) => handleChange("pincode", e.target.value)}
@@ -89,7 +90,7 @@ const AddressDetails = () => {
         />
 
         <InputField
-          label="City"
+          label={formConfig.address.city.label}
           name="city"
           value={addressData.city}
           onChange={(e) => handleChange("city", e.target.value)}
@@ -99,7 +100,7 @@ const AddressDetails = () => {
         />
 
         <InputField
-          label="Village"
+          label={formConfig.address.village.label}
           name="village"
           value={addressData.village}
           onChange={(e) => handleChange("village", e.target.value)}
@@ -111,7 +112,7 @@ const AddressDetails = () => {
       {/* Row 3 */}
       <div className="form-row-4">
         <InputField
-          label="Taluka"
+          label={formConfig.address.taluka.label}
           name="taluka"
           value={addressData.taluka}
           onChange={(e) => handleChange("taluka", e.target.value)}
@@ -120,7 +121,7 @@ const AddressDetails = () => {
         />
 
         <InputField
-          label="District"
+          label={formConfig.address.district.label}
           name="district"
           value={addressData.district}
           onChange={(e) => handleChange("district", e.target.value)}
@@ -130,7 +131,7 @@ const AddressDetails = () => {
         />
 
         <InputField
-          label="State"
+          label={formConfig.address.state.label}
           name="state"
           value={addressData.state}
           onChange={(e) => handleChange("state", e.target.value)}
@@ -140,7 +141,7 @@ const AddressDetails = () => {
         />
 
         <InputField
-          label="Post Office"
+          label={formConfig.address.postoffice.label}
           name="postOffice"
           value={addressData.postOffice}
           onChange={(e) => handleChange("postOffice", e.target.value)}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import InputField from "../../../components/common/inputfield/InputField";
 import OptionInputBox from "../../../components/common/optioninputbox/OptionInputBox";
+import formConfig from "../../../config/formConfig";
 
 const CAPersonalInfo = () => {
   const [formData, setFormData] = useState({
@@ -32,7 +33,7 @@ const CAPersonalInfo = () => {
       {/* ROW 1 */}
       <div className="form-row-4">
         <InputField
-          label="Full Name"
+          label={formConfig.signin.fullname.label}
           name="fullName"
           value={formData.fullName}
           onChange={(e) => handleChange("fullName", e.target.value)}
@@ -42,7 +43,7 @@ const CAPersonalInfo = () => {
         />
 
         <InputField
-          label="Mobile Number"
+          label={formConfig.signin.mobileno.label}
           name="mobile"
           value={formData.mobile}
           onChange={(e) => handleChange("mobile", e.target.value)}
@@ -52,7 +53,7 @@ const CAPersonalInfo = () => {
         />
 
         <InputField
-          label="Email ID"
+          label={formConfig.signin.email.label}
           name="email"
           value={formData.email}
           onChange={(e) => handleChange("email", e.target.value)}
@@ -62,7 +63,7 @@ const CAPersonalInfo = () => {
         />
 
         <InputField
-          label="CA Registration Number"
+          label={formConfig.caprofile.caRegNo.label}
           name="caRegNo"
           value={formData.caRegNo}
           onChange={(e) => handleChange("caRegNo", e.target.value)}
@@ -74,7 +75,7 @@ const CAPersonalInfo = () => {
       {/* ROW 2 */}
       <div className="form-row-4">
         <InputField
-          label="Password"
+          label={formConfig.signin.password.label}
           type="password"
           name="password"
           value={formData.password}
@@ -83,7 +84,7 @@ const CAPersonalInfo = () => {
         />
 
         <InputField
-          label="Confirm Password"
+          label={formConfig.signin.confirmPassword.label}
           type="password"
           name="confirmPassword"
           value={formData.confirmPassword}
@@ -92,7 +93,7 @@ const CAPersonalInfo = () => {
         />
 
         <InputField
-          label="Years of Enrollment"
+          label={formConfig.caprofile.yearsOfEnrollment.label}
           name="yearsOfEnrollment"
           value={formData.yearsOfEnrollment}
           onChange={(e) =>
@@ -104,7 +105,7 @@ const CAPersonalInfo = () => {
         />
 
         <OptionInputBox
-          label="ICAI Membership Status"
+          label={formConfig.caprofile.membershipStatus.label}
           name="membershipStatus"
           value={formData.membershipStatus}
           onChange={(value) =>
@@ -121,7 +122,7 @@ const CAPersonalInfo = () => {
       {/* ROW 3 */}
       <div className="form-row-4">
         <OptionInputBox
-          label="Type of Practice"
+          label={formConfig.caprofile.practiceType.label}
           name="practiceType"
           value={formData.practiceType}
           onChange={(value) =>
@@ -135,7 +136,7 @@ const CAPersonalInfo = () => {
         />
 
         <InputField
-          label="Firm Name (if applicable)"
+          label={formConfig.caprofile.firmName.label}
           name="firmName"
           value={formData.firmName}
           onChange={(e) => handleChange("firmName", e.target.value)}
@@ -143,7 +144,7 @@ const CAPersonalInfo = () => {
         />
 
         <InputField
-          label="CA Certificate / ICAI Membership Proof No"
+          label={formConfig.caprofile.certificateNo.label}
           name="certificateNo"
           value={formData.certificateNo}
           onChange={(e) =>
@@ -154,7 +155,7 @@ const CAPersonalInfo = () => {
         />
 
         <InputField
-          label="Aadhaar Number (or other ID proof)"
+          label={formConfig.caprofile.aadhaar.label}
           name="aadhaar"
           value={formData.aadhaar}
           onChange={(e) => handleChange("aadhaar", e.target.value)}
