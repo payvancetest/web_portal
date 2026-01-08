@@ -1,9 +1,10 @@
+// src/pages/superadmin/discount&offers/VendorDiscount.jsx
 import React, { useState, useEffect } from 'react';
 import './VenderDiscount.css';
-
-// Layout & UI Components
 import SuperAdminLayout from '../../../layouts/SuperAdminLayout';
 import PageContainer from '../../../components/common/pagecontainer/PageContainer';
+import PageHeader from '../../../components/common/pageheader/PageHeader';
+import SubscriptionCard from '../../../components/common/subscriptioncard/SubscriptionCard';
 
 const VendorDiscount = () => {
   const [loading, setLoading] = useState(false);
@@ -13,7 +14,6 @@ const VendorDiscount = () => {
     fetchDiscounts();
   }, []);
 
-
   const fetchDiscounts = async () => {
     setLoading(true);
     try {
@@ -21,23 +21,39 @@ const VendorDiscount = () => {
       const mockDiscounts = [
         {
           id: 1,
-          vendorName: 'Tech Solutions Inc',
-          discountCode: 'TECH20',
-          discountPercentage: 20,
-          startDate: '2024-01-01',
-          endDate: '2024-12-31',
-          status: 'active',
-          description: 'Special discount for tech solutions'
+          name: 'Tech Ltd',
+          subtitle: 'TECH20',
+          status: 'ACTIVE',
+          price: 20,
+          period: 'per discount',
+          stats: {
+            code: 'TECH20',
+            subscribers: "-",
+            revenue: "-"
+          },
+          features: [
+            'Discount: 20%',
+            'Valid: 2024-01-01 to 2024-12-31',
+            'Special discount for tech solutions'
+          ]
         },
         {
           id: 2,
-          vendorName: 'Global Services Ltd',
-          discountCode: 'GLOBAL15',
-          discountPercentage: 15,
-          startDate: '2024-06-01',
-          endDate: '2024-11-30',
-          status: 'active',
-          description: 'Seasonal discount offer'
+          name: 'Global Ltd',
+          subtitle: 'GLOBAL15',
+          status: 'ACTIVE',
+          price: 15,
+          period: 'per discount',
+          stats: {
+            code: 'GLOBAL15',
+            subscribers: "-",
+            revenue: "-"
+          },
+          features: [
+            'Discount: 15%',
+            'Valid: 2024-06-01 to 2024-11-30',
+            'Seasonal discount offer'
+          ]
         }
       ];
       setDiscounts(mockDiscounts);
@@ -49,58 +65,39 @@ const VendorDiscount = () => {
     }
   };
 
-  return (
-    <PageContainer>
-      <SuperAdminLayout>
-        <div className="subscription-container">
-          <div className="discount-header">
-            <h1 className="discount-title">Vendor Discounts</h1>
-            <p className="discount-subtitle">Manage vendor discount codes and offers</p>
-          </div>
+  const handleEditDiscount = (discount) => {
+    console.log('Edit discount:', discount);
+  };
 
-          <div className="discounts-grid">
-            {loading ? (
-              <p>Loading vendor discounts...</p>
-            ) : discounts.length === 0 ? (
-              <p>No vendor discounts found</p>
-            ) : (
+  return (
+    // page container component
+    <PageContainer>
+      {/* // super admin layout component */}
+      <SuperAdminLayout>
+        {/* // subscription container div start */}
+        <div className="subscription-container">
+          {/* Page Header Component */}
+          <PageHeader 
+            title="Vendor Discounts"
+            subtitle="Manage vendor discount codes and offers"
+          />
+
+          {/* subscription plans grid div start */}
+          <div className="plans-grid">
+              {loading ? (
+                <p>Loading vendor discounts...</p>
+              ) : discounts.length === 0 ? (
+                <p>No vendor discounts found</p>
+              ) : (
               discounts.map((discount) => (
-                <div key={discount.id} className="discount-card">
-                  <div className="discount-card-header">
-                    <h3 className="discount-vendor-name">{discount.vendorName}</h3>
-                    <span className={`discount-status-badge ${discount.status === 'active' ? 'status-active' : 'status-inactive'}`}>
-                      {discount.status.toUpperCase()}
-                    </span>
-                  </div>
-                  
-                  <div className="discount-card-content">
-                    <div className="discount-code">
-                      <span className="discount-label">Code:</span>
-                      <span className="discount-value">{discount.discountCode}</span>
-                    </div>
-                    
-                    <div className="discount-percentage">
-                      <span className="discount-label">Discount:</span>
-                      <span className="discount-value">{discount.discountPercentage}%</span>
-                    </div>
-                    
-                    <div className="discount-dates">
-                      <span className="discount-label">Valid:</span>
-                      <span className="discount-value">{discount.startDate} to {discount.endDate}</span>
-                    </div>
-                    
-                    <div className="discount-description">
-                      <span className="discount-label">Description:</span>
-                      <span className="discount-value">{discount.description}</span>
-                    </div>
-                  </div>
-                  
-                  <button className="discount-edit-btn">
-                    Edit Discount
-                  </button>
-                </div>
+                <SubscriptionCard
+                  key={discount.id}
+                  plan={discount}
+                  onEdit={handleEditDiscount}
+                />
               ))
             )}
+            
           </div>
         </div>
       </SuperAdminLayout>

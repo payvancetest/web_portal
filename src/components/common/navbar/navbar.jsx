@@ -31,6 +31,13 @@ const Navbar = ({ isSidebarCollapsed }) => {
         menuItems: []
       };
     }
+    // Vendor Discount page menu items
+    if (location.pathname === '/vendordiscount') {
+      return {
+        title: 'Vendor Discounts',
+        menuItems: ['Vendor Discount', 'Offer Management', 'Referral Configuration']
+      };
+    }
     return {
       title: 'Dashboard',
       menuItems:['Subscription Plans', 'Add-on Plans']
@@ -52,6 +59,13 @@ const Navbar = ({ isSidebarCollapsed }) => {
       navigate('/subscriptionplan');
     } else if (item === 'Add-on Plans') {
       navigate('/addonplans');
+      // Vendor Discount page menu items 
+    } else if (item === 'Vendor Discount') {
+      navigate('/vendordiscount');
+    } else if (item === 'Offer Management') {
+      navigate('/offermanagement');
+    } else if (item === 'Referral Configuration') {
+      navigate('/referralconfiguration');
     }
   };
 
