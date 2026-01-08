@@ -32,7 +32,7 @@ const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
   const isPlanRelatedRoute = location.pathname.startsWith('/subscriptionplan') || location.pathname.startsWith('/addonplan');
 
   // Check if current route is discount/offer related
-  const isDiscountOfferRelatedRoute = location.pathname === '/vendordiscount' || location.pathname === '/offermanagement';
+  const isDiscountOfferRelatedRoute = location.pathname === '/vendordiscount' || location.pathname === '/offermanagement' || location.pathname === '/referralconfiguration';
 
   return (
     <aside className={`superadmin-sidebar ${isCollapsed ? 'collapsed' : ''}`}>

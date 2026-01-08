@@ -27,9 +27,14 @@ const RefferalConfig = () => {
 
   // Form data for create referral
   const [formData, setFormData] = useState({
-    discountType: 'percentage',
-    discountValue: '',
-    percentageValue: ''
+    referralCode: '',
+    referralName: '',
+    rewardType: 'percentage',
+    rewardValue: '',
+    maxPerReferrer: '',
+    referralStatus: 'active',
+    rewardPercentage: '',
+    ownerType: 'CA'
   });
 
   // useEffect to fetch referrals
@@ -103,9 +108,14 @@ const RefferalConfig = () => {
   const handleCloseCreatePopup = () => {
     setIsCreatePopupOpen(false);
     setFormData({
-      discountType: 'percentage',
-      discountValue: '',
-      percentageValue: ''
+      referralCode: '',
+      referralName: '',
+      rewardType: 'percentage',
+      rewardValue: '',
+      maxPerReferrer: '',
+      referralStatus: 'active',
+      rewardPercentage: '',
+      ownerType: 'CA'
     });
   };
 
@@ -127,12 +137,17 @@ const RefferalConfig = () => {
       // Simulate API delay
       await new Promise(resolve => setTimeout(resolve, 1000));
       
-      alert('Referral configuration created successfully ✅');
+      alert('Referral configuration created successfully ');
       setIsCreatePopupOpen(false);
       setFormData({
-        discountType: 'percentage',
-        discountValue: '',
-        percentageValue: ''
+        referralCode: '',
+        referralName: '',
+        rewardType: 'percentage',
+        rewardValue: '',
+        maxPerReferrer: '',
+        referralStatus: 'active',
+        rewardPercentage: '',
+        ownerType: 'CA'
       });
       
       await fetchReferrals();
@@ -189,10 +204,32 @@ const RefferalConfig = () => {
           <div className="create-plan-form">
             <div className="form-table">
             <div className="form-row">
+              <InputField
+                label="Referral Code"
+                name="referralCode"
+                value={formData.referralCode}
+                onChange={handleInputChange}
+                validationType="EVERYTHING"
+                required
+                classN="large"
+                placeholder="REF001"
+              />
+              <InputField
+                label="Referral Name"
+                name="referralName"
+                value={formData.referralName}
+                onChange={handleInputChange}
+                validationType="EVERYTHING"
+                required
+                classN="large"
+                placeholder="Tech Solutions Referral"
+              />
+            </div>
+            <div className="form-row">
               <OptionInputBox
-                label="Discount Type"
-                name="discountType"
-                value={formData.discountType}
+                label="Reward Type"
+                name="rewardType"
+                value={formData.rewardType}
                 onChange={handleInputChange}
                 options={[
                   { code: 'flat', value: 'Flat' },
@@ -201,26 +238,22 @@ const RefferalConfig = () => {
                 required
                 classN="large"
               />
-              </div>
-
-              {/* input field for discount value */}
-              <div className="form-row">
-              {formData.discountType === 'percentage' ? (
+              {formData.rewardType === 'percentage' ? (
                 <InputField
-                  label="Percentage"
-                  name="percentageValue"
-                  value={formData.percentageValue}
+                  label="Reward Percentage"
+                  name="rewardPercentage"
+                  value={formData.rewardPercentage}
                   onChange={handleInputChange}
                   validationType="PERCENTAGE"
                   required
                   classN="large"
-                  placeholder="20%"
+                  placeholder="15%"
                 />
               ) : (
                 <InputField
-                  label="Value"
-                  name="discountValue"
-                  value={formData.discountValue}
+                  label="Reward Value"
+                  name="rewardValue"
+                  value={formData.rewardValue}
                   onChange={handleInputChange}
                   validationType="AMOUNT"
                   required
@@ -228,6 +261,46 @@ const RefferalConfig = () => {
                   placeholder="500"
                 />
               )}
+            </div>
+            <div className="form-row">
+              {formData.rewardType === 'flat' && (
+                <InputField
+                  label="Max Per Referrer"
+                  name="maxPerReferrer"
+                  value={formData.maxPerReferrer}
+                  onChange={handleInputChange}
+                  validationType="NUMBER"
+                  required
+                  classN="large"
+                  placeholder="10"
+                />
+              )}
+              <OptionInputBox
+                label="Referral Status"
+                name="referralStatus"
+                value={formData.referralStatus}
+                onChange={handleInputChange}
+                options={[
+                  { code: 'active', value: 'Active' },
+                  { code: 'inactive', value: 'Inactive' }
+                ]}
+                required
+                classN="large"
+              />
+            </div>
+            <div className="form-row">
+              <OptionInputBox
+                label="Owner Type"
+                name="ownerType"
+                value={formData.ownerType}
+                onChange={handleInputChange}
+                options={[
+                  { code: 'CA', value: 'CA' },
+                  { code: 'Tenent', value: 'Tenent' }
+                ]}
+                required
+                classN="large"
+              />
             </div>
             </div>
             {/* form actions div start */}
