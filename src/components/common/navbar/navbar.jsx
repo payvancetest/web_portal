@@ -38,6 +38,13 @@ const Navbar = ({ isSidebarCollapsed }) => {
         menuItems: ['Vendor Discount', 'Offer Management', 'Referral Configuration']
       };
     }
+    // Offer Management page menu items
+    if (location.pathname === '/offermanagement') {
+      return {
+        title: 'Offer Management',
+        menuItems: ['Vendor Discount', 'Offer Management', 'Referral Configuration']
+      };
+    }
     return {
       title: 'Dashboard',
       menuItems:['Subscription Plans', 'Add-on Plans']

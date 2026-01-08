@@ -19,6 +19,9 @@ import AddonPlan from './pages/superadmin/subscriptionplan/AddonPlan.jsx'
 // Vendor Discount component
 import VendorDiscount from './pages/superadmin/discount&offers/VendorDiscount.jsx'
 
+// Offer Management component
+import OfferManagement from './pages/superadmin/discount&offers/OfferManagement.jsx'
+
 
 /**
  * Main application component
@@ -57,6 +60,12 @@ function App() {
         <Route
           path="/vendordiscount"
           element={<VendorDiscount />}
+        />
+
+        {/* Offer Management route */}
+        <Route
+          path="/offermanagement"
+          element={<OfferManagement />}
         />
 
         {/* Add-on Plans Route */}
