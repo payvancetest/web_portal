@@ -1,19 +1,42 @@
 // src/pages/superadmin/discount&offers/VendorDiscount.jsx
 import React, { useState, useEffect } from 'react';
+// css file import
 import './VenderDiscount.css';
+// super admin layout import
 import SuperAdminLayout from '../../../layouts/SuperAdminLayout';
+// page container import
 import PageContainer from '../../../components/common/pagecontainer/PageContainer';
+// page header import
 import PageHeader from '../../../components/common/pageheader/PageHeader';
+// subscription card import
 import SubscriptionCard from '../../../components/common/subscriptioncard/SubscriptionCard';
+// pop up import
+import PopUp from '../../../components/common/popups/PopUp';
+// input field import
+import InputField from '../../../components/common/inputfield/InputField';
+// option input box import
+import OptionInputBox from '../../../components/common/optioninputbox/OptionInputBox';
 
+
+// vendor discount component 
 const VendorDiscount = () => {
   const [loading, setLoading] = useState(false);
   const [discounts, setDiscounts] = useState([]);
+  const [isCreatePopupOpen, setIsCreatePopupOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // Form data for create discount
+  const [formData, setFormData] = useState({
+    discountType: 'percentage',
+    discountValue: ''
+  });
+
+  // useEffect to fetch discounts
   useEffect(() => {
     fetchDiscounts();
   }, []);
 
+  // function to fetch discounts now its hardcoded
   const fetchDiscounts = async () => {
     setLoading(true);
     try {
@@ -65,13 +88,57 @@ const VendorDiscount = () => {
     }
   };
 
+  // function to handle edit discount
   const handleEditDiscount = (discount) => {
     console.log('Edit discount:', discount);
   };
 
   // function to handle create discount
   const handleCreateDiscount = () => {
-    console.log('Create discount clicked');
+    setIsCreatePopupOpen(true);
+  };
+
+  // function to handle close create popup
+  const handleCloseCreatePopup = () => {
+    setIsCreatePopupOpen(false);
+    setFormData({
+      discountType: 'percentage',
+      discountValue: ''
+    });
+  };
+
+  // function to handle input change
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  // function to handle submit create discount
+  const handleSubmitCreateDiscount = async () => {
+    setIsSubmitting(true);
+    try {
+      console.log('Creating discount:', formData);
+      
+      // Simulate API delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      alert('Vendor discount created successfully ✅');
+      setIsCreatePopupOpen(false);
+      setFormData({
+        discountType: 'percentage',
+        discountValue: ''
+      });
+      
+      await fetchDiscounts();
+    } catch (error) {
+      console.error('Create discount error:', error);
+      alert('Failed to create vendor discount');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -107,8 +174,62 @@ const VendorDiscount = () => {
             
           </div>
         </div>
+
+        {/* // discount create popup div start */}
+        <PopUp
+          isOpen={isCreatePopupOpen}
+          onClose={handleCloseCreatePopup}
+          title="Create Vendor Discount"
+          size="large"
+        >
+          {/* create discount form div start */}
+          <div className="create-plan-form">
+            <div className="form-row">
+              <OptionInputBox
+                label="Discount Type"
+                name="discountType"
+                value={formData.discountType}
+                onChange={handleInputChange}
+                options={[
+                  { code: 'flat', value: 'Flat' },
+                  { code: 'percentage', value: 'Percentage' }
+                ]}
+                required
+                classN="large"
+              />
+
+              {/* input field for discount value */}
+              <InputField
+                label="Value"
+                name="discountValue"
+                value={formData.discountValue}
+                onChange={handleInputChange}
+                validationType="AMOUNT"
+                required
+                classN="large"
+                placeholder={formData.discountType === 'flat' ? '500' : '20'}
+              />
+            </div>
+
+            {/* form actions div start */}
+            <div className="form-actions">
+              <button
+                className="btn-full btn-primary"
+                onClick={handleSubmitCreateDiscount}
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Creating...' : 'Create Discount'}
+              </button>
+            </div>
+            {/* form actions div end */}
+          </div>
+          {/* create discount form div end */}
+        </PopUp>
+        {/* // discount create popup div end */}
       </SuperAdminLayout>
+      {/* // subscription container div end */}
     </PageContainer>
+    // page container div end */
   );
 };
 
