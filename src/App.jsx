@@ -13,6 +13,9 @@ import Dashboard from './pages/superadmin/Dashboard/Dashboard.jsx'
 // Subscription Plan component
 import SubscriptionPlan from './pages/superadmin/subscriptionplan/SubscriptionPlan.jsx'
 
+// Add-on Plan component
+import AddonPlan from './pages/superadmin/subscriptionplan/AddonPlan.jsx'
+
 
 /**
  * Main application component
@@ -46,6 +49,12 @@ function App() {
         <Route
           path="/subscriptionplan"
           element={<SubscriptionPlan />}
+        />
+
+        {/* Add-on Plans Route */}
+        <Route
+          path="/addonplans"
+          element={<AddonPlan />}
         />
       </Routes>
     </BrowserRouter>

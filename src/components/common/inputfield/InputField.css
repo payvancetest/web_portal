@@ -258,7 +258,6 @@ table .select-container:has(> select:disabled) {
 .input-container {
   position: relative;
   width: 22.2%;
-  margin: 10px 6px;
   height: fit-content;
 }
 

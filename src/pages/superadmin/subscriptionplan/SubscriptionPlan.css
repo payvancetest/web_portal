@@ -1,54 +1,194 @@
-/* Subscription Plans Page Styles */
-.subscription-plan-page {
-  padding: 24px;
+/* src/pages/superadmin/subscriptionplan/SubscriptionPlan.css */
+
+/* subscription plan container */
+.subscription-container {
+    padding: 24px;
+    background-color: var(--bg-secondary);
+    min-height: calc(100vh - 64px);
 }
 
-.plans-header {
-  margin-bottom: 32px;
+/* subscription header */
+.subscription-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    margin-top: 10px;
 }
 
-.plans-title {
-  color: var(--text-primary);
-  font-size: 2rem;
-  font-weight: 600;
-  margin: 0 0 0.5rem 0;
-}
-
-.plans-subtitle {
-  color: var(--text-primary);
-  font-size: 1rem;
-  margin: 0;
-}
-
-.plans-content {
-  background: var(--card-bg);
-  border-radius: 12px;
-  border: 1px solid var(--border-primary);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-  .subscription-plan-page {
-    padding: 16px;
-  }
-  
-  .plans-title {
+/* subscription title */
+.subscription-title {
     font-size: 24px;
-  }
-  
-  .plans-subtitle {
-    font-size: 14px;
-  }
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
 }
 
-@media (max-width: 480px) {
-  .subscription-plan-page {
-    padding: 12px;
-  }
-  
-  .plans-title {
-    font-size: 20px;
-  }
+/* subscription subtitle */
+.subscription-subtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* create plan button */
+.create-plan-btn {
+    background-color: var(--button-primary-bg);
+    color: var(--text-inverse);
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm, 0 2px 4px rgba(126, 86, 228, 0.2));
+    margin-top: 30px;
+    margin-right: 40px;
+}
+
+/* create plan button hover */
+.create-plan-btn:hover {
+    background-color: var(--button-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md, 0 4px 8px rgba(126, 86, 228, 0.3));
+}
+
+/* plans grid */
+.plans-grid {
+    display: flex;
+    gap: 24px;
+    /* added the horizontal scroll */
+    max-height: 70vh;
+    overflow-x: auto;
+    padding-right: 8px;
+}
+
+/* added the horizontal scroll */
+.plans-grid .subscription-card {
+    flex-shrink: 0;
+    /* added the margin for the card */
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* Responsive grid layout */
+@media (max-width: 1190px) {
+    .plans-grid {
+        flex-wrap: wrap;
+    }
+
+    /* added the horizontal scroll with respect to the screen size */
+    .plans-grid .subscription-card {
+        min-width: calc(50% - 12px);
+    }
+}
+
+/* Responsive grid layout */
+@media (max-width: 768px) {
+    .plans-grid {
+        /* added the horizontal scroll with respect to the screen size */
+        flex-wrap: wrap;
+        flex-direction: column;
+    }
+
+    .plans-grid .subscription-card {
+        min-width: 100%;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .subscription-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+}
+
+/* Modal Form Styles */
+.create-plan-form {
+    padding: 8px 0;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.form-actions {
+    margin-top: 32px;
+}
+
+.btn-full {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #9b51e0 0%, #7e56e4 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 16px rgba(126, 86, 228, 0.24);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(126, 86, 228, 0.32);
+    background-color: var(--purple-700);
+    filter: brightness(1.1);
+}
+
+/* Override InputField styles for the modal specifically if needed */
+.create-plan-form .input-container {
+    margin-bottom: 0 !important;
+}
+
+/* To match the image exactly, we might need some specific overrides for InputField and OptionInputBox */
+.create-plan-form .InputField-input-field,
+.create-plan-form select {
+    border-radius: 8px !important;
+    border: 1.5px solid #e0e0e0 !important;
+    padding: 12px !important;
+    transition: border-color 0.2s;
+}
+
+.create-plan-form .InputField-input-field:focus,
+.create-plan-form select:focus {
+    border-color: #7e56e4 !important;
+}
+
+.create-plan-form label {
+    color: #7e56e4 !important;
+    font-weight: 500 !important;
+}
+
+/* Checkbox container in form */
+.create-plan-form .checkbox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .subscription-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
 }
