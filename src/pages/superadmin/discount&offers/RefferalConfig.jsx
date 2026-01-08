@@ -1,0 +1,255 @@
+// src/pages/superadmin/discount&offers/RefferalConfig.jsx
+import React, { useState, useEffect } from 'react';
+// css file import
+import './VenderDiscount.css';
+// super admin layout import
+import SuperAdminLayout from '../../../layouts/SuperAdminLayout';
+// page container import
+import PageContainer from '../../../components/common/pagecontainer/PageContainer';
+// page header import
+import PageHeader from '../../../components/common/pageheader/PageHeader';
+// subscription card import
+import SubscriptionCard from '../../../components/common/subscriptioncard/SubscriptionCard';
+// pop up import
+import PopUp from '../../../components/common/popups/PopUp';
+// input field import
+import InputField from '../../../components/common/inputfield/InputField';
+// option input box import
+import OptionInputBox from '../../../components/common/optioninputbox/OptionInputBox';
+
+
+// referral config component 
+const RefferalConfig = () => {
+  const [loading, setLoading] = useState(false);
+  const [referrals, setReferrals] = useState([]);
+  const [isCreatePopupOpen, setIsCreatePopupOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Form data for create referral
+  const [formData, setFormData] = useState({
+    discountType: 'percentage',
+    discountValue: '',
+    percentageValue: ''
+  });
+
+  // useEffect to fetch referrals
+  useEffect(() => {
+    fetchReferrals();
+  }, []);
+
+  // function to fetch referrals now its hardcoded
+  const fetchReferrals = async () => {
+    setLoading(true);
+    try {
+      // Mock data for now
+      const mockReferrals = [
+        {
+          id: 1,
+          name: 'Tech Ltd',
+          subtitle: 'TECH20',
+          status: 'ACTIVE',
+          price: 20,
+          period: 'per referral',
+          stats: {
+            code: 'TECH20',
+            subscribers: "-",
+            revenue: "-"
+          },
+          features: [
+            'Referral: 20%',
+            'Valid: 2024-01-01 to 2024-12-31',
+            'Special referral for tech solutions'
+          ]
+        },
+        {
+          id: 2,
+          name: 'Global Ltd',
+          subtitle: 'GLOBAL15',
+          status: 'ACTIVE',
+          price: 15,
+          period: 'per referral',
+          stats: {
+            code: 'GLOBAL15',
+            subscribers: "-",
+            revenue: "-"
+          },
+          features: [
+            'Referral: 15%',
+            'Valid: 2024-06-01 to 2024-11-30',
+            'Seasonal referral offer'
+          ]
+        }
+      ];
+      setReferrals(mockReferrals);
+    } catch (error) {
+      console.error('Failed to fetch referrals:', error);
+      alert('Failed to load referral configurations');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // function to handle edit referral
+  const handleEditReferral = (referral) => {
+    console.log('Edit referral:', referral);
+  };
+
+  // function to handle create referral
+  const handleCreateReferral = () => {
+    setIsCreatePopupOpen(true);
+  };
+
+  // function to handle close create popup
+  const handleCloseCreatePopup = () => {
+    setIsCreatePopupOpen(false);
+    setFormData({
+      discountType: 'percentage',
+      discountValue: '',
+      percentageValue: ''
+    });
+  };
+
+  // function to handle input change
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  // function to handle submit create referral
+  const handleSubmitCreateReferral = async () => {
+    setIsSubmitting(true);
+    try {
+      console.log('Creating referral:', formData);
+      
+      // Simulate API delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      alert('Referral configuration created successfully ✅');
+      setIsCreatePopupOpen(false);
+      setFormData({
+        discountType: 'percentage',
+        discountValue: '',
+        percentageValue: ''
+      });
+      
+      await fetchReferrals();
+    } catch (error) {
+      console.error('Create referral error:', error);
+      alert('Failed to create referral configuration');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    // page container component
+    <PageContainer>
+      {/* // super admin layout component */}
+      <SuperAdminLayout>
+        {/* // subscription container div start */}
+        <div className="subscription-container">
+          {/* Page Header Component */}
+          <PageHeader 
+            title="Referral Configuration"
+            subtitle="Manage referral codes and offers"
+            // button component to create referral
+            button={<button className="create-plan-btn" onClick={handleCreateReferral}>Create Referral</button>}
+          />
+
+          {/* subscription plans grid div start */}
+          <div className="plans-grid">
+              {loading ? (
+                <p>Loading referral configurations...</p>
+              ) : referrals.length === 0 ? (
+                <p>No referral configurations found</p>
+              ) : (
+              referrals.map((referral) => (
+                <SubscriptionCard
+                  key={referral.id}
+                  plan={referral}
+                  onEdit={handleEditReferral}
+                />
+              ))
+            )}
+            
+          </div>
+        </div>
+
+        {/* // referral create popup div start */}
+        <PopUp
+          isOpen={isCreatePopupOpen}
+          onClose={handleCloseCreatePopup}
+          title="Create Referral Configuration"
+          size="large"
+        >
+          {/* create referral form div start */}
+          <div className="create-plan-form">
+            <div className="form-table">
+            <div className="form-row">
+              <OptionInputBox
+                label="Discount Type"
+                name="discountType"
+                value={formData.discountType}
+                onChange={handleInputChange}
+                options={[
+                  { code: 'flat', value: 'Flat' },
+                  { code: 'percentage', value: 'Percentage' }
+                ]}
+                required
+                classN="large"
+              />
+              </div>
+
+              {/* input field for discount value */}
+              <div className="form-row">
+              {formData.discountType === 'percentage' ? (
+                <InputField
+                  label="Percentage"
+                  name="percentageValue"
+                  value={formData.percentageValue}
+                  onChange={handleInputChange}
+                  validationType="PERCENTAGE"
+                  required
+                  classN="large"
+                  placeholder="20%"
+                />
+              ) : (
+                <InputField
+                  label="Value"
+                  name="discountValue"
+                  value={formData.discountValue}
+                  onChange={handleInputChange}
+                  validationType="AMOUNT"
+                  required
+                  classN="large"
+                  placeholder="500"
+                />
+              )}
+            </div>
+            </div>
+            {/* form actions div start */}
+            <div className="form-actions">
+              <button
+                className="btn-full btn-primary"
+                onClick={handleSubmitCreateReferral}
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Creating...' : 'Create Referral'}
+              </button>
+            </div>
+            {/* form actions div end */}
+          </div>
+          {/* create referral form div end */}
+        </PopUp>
+        {/* // referral create popup div end */}
+      </SuperAdminLayout>
+      {/* // subscription container div end */}
+    </PageContainer>
+    // page container div end
+  );
+};
+
+export default RefferalConfig;

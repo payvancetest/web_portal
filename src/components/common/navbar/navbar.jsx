@@ -45,6 +45,13 @@ const Navbar = ({ isSidebarCollapsed }) => {
         menuItems: ['Vendor Discount', 'Offer Management', 'Referral Configuration']
       };
     }
+    // Referral Configuration page menu items
+    if (location.pathname === '/referralconfiguration') {
+      return {
+        title: 'Referral Configuration',
+        menuItems: ['Vendor Discount', 'Offer Management', 'Referral Configuration']
+      };
+    }
     return {
       title: 'Dashboard',
       menuItems:['Subscription Plans', 'Add-on Plans']

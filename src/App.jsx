@@ -22,6 +22,9 @@ import VendorDiscount from './pages/superadmin/discount&offers/VendorDiscount.js
 // Offer Management component
 import OfferManagement from './pages/superadmin/discount&offers/OfferManagement.jsx'
 
+// Referral Configuration component
+import RefferalConfig from './pages/superadmin/discount&offers/RefferalConfig.jsx'
+
 
 /**
  * Main application component
@@ -68,11 +71,19 @@ function App() {
           element={<OfferManagement />}
         />
 
+        {/* Referral Configuration route */}
+        <Route
+          path="/referralconfiguration"
+          element={<RefferalConfig />}
+        />
+
         {/* Add-on Plans Route */}
         <Route
           path="/addonplans"
           element={<AddonPlan />}
         />
+
+        
       </Routes>
     </BrowserRouter>
   )

@@ -1,6 +1,7 @@
 /* offer management page styles */
 .offer-management-page {
     padding: 24px;
+    background-color: var(--bg-secondary);
     min-height: calc(100vh - 64px);
 }
 
@@ -29,13 +30,13 @@
 .offer-title {
     font-size: 24px;
     font-weight: 600;
-    color: #333;
+    color: var(--text-primary);
     margin-bottom: 8px;
 }
 
 .offer-subtitle {
     font-size: 14px;
-    color: #666;
+    color: var(--text-secondary);
     margin: 0;
 }
 
@@ -52,8 +53,8 @@
 
 /* offer card */
 .offer-card {
-    background: white;
-    border: 1px solid #e0e0e0;
+    background: var(--card-bg);
+    border: 1px solid var(--border-primary);
     border-radius: 12px;
     padding: 20px;
     transition: all 0.3s ease;
@@ -66,8 +67,8 @@
 
 .offer-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
-    border-color: #1976d2;
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary-500);
 }
 
 .offer-card-header {
@@ -80,7 +81,7 @@
 .offer-vendor-name {
     font-size: 18px;
     font-weight: 600;
-    color: #333;
+    color: var(--text-primary);
     margin: 0;
 }
 
@@ -93,13 +94,13 @@
 }
 
 .status-active {
-    background: #e8f5e8;
-    color: #2e7d32;
+    background: var(--success-bg);
+    color: var(--success);
 }
 
 .status-inactive {
-    background: #ffebee;
-    color: #c62828;
+    background: var(--error-bg);
+    color: var(--error);
 }
 
 .offer-card-content {
@@ -120,7 +121,7 @@
 
 .offer-label {
     font-size: 12px;
-    color: #666;
+    color: var(--text-muted);
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -128,13 +129,13 @@
 
 .offer-value {
     font-size: 14px;
-    color: #333;
+    color: var(--text-primary);
     font-weight: 500;
 }
 
 .offer-edit-btn {
-    background: #1976d2;
-    color: white;
+    background: var(--primary-500);
+    color: var(--text-primary);
     border: none;
     padding: 12px 24px;
     border-radius: 8px;
@@ -147,7 +148,7 @@
 }
 
 .offer-edit-btn:hover {
-    background: #1565c0;
+    background: var(--primary-600);
 }
 
 /* Responsive design */
