@@ -69,6 +69,11 @@ const VendorDiscount = () => {
     console.log('Edit discount:', discount);
   };
 
+  // function to handle create discount
+  const handleCreateDiscount = () => {
+    console.log('Create discount clicked');
+  };
+
   return (
     // page container component
     <PageContainer>
@@ -80,6 +85,8 @@ const VendorDiscount = () => {
           <PageHeader 
             title="Vendor Discounts"
             subtitle="Manage vendor discount codes and offers"
+            // button component to create discount
+            button={<button className="create-plan-btn" onClick={handleCreateDiscount}>Create Discount</button>}
           />
 
           {/* subscription plans grid div start */}
