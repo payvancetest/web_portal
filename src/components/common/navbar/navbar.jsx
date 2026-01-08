@@ -60,6 +60,18 @@ const Navbar = ({ isSidebarCollapsed }) => {
 
   const { title, menuItems } = getPageConfig();
 
+  // Determine active menu item based on current path
+  const getActiveMenuItem = () => {
+    if (location.pathname === '/subscriptionplan') return 'Subscription Plans';
+    if (location.pathname === '/addonplans') return 'Add-on Plans';
+    if (location.pathname === '/vendordiscount') return 'Vendor Discount';
+    if (location.pathname === '/offermanagement') return 'Offer Management';
+    if (location.pathname === '/referralconfiguration') return 'Referral Configuration';
+    return '';
+  };
+
+  const activeMenuItem = getActiveMenuItem();
+
   const handleThemeChange = (selectedTheme) => {
 
     // Set the theme using ThemeContext
@@ -88,10 +100,10 @@ const Navbar = ({ isSidebarCollapsed }) => {
       {/* Left section */}
       <div className="navbar-left">
         {menuItems.map((item, index) => (
-          // Menu button with click handler
+          // Menu button with click handler and active state
           <button 
             key={index} 
-            className="navbar-btn"
+            className={`navbar-btn ${item === activeMenuItem ? 'active' : ''}`}
             onClick={() => handleMenuClick(item)}
           >
             {item}

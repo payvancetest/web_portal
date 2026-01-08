@@ -64,6 +64,18 @@
   background: var(--bg-secondary);
 }
 
+/* Active menu item */
+.navbar-btn.active {
+  background: var(--primary-500);
+  color: var(--text-primary);
+  border-color: var(--primary-600);
+  font-weight: 600;
+}
+
+.navbar-btn.active:hover {
+  background: var(--primary-400);
+}
+
 /* Avatar */
 .navbar-avatar {
   width: 32px;
