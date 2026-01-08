@@ -203,10 +203,6 @@ const VendorDiscount = () => {
                 required
                 classN="large"
               />
-              </div>
-
-              {/* input field for discount value */}
-              <div className="form-row">
               {formData.discountType === 'percentage' ? (
                 <InputField
                   label="Percentage"

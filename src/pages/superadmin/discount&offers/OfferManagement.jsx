@@ -250,7 +250,7 @@ const OfferManagement = () => {
               />
               {formData.offerType === 'percentage' ? (
                 <InputField
-                  label="Percentage Discount"
+                  label="Discount Percentage "
                   name="percentageDiscount"
                   value={formData.percentageDiscount}
                   onChange={handleInputChange}
@@ -296,7 +296,7 @@ const OfferManagement = () => {
             </div>
             <div className="form-row">
               <InputField
-                label="Max Uses"
+                label="Max Users"
                 name="maxUses"
                 value={formData.maxUses}
                 onChange={handleInputChange}

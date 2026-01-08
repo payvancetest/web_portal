@@ -289,8 +289,6 @@ const RefferalConfig = () => {
                 required
                 classN="large"
               />
-            </div>
-            <div className="form-row">
               <OptionInputBox
                 label="Owner Type"
                 name="ownerType"
@@ -304,6 +302,7 @@ const RefferalConfig = () => {
                 classN="large"
               />
             </div>
+            
             </div>
             {/* form actions div start */}
             <div className="form-actions">
