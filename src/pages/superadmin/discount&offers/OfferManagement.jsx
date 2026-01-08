@@ -206,6 +206,8 @@ const OfferManagement = () => {
           isOpen={isCreatePopupOpen}
           onClose={handleCloseCreatePopup}
           title="Create Offer"
+          // added subtitle to popup
+          subtitle="Configure offer settings and offers"
           size="large"
         >
           {/* create offer form div start */}

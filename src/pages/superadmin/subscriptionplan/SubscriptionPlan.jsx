@@ -202,6 +202,8 @@ const fetchPlans = async () => {
           isOpen={isCreatePopupOpen}
           onClose={handleCloseCreatePopup}
           title="Create New Subscription Plan"
+          // added subtitle to popup
+          subtitle="Configure subscription plan settings and pricing"
           size="large"
         >
           {/* added input fields */}

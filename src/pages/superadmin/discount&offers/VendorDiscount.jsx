@@ -183,6 +183,8 @@ const VendorDiscount = () => {
           isOpen={isCreatePopupOpen}
           onClose={handleCloseCreatePopup}
           title="Create Vendor Discount"
+          // added subtitle to popup
+          subtitle="Configure discount settings and offers"
           size="large"
         >
           {/* create discount form div start */}

@@ -172,6 +172,8 @@ const handleSubmitCreateAddon = async () => {
           isOpen={isCreatePopupOpen}
           onClose={handleCloseCreatePopup}
           title="Create New Add-on"
+          // added subtitle to popup
+          subtitle="Configure add-on settings and offers"
           size="large"
         >
           {/* create plan form div start */}

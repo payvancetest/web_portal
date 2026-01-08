@@ -198,6 +198,8 @@ const RefferalConfig = () => {
           isOpen={isCreatePopupOpen}
           onClose={handleCloseCreatePopup}
           title="Create Referral Configuration"
+          // added subtitle to popup
+          subtitle="Configure referral settings and offers"
           size="large"
         >
           {/* create referral form div start */}
