@@ -28,7 +28,8 @@ const VendorDiscount = () => {
   // Form data for create discount
   const [formData, setFormData] = useState({
     discountType: 'percentage',
-    discountValue: ''
+    discountValue: '',
+    percentageValue: ''
   });
 
   // useEffect to fetch discounts
@@ -103,7 +104,8 @@ const VendorDiscount = () => {
     setIsCreatePopupOpen(false);
     setFormData({
       discountType: 'percentage',
-      discountValue: ''
+      discountValue: '',
+      percentageValue: ''
     });
   };
 
@@ -129,7 +131,8 @@ const VendorDiscount = () => {
       setIsCreatePopupOpen(false);
       setFormData({
         discountType: 'percentage',
-        discountValue: ''
+        discountValue: '',
+        percentageValue: ''
       });
       
       await fetchDiscounts();
@@ -184,6 +187,7 @@ const VendorDiscount = () => {
         >
           {/* create discount form div start */}
           <div className="create-plan-form">
+            <div className="form-table">
             <div className="form-row">
               <OptionInputBox
                 label="Discount Type"
@@ -197,20 +201,35 @@ const VendorDiscount = () => {
                 required
                 classN="large"
               />
+              </div>
 
               {/* input field for discount value */}
-              <InputField
-                label="Value"
-                name="discountValue"
-                value={formData.discountValue}
-                onChange={handleInputChange}
-                validationType="AMOUNT"
-                required
-                classN="large"
-                placeholder={formData.discountType === 'flat' ? '500' : '20'}
-              />
+              <div className="form-row">
+              {formData.discountType === 'percentage' ? (
+                <InputField
+                  label="Percentage"
+                  name="percentageValue"
+                  value={formData.percentageValue}
+                  onChange={handleInputChange}
+                  validationType="PERCENTAGE"
+                  required
+                  classN="large"
+                  placeholder="20%"
+                />
+              ) : (
+                <InputField
+                  label="Value"
+                  name="discountValue"
+                  value={formData.discountValue}
+                  onChange={handleInputChange}
+                  validationType="AMOUNT"
+                  required
+                  classN="large"
+                  placeholder="500"
+                />
+              )}
             </div>
-
+            </div>
             {/* form actions div start */}
             <div className="form-actions">
               <button
@@ -229,7 +248,7 @@ const VendorDiscount = () => {
       </SuperAdminLayout>
       {/* // subscription container div end */}
     </PageContainer>
-    // page container div end */
+    // page container div end
   );
 };
 

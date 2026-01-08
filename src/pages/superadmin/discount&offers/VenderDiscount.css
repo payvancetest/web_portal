@@ -7,6 +7,23 @@
     min-height: calc(100vh - 64px);
 }
 
+/* popup form centering */
+.form-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 20px;
+}
+
+    .form-actions {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
 /* discount header */
 .discount-header {
     margin-bottom: 32px;

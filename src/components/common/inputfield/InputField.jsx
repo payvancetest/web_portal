@@ -432,8 +432,9 @@ const enforcePattern = (inputValue, validationType) => {
       }`}
       style={{
         width:
+        // classn large size should be full width 
           classN === "large"
-            ? "96%"
+            ? "100%"
             : classN === "medium"
             ? "60%"
             : classN === "small"
