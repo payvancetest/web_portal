@@ -26,9 +26,17 @@ const OfferManagement = () => {
 
   // Form data for create offer
   const [formData, setFormData] = useState({
+    offerCode: '',
+    description: '',
     offerType: 'percentage',
     offerValue: '',
-    percentageValue: ''
+    percentageValue: '',
+    flatDiscount: '',
+    percentageDiscount: '',
+    validFrom: '',
+    validTo: '',
+    maxUses: '',
+    status: 'active'
   });
 
   // useEffect to fetch offers
@@ -102,9 +110,17 @@ const OfferManagement = () => {
   const handleCloseCreatePopup = () => {
     setIsCreatePopupOpen(false);
     setFormData({
+      offerCode: '',
+      description: '',
       offerType: 'percentage',
       offerValue: '',
-      percentageValue: ''
+      percentageValue: '',
+      flatDiscount: '',
+      percentageDiscount: '',
+      validFrom: '',
+      validTo: '',
+      maxUses: '',
+      status: 'active'
     });
   };
 
@@ -126,12 +142,20 @@ const OfferManagement = () => {
       // Simulate API delay
       await new Promise(resolve => setTimeout(resolve, 1000));
       
-      alert('Offer created successfully ✅');
+      alert('Offer created successfully ');
       setIsCreatePopupOpen(false);
       setFormData({
+        offerCode: '',
+        description: '',
         offerType: 'percentage',
         offerValue: '',
-        percentageValue: ''
+        percentageValue: '',
+        flatDiscount: '',
+        percentageDiscount: '',
+        validFrom: '',
+        validTo: '',
+        maxUses: '',
+        status: 'active'
       });
       
       await fetchOffers();
@@ -188,8 +212,30 @@ const OfferManagement = () => {
           <div className="create-plan-form">
             <div className="form-table">
             <div className="form-row">
+              <InputField
+                label="Offer Code"
+                name="offerCode"
+                value={formData.offerCode}
+                onChange={handleInputChange}
+                validationType="EVERYTHING"
+                required
+                classN="large"
+                placeholder="TECH20"
+              />
+              <InputField
+                label="Description"
+                name="description"
+                value={formData.description}
+                onChange={handleInputChange}
+                validationType="EVERYTHING"
+                required
+                classN="large"
+                placeholder="Special offer for tech solutions"
+              />
+            </div>
+            <div className="form-row">
               <OptionInputBox
-                label="Offer Type"
+                label="Discount Type"
                 name="offerType"
                 value={formData.offerType}
                 onChange={handleInputChange}
@@ -200,15 +246,11 @@ const OfferManagement = () => {
                 required
                 classN="large"
               />
-              </div>
-
-              {/* input field for offer value */}
-              <div className="form-row">
               {formData.offerType === 'percentage' ? (
                 <InputField
-                  label="Percentage"
-                  name="percentageValue"
-                  value={formData.percentageValue}
+                  label="Percentage Discount"
+                  name="percentageDiscount"
+                  value={formData.percentageDiscount}
                   onChange={handleInputChange}
                   validationType="PERCENTAGE"
                   required
@@ -217,16 +259,62 @@ const OfferManagement = () => {
                 />
               ) : (
                 <InputField
-                  label="Value"
-                  name="offerValue"
-                  value={formData.offerValue}
+                  label="Flat Discount"
+                  name="flatDiscount"
+                  value={formData.flatDiscount}
                   onChange={handleInputChange}
-                  validationType="AMOUNT"
+                   validationType="AMOUNT"
                   required
                   classN="large"
                   placeholder="500"
                 />
               )}
+            </div>
+            <div className="form-row">
+              <InputField
+                label="Valid From"
+                name="validFrom"
+                value={formData.validFrom}
+                onChange={handleInputChange}
+                validationType="DATE"
+                required
+                classN="large"
+                placeholder="2024-01-01"
+              />
+              <InputField
+                label="Valid To"
+                name="validTo"
+                value={formData.validTo}
+                onChange={handleInputChange}
+                validationType="DATE"
+                required
+                classN="large"
+                placeholder="2024-12-31"
+              />
+            </div>
+            <div className="form-row">
+              <InputField
+                label="Max Uses"
+                name="maxUses"
+                value={formData.maxUses}
+                onChange={handleInputChange}
+                validationType="NUMBER"
+                required
+                classN="large"
+                placeholder="100"
+              />
+              <OptionInputBox
+                label="Status"
+                name="status"
+                value={formData.status}
+                onChange={handleInputChange}
+                options={[
+                  { code: 'active', value: 'Active' },
+                  { code: 'inactive', value: 'Inactive' }
+                ]}
+                required
+                classN="large"
+              />
             </div>
             </div>
             {/* form actions div start */}
