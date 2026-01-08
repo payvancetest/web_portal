@@ -30,8 +30,8 @@ const LicenseInventory = () => {
         size: size || 10,
         sortBy: sortField || 'createdAt',
         sortDir: sortOrder || 'desc',
-        // Add search parameter - server-side search
-        ...(filters?.search && { search: filters.search }),
+        // Add filter parameters
+        ...(filters?.search && { status: filters.search }), // Map search to status filter
         // TODO: Add other filters as needed
         // vendorId: getCurrentVendorId(),
         // planId: filters?.planId,
@@ -50,9 +50,19 @@ const LicenseInventory = () => {
         number: data.number || 0,
         size: data.size || 10,
       });
+      
     } catch (error) {
       console.error('Error fetching license batches:', error);
-      setTableData({ content: [], totalElements: 0, totalPages: 0, number: 0, size: 10 });
+      // Handle error response
+      const errorMessage = error.response?.data?.message || error.message || 'Failed to fetch license batches';
+      
+      setTableData({
+        content: [],
+        totalElements: 0,
+        totalPages: 0,
+        number: 0,
+        size: 10,
+      });
     } finally {
       setLoading(false);
     }

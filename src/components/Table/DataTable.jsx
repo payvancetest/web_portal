@@ -14,7 +14,7 @@ const DataTable = ({
   columns = [],
   fetchData,
   loading = false,
-  primaryKeys = [],
+  primaryKeys = ['id'],
   showActions = true,
   showEditButton = true,
   showViewButton = true,
@@ -132,7 +132,7 @@ const DataTable = ({
   // Fetch data when table state changes
   const fetchDataCallback = useCallback(() => {
     if (fetchDataRef.current) {
-      const sortField = sorting[0]?.id || columns[0]?.accessorKey || 'createdAt';
+      const sortField = sorting[0]?.id || 'id';
       const sortOrder = sorting[0]?.desc ? 'desc' : 'asc';
       
       fetchDataRef.current({
@@ -143,7 +143,7 @@ const DataTable = ({
         filters: { search: globalFilter },
       });
     }
-  }, [pagination, sorting, globalFilter, columns]);
+  }, [pagination, sorting, globalFilter]);
 
   // Handle search button click
   const handleSearchClick = useCallback(() => {

@@ -84,7 +84,6 @@ export const vendorLicenseServices = {
     if (params.size !== undefined) queryParams.append('size', params.size);
     if (params.sortBy) queryParams.append('sortBy', params.sortBy);
     if (params.sortDir) queryParams.append('sortDir', params.sortDir);
-    if (params.search) queryParams.append('search', params.search);
     if (params.status) queryParams.append('status', params.status);
     if (params.planId) queryParams.append('planId', params.planId);
     if (params.startDate) queryParams.append('startDate', params.startDate);
