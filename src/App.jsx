@@ -13,6 +13,9 @@ import Dashboard from './pages/superadmin/Dashboard/Dashboard.jsx'
 // Subscription Plan component
 import SubscriptionPlan from './pages/superadmin/subscriptionplan/SubscriptionPlan.jsx'
 
+// Vendor Discount component
+import VendorDiscount from './pages/superadmin/discount&offers/VendorDiscount.jsx'
+
 
 /**
  * Main application component
@@ -46,6 +49,11 @@ function App() {
         <Route
           path="/subscriptionplan"
           element={<SubscriptionPlan />}
+        />   
+        {/* Vendor Discount route */}
+        <Route
+          path="/vendordiscount"
+          element={<VendorDiscount />}
         />
       </Routes>
     </BrowserRouter>
