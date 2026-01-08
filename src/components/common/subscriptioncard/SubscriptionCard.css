@@ -1,0 +1,169 @@
+/* src/components/common/subscriptioncard/SubscriptionCard.css */
+.subscription-card {
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--border-primary, #f0f0f0);
+    border-radius: 20px;
+    padding: 27px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* ensured all cards have the same width size. */
+    width: 320px;
+    min-width: 250px;
+    max-width: 250px;
+}
+
+/* when hover of mouse cursor */
+.subscription-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl, 0 20px 40px rgba(126, 86, 228, 0.12));
+}
+
+/* header section */
+.subscription-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+/* name section */
+.subscription-card-name {
+    font-size: 24px;
+    font-weight: 800;
+    /* added the color for the name */
+    color: var(--text-primary, var(--primary-900));
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+
+
+.subscription-status-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 100px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Active status - Green */
+.subscription-status-badge.status-active {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+/* Inactive status - Red */
+.subscription-status-badge.status-inactive {
+    background: var(--error-bg);
+    color: var(--error);
+}
+
+/* code section */
+.subscription-card-desc {
+    color: var(--text-secondary);
+    margin: 0.2rem;
+    
+}
+
+.subscription-card-price {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--purple-500, #7e56e4);
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.subscription-card-period {
+    color: var(--text-secondary, #666666);
+    font-size: 14px;
+    margin-top: 2px;
+}
+
+.subscription-card-stats {
+    background-color: var(--primary-300, #f8f9ff);
+    border-radius: 16px;
+    padding: 10px;
+    display: grid;
+    /* ensured all cards have the same width size. */
+    max-width: 250px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--accent-border, #edf0ff);
+}
+
+.subscription-stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+}
+
+.subscription-stat-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted, #94a3b8);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.subscription-stat-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary, #334155);
+}
+
+.subscription-card-features {
+    flex-grow: 1;
+}
+
+.subscription-features-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-primary, #1a1a1a);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.subscription-features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.subscription-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text-secondary, #4b5563);
+    margin-bottom: 12px;
+}
+
+.subscription-feature-item i {
+    color: var(--success-color, #22c55e);
+    font-size: 18px;
+}
+
+.subscription-edit-btn {
+    width: 100%;
+    background-color: var(--purple-500);
+    color: var(--text-primary);
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.subscription-edit-btn:hover {
+    background-color: var(--purple-800);
+    color: var(--text-primary);
+}

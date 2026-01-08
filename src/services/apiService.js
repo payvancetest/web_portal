@@ -37,6 +37,81 @@ export const authServices = {
 };
 
 // ======================================
+// PLAN SERVICES
+// ======================================
+export const planServices = {
+  createPlan: (data) =>
+    api.post(API_ENDPOINTS.PLANS.CREATE, data),
+
+  // fetch all plans
+  getAllPlans: () =>
+    api.get(API_ENDPOINTS.PLANS.LIST),
+
+  // fetch plan by id
+  getPlanById: (id) =>
+    api.get(API_ENDPOINTS.PLANS.GET_BY_ID(id)),
+};
+
+// ======================================
+// ADD-ON SERVICES
+// ======================================
+export const addonServices = {
+  // create add-on
+  createAddon: (data) =>
+    api.post(API_ENDPOINTS.ADDONS.CREATE, data),
+
+  // fetch all add-ons
+  getAllAddons: () =>
+    api.get(API_ENDPOINTS.ADDONS.LIST),
+
+  // fetch add-on by id
+  getAddonById: (id) =>
+    api.get(API_ENDPOINTS.ADDONS.GET_BY_ID(id)),
+};
+
+
+// ======================================
+// VENDOR LICENSE SERVICES
+// ======================================
+export const vendorLicenseServices = {
+  // Search/List license batches with pagination, sorting, and filtering
+  getLicenseBatches: (params = {}) => {
+    const queryParams = new URLSearchParams();
+    
+    // Add query parameters if they exist
+    if (params.vendorId) queryParams.append('vendorId', params.vendorId);
+    if (params.page !== undefined) queryParams.append('page', params.page);
+    if (params.size !== undefined) queryParams.append('size', params.size);
+    if (params.sortBy) queryParams.append('sortBy', params.sortBy);
+    if (params.sortDir) queryParams.append('sortDir', params.sortDir);
+    if (params.search) queryParams.append('search', params.search);
+    if (params.status) queryParams.append('status', params.status);
+    if (params.planId) queryParams.append('planId', params.planId);
+    if (params.startDate) queryParams.append('startDate', params.startDate);
+    if (params.endDate) queryParams.append('endDate', params.endDate);
+    
+    const url = `${API_ENDPOINTS.VENDOR_LICENSES.BATCHES}?${queryParams.toString()}`;
+    return api.get(url);
+  },
+
+  // Get batch details by ID
+  getBatchById: (id) => 
+    api.get(API_ENDPOINTS.VENDOR_LICENSES.BATCH_DETAIL(id)),
+
+  // Create new license batch
+  createBatch: (data) =>
+    api.post(API_ENDPOINTS.VENDOR_LICENSES.BATCHES, data),
+
+  // Update license batch
+  updateBatch: (id, data) =>
+    api.put(API_ENDPOINTS.VENDOR_LICENSES.BATCH_DETAIL(id), data),
+
+  // Delete license batch
+  deleteBatch: (id) =>
+    api.delete(API_ENDPOINTS.VENDOR_LICENSES.BATCH_DETAIL(id)),
+};
+
+// ======================================
 // DEFAULT EXPORT (optional)
 // ======================================
 export default api;

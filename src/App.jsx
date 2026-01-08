@@ -17,6 +17,9 @@ import LicenseInventory from './pages/vendor/licenseInventory/LicenseInventory.j
 // Assigned Clients component
 import AssignedClients from './pages/vendor/assignedclients/AssignedClients.jsx'
 
+// Add-on Plan component
+import AddonPlan from './pages/superadmin/subscriptionplan/AddonPlan.jsx'
+
 
 /**
  * Main application component
@@ -54,6 +57,8 @@ function App() {
         <Route path="/subscriptionplan" element={<SubscriptionPlan />} />
         {/* Assigned Clients route */}
         <Route path="/assignedclients" element={<AssignedClients />} />
+        {/* Add-on Plans Route */}
+        <Route path="/addonplans" element={<AddonPlan />} />
     
       </Routes>
     </BrowserRouter>

@@ -14,7 +14,7 @@ const DataTable = ({
   columns = [],
   fetchData,
   loading = false,
-  primaryKeys = ['id'],
+  primaryKeys = [],
   showActions = true,
   showEditButton = true,
   showViewButton = true,
@@ -57,7 +57,7 @@ const DataTable = ({
         } else if (col.type === 'amount') {
           return (
             <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold' }}>
-              <span>₹</span>
+              <span>{row.original.currency || '₹'}</span>
               <span style={{ textAlign: 'right', flex: 1 }}>
                 {formatAmount(value)}
               </span>
@@ -66,6 +66,9 @@ const DataTable = ({
         }
         return <div style={{ textAlign: 'left' }}>{value}</div>;
       },
+      // Use column definition flags for sorting and filtering
+      enableSorting: col.sortable !== false,
+      enableColumnFilter: col.filterable !== false,
     }));
 
     // Add actions column if enabled
@@ -73,6 +76,8 @@ const DataTable = ({
       baseColumns.push({
         id: 'actions',
         header: 'Actions',
+        enableSorting: false,
+        enableColumnFilter: false,
         cell: ({ row }) => {
           const rowData = row.original;
           const actionPath = primaryKeys.map(key => rowData[key]).join('/');
@@ -89,8 +94,6 @@ const DataTable = ({
             />
           );
         },
-        enableSorting: false,
-        enableColumnFilter: false,
       });
     }
 
@@ -129,7 +132,7 @@ const DataTable = ({
   // Fetch data when table state changes
   const fetchDataCallback = useCallback(() => {
     if (fetchDataRef.current) {
-      const sortField = sorting[0]?.id || 'id';
+      const sortField = sorting[0]?.id || columns[0]?.accessorKey || 'createdAt';
       const sortOrder = sorting[0]?.desc ? 'desc' : 'asc';
       
       fetchDataRef.current({
@@ -140,7 +143,7 @@ const DataTable = ({
         filters: { search: globalFilter },
       });
     }
-  }, [pagination, sorting, globalFilter]);
+  }, [pagination, sorting, globalFilter, columns]);
 
   // Handle search button click
   const handleSearchClick = useCallback(() => {
@@ -217,7 +220,7 @@ const DataTable = ({
                 {headerGroup.headers.map(header => (
                   <th
                     key={header.id}
-                    onClick={header.column.getToggleSortingHandler()}
+                    onClick={header.column.getCanSort() ? header.column.getToggleSortingHandler() : undefined}
                     className={header.column.getCanSort() ? 'sortable' : ''}
                   >
                     {header.isPlaceholder
