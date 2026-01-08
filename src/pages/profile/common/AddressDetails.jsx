@@ -1,32 +1,152 @@
+import { useState } from "react";
 import InputField from "../../../components/common/inputfield/InputField";
 
 const AddressDetails = () => {
+  const [addressData, setAddressData] = useState({
+    houseNo: "",
+    buildingName: "",
+    area: "",
+    landmark: "",
+    country: "",
+    pincode: "",
+    city: "",
+    village: "",
+    taluka: "",
+    district: "",
+    state: "",
+    postOffice: "",
+  });
+
+  const handleChange = (name, value) => {
+    setAddressData((prev) => ({ ...prev, [name]: value }));
+  };
+
   return (
     <div className="profile-section">
       <div className="profile-section-title">Address Details</div>
 
       {/* Row 1 */}
       <div className="form-row-4">
-        <InputField label="House / Building No" />
-        <InputField label="House / Building Name" />
-        <InputField label="Road / Area / Place" />
-        <InputField label="Landmark" />
+        <InputField
+          label="House / Building No"
+          name="houseNo"
+          value={addressData.houseNo}
+          onChange={(e) => handleChange("houseNo", e.target.value)}
+          validationType="ALPHANUMERIC"
+          max={20}
+          required
+        />
+
+        <InputField
+          label="House / Building Name"
+          name="buildingName"
+          value={addressData.buildingName}
+          onChange={(e) => handleChange("buildingName", e.target.value)}
+          validationType="ALPHANUMERIC"
+          max={50}
+        />
+
+        <InputField
+          label="Road / Area / Place"
+          name="area"
+          value={addressData.area}
+          onChange={(e) => handleChange("area", e.target.value)}
+          validationType="ALPHANUMERIC"
+          max={50}
+          required
+        />
+
+        <InputField
+          label="Landmark"
+          name="landmark"
+          value={addressData.landmark}
+          onChange={(e) => handleChange("landmark", e.target.value)}
+          validationType="ALPHANUMERIC"
+          max={50}
+        />
       </div>
 
       {/* Row 2 */}
       <div className="form-row-4">
-        <InputField label="Country" />
-        <InputField label="Pincode" validationType="NUMBER_ONLY" />
-        <InputField label="City" />
-        <InputField label="Village" />
+        <InputField
+          label="Country"
+          name="country"
+          value={addressData.country}
+          onChange={(e) => handleChange("country", e.target.value)}
+          validationType="ALPHABETS_AND_SPACE"
+          max={30}
+          required
+        />
+
+        <InputField
+          label="Pincode"
+          name="pincode"
+          value={addressData.pincode}
+          onChange={(e) => handleChange("pincode", e.target.value)}
+          validationType="NUMBER_ONLY"
+          max={6}
+          required
+        />
+
+        <InputField
+          label="City"
+          name="city"
+          value={addressData.city}
+          onChange={(e) => handleChange("city", e.target.value)}
+          validationType="ALPHABETS_AND_SPACE"
+          max={30}
+          required
+        />
+
+        <InputField
+          label="Village"
+          name="village"
+          value={addressData.village}
+          onChange={(e) => handleChange("village", e.target.value)}
+          validationType="ALPHABETS_AND_SPACE"
+          max={30}
+        />
       </div>
 
       {/* Row 3 */}
       <div className="form-row-4">
-        <InputField label="Taluka" />
-        <InputField label="District" />
-        <InputField label="State" />
-        <InputField label="Post Office" />
+        <InputField
+          label="Taluka"
+          name="taluka"
+          value={addressData.taluka}
+          onChange={(e) => handleChange("taluka", e.target.value)}
+          validationType="ALPHABETS_AND_SPACE"
+          max={30}
+        />
+
+        <InputField
+          label="District"
+          name="district"
+          value={addressData.district}
+          onChange={(e) => handleChange("district", e.target.value)}
+          validationType="ALPHABETS_AND_SPACE"
+          max={30}
+          required
+        />
+
+        <InputField
+          label="State"
+          name="state"
+          value={addressData.state}
+          onChange={(e) => handleChange("state", e.target.value)}
+          validationType="ALPHABETS_AND_SPACE"
+          max={30}
+          required
+        />
+
+        <InputField
+          label="Post Office"
+          name="postOffice"
+          value={addressData.postOffice}
+          onChange={(e) => handleChange("postOffice", e.target.value)}
+          validationType="ALPHABETS_AND_SPACE"
+          max={30}
+        />
       </div>
     </div>
   );
