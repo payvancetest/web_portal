@@ -33,6 +33,9 @@ const VendorPersonalInfo = () => {
           name="businessName"
           value={vendorData.businessName}
           onChange={(e) => handleChange("businessName", e.target.value)}
+          validationType="ALPHABETS_AND_SPACE"
+          max={100}
+          required
         />
 
         <InputField
@@ -41,6 +44,8 @@ const VendorPersonalInfo = () => {
           value={vendorData.mobile}
           onChange={(e) => handleChange("mobile", e.target.value)}
           validationType="MOBILE"
+          max={10}
+          required
         />
 
         <InputField
@@ -49,6 +54,7 @@ const VendorPersonalInfo = () => {
           value={vendorData.email}
           onChange={(e) => handleChange("email", e.target.value)}
           validationType="EMAIL"
+          required
         />
 
         <InputField
@@ -57,6 +63,8 @@ const VendorPersonalInfo = () => {
           value={vendorData.yearsOfExperience}
           onChange={(e) => handleChange("yearsOfExperience", e.target.value)}
           validationType="NUMBER_ONLY"
+          max={2}
+          required
         />
       </div>
 
@@ -68,6 +76,8 @@ const VendorPersonalInfo = () => {
           name="password"
           value={vendorData.password}
           onChange={(e) => handleChange("password", e.target.value)}
+          required
+          validationType="PASSWORD"
         />
 
         <InputField
@@ -76,6 +86,8 @@ const VendorPersonalInfo = () => {
           name="confirmPassword"
           value={vendorData.confirmPassword}
           onChange={(e) => handleChange("confirmPassword", e.target.value)}
+          required
+          validationType="PASSWORD"
         />
 
         <OptionInputBox
@@ -89,6 +101,7 @@ const VendorPersonalInfo = () => {
             { label: "Partnership", value: "PARTNERSHIP" },
             { label: "Company", value: "COMPANY" },
           ]}
+          required
         />
 
         <InputField
@@ -96,40 +109,49 @@ const VendorPersonalInfo = () => {
           name="gstNo"
           value={vendorData.gstNo}
           onChange={(e) => handleChange("gstNo", e.target.value)}
+          required
         />
       </div>
 
       {/* Row 3 */}
       <div className="form-row-4">
-        <InputField
-          label="CIN No"
-          name="cinNo"
-          value={vendorData.cinNo}
-          onChange={(e) => handleChange("cinNo", e.target.value)}
-        />
+      <InputField
+        label="CIN No"
+        name="cinNo"
+        value={vendorData.cinNo}
+        onChange={(e) => handleChange("cinNo", e.target.value)}
+        validationType="REGISTRATION_NO"
+        required
+      />
 
-        <InputField
-          label="PAN No"
-          name="panNo"
-          value={vendorData.panNo}
-          onChange={(e) => handleChange("panNo", e.target.value)}
-        />
+      <InputField
+        label="PAN No"
+        name="panNo"
+        value={vendorData.panNo}
+        onChange={(e) => handleChange("panNo", e.target.value)}
+        validationType="PAN"
+        required
+      />
 
-        <InputField
-          label="TAN No"
-          name="tanNo"
-          value={vendorData.tanNo}
-          onChange={(e) => handleChange("tanNo", e.target.value)}
-        />
+      <InputField
+        label="TAN No"
+        name="tanNo"
+        value={vendorData.tanNo}
+        onChange={(e) => handleChange("tanNo", e.target.value)}
+        validationType="TAN"
+        required
+      />
 
-        <InputField
-          label="Aadhaar No"
-          name="aadhaarNo"
-          value={vendorData.aadhaarNo}
-          onChange={(e) => handleChange("aadhaarNo", e.target.value)}
-          validationType="NUMBER_ONLY"
-        />
-      </div>
+      <InputField
+        label="Aadhaar No"
+        name="aadhaarNo"
+        value={vendorData.aadhaarNo}
+        onChange={(e) => handleChange("aadhaarNo", e.target.value)}
+        validationType="NUMBER_ONLY"
+        required
+      />
+    </div>
+
     </div>
   );
 };
