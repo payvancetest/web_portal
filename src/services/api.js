@@ -21,7 +21,7 @@ export const API_ENDPOINTS = {
     // fetch all add-ons
     LIST: "/api/admin/addons",
     // fetch add-on by id
-    GET_BY_ID: (id) => `/api/v1/addons/${id}`
+    GET_BY_ID: (id) => `/api/admin/addons/${id}`
   }
 };
 
