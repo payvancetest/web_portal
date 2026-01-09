@@ -30,14 +30,19 @@ const LicenseInventory = () => {
 
   // Form data for create license batch
   const [formData, setFormData] = React.useState({
-    licenseModelId: '',
-    totalActivations: '',
-    resalePrice: '',
-    vendorDiscountId: '',
+    softwareType: '',
+    planId: '',
+    batchSize: '',
+    basePrice: '',
+    discountValue: '',
     costPrice: '',
+    status: 'Pending payment',
   });
 
   // State for dropdown options
+  const [softwareTypeOptions, setSoftwareTypeOptions] = React.useState([
+    { code: 'tally', value: 'Tally' },
+  ]);
   const [planOptions, setPlanOptions] = React.useState([]);
 
   // Handle create license batch
@@ -65,11 +70,13 @@ const LicenseInventory = () => {
 
     try {
       const payload = {
-        licenseModelId: formData.licenseModelId,
-        totalActivations: formData.totalActivations,
-        resalePrice: formData.resalePrice,
-        vendorDiscountId: formData.vendorDiscountId,
+        softwareType: formData.softwareType,
+        planId: formData.planId,
+        batchSize: formData.batchSize,
+        basePrice: formData.basePrice,
+        discountValue: formData.discountValue,
         costPrice: formData.costPrice,
+        status: formData.status,
       };
 
       // Call API to create license batch
@@ -78,11 +85,13 @@ const LicenseInventory = () => {
       // Close popup and reset form
       setIsCreatePopupOpen(false);
       setFormData({
-        licenseModelId: '',
-        totalActivations: '',
-        resalePrice: '',
-        vendorDiscountId: '',
+        softwareType: '',
+        planId: '',
+        batchSize: '',
+        basePrice: '',
+        discountValue: '',
         costPrice: '',
+        status: 'Pending payment',
       });
 
       // Refresh table data
@@ -181,11 +190,24 @@ const LicenseInventory = () => {
           >
             <div className="create-plan-form">
               <div className="form-row">
+                {/* Software Type Dropdown */}
+                <OptionInputBox
+                  label="Software Type"
+                  name="softwareType"
+                  value={formData.softwareType}
+                  onChange={handleInputChange}
+                  options={softwareTypeOptions}
+                  required
+                  classN="large"
+                />
+              </div>
+
+              <div className="form-row">
                 {/* Plan Dropdown */}
                 <OptionInputBox
                   label="Plan"
-                  name="licenseModelId"
-                  value={formData.licenseModelId}
+                  name="planId"
+                  value={formData.planId}
                   onChange={handleInputChange}
                   options={planOptions}
                   required
@@ -197,8 +219,8 @@ const LicenseInventory = () => {
                 {/* Batch Size */}
                 <InputField
                   label="Batch Size"
-                  name="totalActivations"
-                  value={formData.totalActivations}
+                  name="batchSize"
+                  value={formData.batchSize}
                   onChange={handleInputChange}
                   validationType="NUMBER"
                   required
@@ -210,10 +232,10 @@ const LicenseInventory = () => {
                 {/* Base Price */}
                 <InputField
                   label="Base Price (INR)"
-                  name="costPrice"
-                  value={formData.costPrice}
+                  name="basePrice"
+                  value={formData.basePrice}
                   onChange={handleInputChange}
-                  validationType="AMOUNT"
+                  validationType="NUMBER"
                   required
                   classN="large"
                 />
@@ -223,8 +245,8 @@ const LicenseInventory = () => {
                 {/* Discount Value */}
                 <InputField
                   label="Discount Value (%)"
-                  name="vendorDiscountId"
-                  value={formData.vendorDiscountId}
+                  name="discountValue"
+                  value={formData.discountValue}
                   onChange={handleInputChange}
                   validationType="NUMBER"
                   required
@@ -233,13 +255,31 @@ const LicenseInventory = () => {
               </div>
 
               <div className="form-row">
-                {/* Resale Price */}
+                {/* Cost Price */}
                 <InputField
-                  label="Resale Price (INR)"
-                  name="resalePrice"
-                  value={formData.resalePrice}
+                  label="Cost Price (INR)"
+                  name="costPrice"
+                  value={formData.costPrice}
                   onChange={handleInputChange}
-                  validationType="AMOUNT"
+                  validationType="NUMBER"
+                  required
+                  classN="large"
+                />
+              </div>
+
+              <div className="form-row">
+                {/* Status */}
+                <OptionInputBox
+                  label="Status"
+                  name="status"
+                  value={formData.status}
+                  onChange={handleInputChange}
+                  options={[
+                    { code: 'Pending payment', value: 'Pending payment' },
+                    { code: 'pending', value: 'Pending' },
+                    { code: 'Approved', value: 'Approved' },
+                    { code: 'Rejected', value: 'Rejected' },
+                  ]}
                   required
                   classN="large"
                 />

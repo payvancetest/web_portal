@@ -170,58 +170,62 @@
 }
 
 .action-button {
-  padding: var(--spacing-xs, 4px) var(--spacing-sm, 8px);
-  min-width: 32px;
-  height: 32px;
-  border: 1px solid var(--border-color, #ddd);
-  border-radius: var(--border-radius-sm, 4px);
-  background: var(--bg-primary, white);
+  padding: 0;
+  min-width: auto;
+  height: auto;
+  border: none;
+  background: transparent;
   cursor: pointer;
-  font-size: var(--font-size-sm, 14px);
-  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--text-primary, #333);
+  transition: color 0.2s ease;
+}
+
+.action-button i {
+  font-size: 16px;
+  line-height: 1;
 }
 
 .action-button:hover {
-  transform: scale(1.05);
+  color: var(--primary-color, #1976d2);
+  transform: none;
+  background: transparent;
 }
 
 .edit-button {
   color: var(--primary-color, #1976d2);
-  border-color: var(--primary-color, #1976d2);
 }
 
 .edit-button:hover {
-  background-color: var(--primary-color-light, rgba(25, 118, 210, 0.1));
+  color: var(--primary-color-dark, #1565c0);
 }
 
 .view-button {
   color: var(--success-color, #388e3c);
-  border-color: var(--success-color, #388e3c);
 }
 
 .view-button:hover {
-  background-color: var(--success-color-light, rgba(56, 142, 60, 0.1));
+  color: var(--success-color-dark, #2e7d32);
 }
 
 .delete-button {
   color: var(--danger-color, #d32f2f);
-  border-color: var(--danger-color, #d32f2f);
 }
 
 .delete-button:hover {
-  background-color: var(--danger-color-light, rgba(211, 47, 47, 0.1));
+  color: var(--danger-color-dark, #c62828);
 }
 
 .action-button:disabled {
   color: var(--text-disabled, #ccc);
-  border-color: var(--text-disabled, #ccc);
   cursor: not-allowed;
   transform: none;
 }
 
 .action-button:disabled:hover {
-  background-color: transparent;
+  background: transparent;
 }
 
 /* Pagination Styles */
