@@ -1,27 +1,49 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useSelector } from "react-redux";
-import CAPersonalInfo from "./ca/CAPersonalInfo";
 import VendorPersonalInfo from "./vendor/VendorPersonalInfo";
+import CAPersonalInfo from "./ca/CAPersonalInfo";
 import BankDetails from "./common/BankDetails";
 import AddressDetails from "./common/AddressDetails";
 import SuperAdminLayout from "../../layouts/SuperAdminLayout";
 import Button from "../../components/common/button/Button";
 import { profileServices } from "../../services/apiService";
+import { toast } from "react-toastify";
 
 const ProfilePage = () => {
-  const roleId = useSelector((state) => state.auth.roleId);
   const userId = useSelector((state) => state.auth.userId);
-  const [caData, setCaData] = useState({});
+
+  /* =========================
+     State
+     ========================= */
   const [vendorData, setVendorData] = useState({});
+  const [caData, setCaData] = useState({});
   const [bankData, setBankData] = useState({});
   const [addressData, setAddressData] = useState({});
+  const [showCA, setShowCA] = useState(false);
 
+  /* =========================
+     Submit Handler
+     ========================= */
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     let payload = {
       userId,
       status: "ACTIVE",
+
+      /* Vendor */
+      name: vendorData.businessName || "",
+      email: vendorData.email || "",
+      phone: vendorData.mobile || "",
+      vendorType: vendorData.vendorType || "",
+      experienceYears: vendorData.yearsOfExperience || "",
+      gstNo: vendorData.gstNo || "",
+      cinNo: vendorData.cinNo || "",
+      panNo: vendorData.panNo || "",
+      tanNo: vendorData.tanNo || "",
+      aadharNo: vendorData.aadhaarNo || "",
+
+      /* Address */
       address: {
         houseBuildingNo: addressData.houseNo || "",
         houseBuildingName: addressData.buildingName || "",
@@ -36,6 +58,8 @@ const ProfilePage = () => {
         postOffice: addressData.postOffice || "",
         country: addressData.country || "",
       },
+
+      /* Bank */
       bank: {
         bankName: bankData.bankName || "",
         branchName: bankData.branchName || "",
@@ -44,42 +68,27 @@ const ProfilePage = () => {
       },
     };
 
-    // ✅ Vendor (Role ID: 4)
-    if (roleId === 4) {
+    /* Append CA details only if toggle enabled */
+    if (showCA) {
       payload = {
         ...payload,
-        name: vendorData.businessName || "",
-        email: vendorData.email || "",
-        phone: vendorData.mobile || "",
-        vendorType: vendorData.vendorType || "",
-        experienceYears: vendorData.yearsOfExperience || "",
-        gstNo: vendorData.gstNo || "",
-        cinNo: vendorData.cinNo || "",
-        panNo: vendorData.panNo || "",
-        tanNo: vendorData.tanNo || "",
-        aadharNo: vendorData.aadhaarNo || "",
-      };
-    }
-
-    // ✅ CA (Role ID: 5)
-    if (roleId === 5) {
-      payload = {
-        ...payload,
-        name: caData.name || "",
-        email: caData.email || "",
-        phone: caData.phone || "",
-        caRegNo: caData.caRegNo || "",
-        enrollmentYear: caData.enrollmentYear || "",
-        icaiMemberStatus: caData.icaiMemberStatus || "",
-        practiceType: caData.practiceType || "",
-        firmName: caData.firmName || "",
-        icaiMemberNo: caData.icaiMemberNo || "",
-        aadharNo: caData.aadharNo || "",
+        caDetails: {
+          name: caData.name || "",
+          email: caData.email || "",
+          phone: caData.phone || "",
+          caRegNo: caData.caRegNo || "",
+          enrollmentYear: caData.enrollmentYear || "",
+          icaiMemberStatus: caData.icaiMemberStatus || "",
+          practiceType: caData.practiceType || "",
+          firmName: caData.firmName || "",
+          icaiMemberNo: caData.icaiMemberNo || "",
+          aadharNo: caData.aadharNo || "",
+        },
       };
     }
 
     try {
-      await profileServices.createOrUpdateProfile(payload, roleId);
+      await profileServices.createOrUpdateProfile(payload);
       toast.success("Profile data submitted successfully");
     } catch (error) {
       toast.error("Failed to submit profile data");
@@ -89,27 +98,52 @@ const ProfilePage = () => {
   return (
     <SuperAdminLayout>
       <form className="form-page" onSubmit={handleSubmit}>
-        <h2 className="form-heading">
-          {roleId === 5
-            ? "CA Profile Details"
-            : roleId === 4
-            ? "Vendor Profile Details"
-            : "Profile Details"}
-        </h2>
-        <div className="form-card">
-          {/* CA PROFILE */}
-          {roleId === 5 && <CAPersonalInfo caData={caData} setCaData={setCaData} />}
+        {/* ✅ FIXED TITLE */}
+        <h2 className="form-heading">Profile Details</h2>
 
-          {/* VENDOR PROFILE */}
-          {roleId === 4 && (
-            <VendorPersonalInfo vendorData={vendorData} setVendorData={setVendorData} />
+        <div className="form-card">
+          {/* ================= Vendor Section ================= */}
+          <VendorPersonalInfo
+            vendorData={vendorData}
+            setVendorData={setVendorData}
+          />
+
+          {/* ================= Address ================= */}
+          <AddressDetails
+            addressData={addressData}
+            setAddressData={setAddressData}
+          />
+
+          {/* ================= Bank ================= */}
+          <BankDetails
+            bankData={bankData}
+            setBankData={setBankData}
+          />
+
+          {/* ================= Toggle ================= */}
+         <div className={`ca-toggle-pill ${showCA ? "active" : ""}`}>
+  <span className="ca-text">Is CA</span>
+
+  <label className="switch">
+    <input
+      type="checkbox"
+      checked={showCA}
+      onChange={() => setShowCA(!showCA)}
+    />
+    <span className="slider"></span>
+  </label>
+</div>
+
+
+          {/* ================= CA Section ================= */}
+          {showCA && (
+            <CAPersonalInfo
+              caData={caData}
+              setCaData={setCaData}
+            />
           )}
 
-          {/* COMMON SECTIONS */}
-          <BankDetails bankData={bankData} setBankData={setBankData} />
-          <AddressDetails addressData={addressData} setAddressData={setAddressData} />
-
-          {/* SUBMIT */}
+          {/* ================= Submit ================= */}
           <div className="profile-footer">
             <Button type="submit" text="Submit" />
           </div>

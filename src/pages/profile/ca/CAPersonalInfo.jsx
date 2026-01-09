@@ -1,4 +1,3 @@
-import { useState } from "react";
 import InputField from "../../../components/common/inputfield/InputField";
 import OptionInputBox from "../../../components/common/optioninputbox/OptionInputBox";
 import formConfig from "../../../config/formConfig";
@@ -25,40 +24,10 @@ const CAPersonalInfo = ({ caData, setCaData }) => {
 
   return (
     <div className="profile-section">
-      <div className="profile-section-title">Personal Information</div>
+      <div className="profile-section-title">Chartered Accountant details</div>
 
       {/* ROW 1 */}
-      <div className="form-row-4">
-        <InputField
-          label={formConfig.signin.fullname.label}
-          name="name"
-          value={caData.name || ""}
-          onChange={(e) => handleChange("name", e.target.value)}
-          validationType="NAME"
-          max={50}
-          required
-        />
-
-        <InputField
-          label={formConfig.signin.mobileno.label}
-          name="phone"
-          value={caData.phone || ""}
-          onChange={(e) => handleChange("phone", e.target.value)}
-          validationType="MOBILE"
-          max={10}
-          required
-        />
-
-        <InputField
-          label={formConfig.signin.email.label}
-          name="email"
-          value={caData.email || ""}
-          onChange={(e) => handleChange("email", e.target.value)}
-          validationType="EMAIL"
-          max={100}
-          required
-        />
-
+      <div className="form-row-4">      
         <InputField
           label={formConfig.caprofile.caRegNo.label}
           name="caRegNo"
@@ -67,28 +36,6 @@ const CAPersonalInfo = ({ caData, setCaData }) => {
           max={30}
           required
         />
-      </div>
-
-      {/* ROW 2 */}
-      <div className="form-row-4">
-        <InputField
-          label={formConfig.signin.password.label}
-          type="password"
-          name="password"
-          value={caData.password || ""}
-          onChange={(e) => handleChange("password", e.target.value)}
-          required
-        />
-
-        <InputField
-          label={formConfig.signin.confirmPassword.label}
-          type="password"
-          name="confirmPassword"
-          value={caData.confirmPassword || ""}
-          onChange={(e) => handleChange("confirmPassword", e.target.value)}
-          required
-        />
-
         <InputField
           label={formConfig.caprofile.yearsofenrollment.label}
           name="enrollmentYear"
@@ -110,10 +57,6 @@ const CAPersonalInfo = ({ caData, setCaData }) => {
           ]}
           required
         />
-      </div>
-
-      {/* ROW 3 */}
-      <div className="form-row-4">
         <OptionInputBox
           label={formConfig.caprofile.practiceType.label}
           name="practiceType"
@@ -127,7 +70,10 @@ const CAPersonalInfo = ({ caData, setCaData }) => {
           ]}
           required
         />
+      </div>
 
+      {/* ROW 2 */}
+      <div className="form-row-4">
         <InputField
           label={formConfig.caprofile.firmName.label}
           name="firmName"
@@ -135,7 +81,6 @@ const CAPersonalInfo = ({ caData, setCaData }) => {
           onChange={(e) => handleChange("firmName", e.target.value)}
           max={100}
         />
-
         <InputField
           label="ICAI Member No"
           name="icaiMemberNo"
@@ -143,17 +88,7 @@ const CAPersonalInfo = ({ caData, setCaData }) => {
           onChange={(e) => handleChange("icaiMemberNo", e.target.value)}
           max={50}
           required
-        />
-
-        <InputField
-          label={formConfig.caprofile.aadhaar.label}
-          name="aadharNo"
-          value={caData.aadharNo || ""}
-          onChange={(e) => handleChange("aadharNo", e.target.value)}
-          validationType="NUMBER_ONLY"
-          max={12}
-          required
-        />
+        />       
       </div>
     </div>
   );

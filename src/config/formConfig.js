@@ -53,7 +53,7 @@ export const formConfig = {
       label: "Years of Experience",
     },
     vendortype: {
-      label: "Vendor Type",
+      label: "Type",
     },
     gstno: {
       label: "GST No.",

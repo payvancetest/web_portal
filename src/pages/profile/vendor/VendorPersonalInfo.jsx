@@ -22,40 +22,11 @@ const VendorPersonalInfo = ({ vendorData, setVendorData }) => {
 
   return (
     <div className="profile-section">
-      <div className="profile-section-title">Personal Information</div>
+      <div className="profile-section-title">Basic Details</div>
 
       {/* Row 1 */}
       <div className="form-row-4">
-        <InputField
-          label={formConfig.vendorprofile.vendorname.label}
-          name="businessName"
-          value={vendorData.businessName || ""}
-          onChange={(e) => handleChange("businessName", e.target.value)}
-          validationType="ALPHABETS_AND_SPACE"
-          max={100}
-          required
-        />
-
-        <InputField
-          label={formConfig.signin.mobileno.label}
-          name="mobile"
-          value={vendorData.mobile || ""}
-          onChange={(e) => handleChange("mobile", e.target.value)}
-          validationType="MOBILE"
-          max={10}
-          required
-        />
-
-        <InputField
-          label={formConfig.signin.email.label}
-          name="email"
-          value={vendorData.email || ""}
-          onChange={(e) => handleChange("email", e.target.value)}
-          validationType="EMAIL"
-          required
-        />
-
-        <InputField
+       <InputField
           label={formConfig.vendorprofile.yearofexperience.label}
           name="yearsOfExperience"
           value={vendorData.yearsOfExperience || ""}
@@ -64,31 +35,7 @@ const VendorPersonalInfo = ({ vendorData, setVendorData }) => {
           max={2}
           required
         />
-      </div>
-
-      {/* Row 2 */}
-      <div className="form-row-4">
-        <InputField
-          label={formConfig.signin.password.label}
-          type="password"
-          name="password"
-          value={vendorData.password || ""}
-          onChange={(e) => handleChange("password", e.target.value)}
-          required
-          validationType="PASSWORD"
-        />
-
-        <InputField
-          label={formConfig.signin.confirmPassword.label}
-          type="password"
-          name="confirmPassword"
-          value={vendorData.confirmPassword || ""}
-          onChange={(e) => handleChange("confirmPassword", e.target.value)}
-          required
-          validationType="PASSWORD"
-        />
-
-        {/* Fixed OptionInputBox with proper onChange handler */}
+         {/* Fixed OptionInputBox with proper onChange handler */}
         <OptionInputBox
           label={formConfig.vendorprofile.vendortype.label}
           name="vendorType"
@@ -102,7 +49,6 @@ const VendorPersonalInfo = ({ vendorData, setVendorData }) => {
           ]}
           required
         />
-
         <InputField
           label={formConfig.vendorprofile.gstno.label}
           name="gstNo"
@@ -110,11 +56,7 @@ const VendorPersonalInfo = ({ vendorData, setVendorData }) => {
           onChange={(e) => handleChange("gstNo", e.target.value)}
           required
         />
-      </div>
-
-      {/* Row 3 */}
-      <div className="form-row-4">
-        <InputField
+         <InputField
           label={formConfig.vendorprofile.cinno.label}
           name="cinNo"
           value={vendorData.cinNo || ""}
@@ -122,7 +64,10 @@ const VendorPersonalInfo = ({ vendorData, setVendorData }) => {
           validationType="REGISTRATION_NO"
           required
         />
+      </div>
 
+      {/* Row 2 */}
+      <div className="form-row-4">      
         <InputField
           label={formConfig.vendorprofile.panno.label}
           name="panNo"
@@ -131,7 +76,6 @@ const VendorPersonalInfo = ({ vendorData, setVendorData }) => {
           validationType="PAN"
           required
         />
-
         <InputField
           label={formConfig.vendorprofile.tanno.label}
           name="tanNo"
@@ -139,16 +83,7 @@ const VendorPersonalInfo = ({ vendorData, setVendorData }) => {
           onChange={(e) => handleChange("tanNo", e.target.value)}
           validationType="TAN"
           required
-        />
-
-        <InputField
-          label={formConfig.caprofile.aadhaar.label}
-          name="aadhaarNo"
-          value={vendorData.aadhaarNo || ""}
-          onChange={(e) => handleChange("aadhaarNo", e.target.value)}
-          validationType="NUMBER_ONLY"
-          required
-        />
+        />      
       </div>
     </div>
   );
