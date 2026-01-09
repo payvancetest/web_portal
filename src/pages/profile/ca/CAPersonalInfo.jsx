@@ -3,27 +3,24 @@ import InputField from "../../../components/common/inputfield/InputField";
 import OptionInputBox from "../../../components/common/optioninputbox/OptionInputBox";
 import formConfig from "../../../config/formConfig";
 
-const CAPersonalInfo = () => {
-  const [formData, setFormData] = useState({
-    fullName: "",
-    mobile: "",
-    email: "",
-    caRegNo: "",
-    password: "",
-    confirmPassword: "",
-    yearsOfEnrollment: "",
-    membershipStatus: "",
-    practiceType: "",
-    firmName: "",
-    certificateNo: "",
-    aadhaar: "",
-  });
+const CAPersonalInfo = ({ caData, setCaData }) => {
+  const handleChange = (field, value) => {
+    // Handle OptionInputBox differently since it returns an object
+    if ((field === "icaiMemberStatus" || field === "practiceType") && value && value.target) {
+      setCaData((prev) => ({ ...prev, [field]: value.target.value }));
+    } else {
+      setCaData((prev) => ({
+        ...prev,
+        [field]: value,
+      }));
+    }
+  };
 
-  const handleChange = (name, value) => {
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+  // Separate handler for OptionInputBox to handle event object
+  const handleOptionChange = (field, value) => {
+    // If value is an object with target, extract the value
+    const actualValue = value?.target?.value ? value.target.value : value;
+    setCaData((prev) => ({ ...prev, [field]: actualValue }));
   };
 
   return (
@@ -34,9 +31,9 @@ const CAPersonalInfo = () => {
       <div className="form-row-4">
         <InputField
           label={formConfig.signin.fullname.label}
-          name="fullName"
-          value={formData.fullName}
-          onChange={(e) => handleChange("fullName", e.target.value)}
+          name="name"
+          value={caData.name || ""}
+          onChange={(e) => handleChange("name", e.target.value)}
           validationType="NAME"
           max={50}
           required
@@ -44,9 +41,9 @@ const CAPersonalInfo = () => {
 
         <InputField
           label={formConfig.signin.mobileno.label}
-          name="mobile"
-          value={formData.mobile}
-          onChange={(e) => handleChange("mobile", e.target.value)}
+          name="phone"
+          value={caData.phone || ""}
+          onChange={(e) => handleChange("phone", e.target.value)}
           validationType="MOBILE"
           max={10}
           required
@@ -55,7 +52,7 @@ const CAPersonalInfo = () => {
         <InputField
           label={formConfig.signin.email.label}
           name="email"
-          value={formData.email}
+          value={caData.email || ""}
           onChange={(e) => handleChange("email", e.target.value)}
           validationType="EMAIL"
           max={100}
@@ -65,7 +62,7 @@ const CAPersonalInfo = () => {
         <InputField
           label={formConfig.caprofile.caRegNo.label}
           name="caRegNo"
-          value={formData.caRegNo}
+          value={caData.caRegNo || ""}
           onChange={(e) => handleChange("caRegNo", e.target.value)}
           max={30}
           required
@@ -78,7 +75,7 @@ const CAPersonalInfo = () => {
           label={formConfig.signin.password.label}
           type="password"
           name="password"
-          value={formData.password}
+          value={caData.password || ""}
           onChange={(e) => handleChange("password", e.target.value)}
           required
         />
@@ -87,33 +84,29 @@ const CAPersonalInfo = () => {
           label={formConfig.signin.confirmPassword.label}
           type="password"
           name="confirmPassword"
-          value={formData.confirmPassword}
+          value={caData.confirmPassword || ""}
           onChange={(e) => handleChange("confirmPassword", e.target.value)}
           required
         />
 
         <InputField
-          label={formConfig.caprofile.yearsOfEnrollment.label}
-          name="yearsOfEnrollment"
-          value={formData.yearsOfEnrollment}
-          onChange={(e) =>
-            handleChange("yearsOfEnrollment", e.target.value)
-          }
+          label={formConfig.caprofile.yearsofenrollment.label}
+          name="enrollmentYear"
+          value={caData.enrollmentYear || ""}
+          onChange={(e) => handleChange("enrollmentYear", e.target.value)}
           validationType="NUMBER_ONLY"
-          max={2}
+          max={4}
           required
         />
 
         <OptionInputBox
           label={formConfig.caprofile.membershipStatus.label}
-          name="membershipStatus"
-          value={formData.membershipStatus}
-          onChange={(value) =>
-            handleChange("membershipStatus", value)
-          }
+          name="icaiMemberStatus"
+          value={caData.icaiMemberStatus || ""}
+          onChange={(value) => handleOptionChange("icaiMemberStatus", value)}
           options={[
-            { label: "Active", value: "ACTIVE" },
-            { label: "Inactive", value: "INACTIVE" },
+            { label: "Active", value: "Active" },
+            { label: "Inactive", value: "Inactive" },
           ]}
           required
         />
@@ -124,13 +117,13 @@ const CAPersonalInfo = () => {
         <OptionInputBox
           label={formConfig.caprofile.practiceType.label}
           name="practiceType"
-          value={formData.practiceType}
-          onChange={(value) =>
-            handleChange("practiceType", value)
-          }
+          value={caData.practiceType || ""}
+          onChange={(value) => handleOptionChange("practiceType", value)}
           options={[
-            { label: "Individual", value: "INDIVIDUAL" },
-            { label: "Firm", value: "FIRM" },
+            { label: "Individual", value: "Individual" },
+            { label: "Firm", value: "Firm" },
+            { label: "Audit", value: "Audit" },
+            { label: "Tax", value: "Tax" },
           ]}
           required
         />
@@ -138,27 +131,25 @@ const CAPersonalInfo = () => {
         <InputField
           label={formConfig.caprofile.firmName.label}
           name="firmName"
-          value={formData.firmName}
+          value={caData.firmName || ""}
           onChange={(e) => handleChange("firmName", e.target.value)}
           max={100}
         />
 
         <InputField
-          label={formConfig.caprofile.certificateNo.label}
-          name="certificateNo"
-          value={formData.certificateNo}
-          onChange={(e) =>
-            handleChange("certificateNo", e.target.value)
-          }
+          label="ICAI Member No"
+          name="icaiMemberNo"
+          value={caData.icaiMemberNo || ""}
+          onChange={(e) => handleChange("icaiMemberNo", e.target.value)}
           max={50}
           required
         />
 
         <InputField
           label={formConfig.caprofile.aadhaar.label}
-          name="aadhaar"
-          value={formData.aadhaar}
-          onChange={(e) => handleChange("aadhaar", e.target.value)}
+          name="aadharNo"
+          value={caData.aadharNo || ""}
+          onChange={(e) => handleChange("aadharNo", e.target.value)}
           validationType="NUMBER_ONLY"
           max={12}
           required

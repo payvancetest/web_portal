@@ -106,6 +106,22 @@
   margin-top: 15px;
   width: 15%;
 }
+/* Scrollbar width */
+.form-card::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* Scrollbar track */
+.form-card::-webkit-scrollbar-track {
+  background: var(--bg-secondary);     /* light background */
+  border-radius: 10px;
+}
+
+/* Scrollbar thumb */
+.form-card::-webkit-scrollbar-thumb {
+  background: var(--purple-400);     /* blue (change color) */
+  border-radius: 10px;
+}
 
 /* ===============================
    RESPONSIVE (TABLET & MOBILE)

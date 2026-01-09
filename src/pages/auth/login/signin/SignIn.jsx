@@ -23,12 +23,12 @@ import Button from "../../../../components/common/button/Button.jsx";
 import Checkbox from "../../../../components/common/checkbox/Checkbox.jsx";
 import Footer from "../../../../components/common/footer/Footer.jsx";
 import InputField from "../../../../components/common/inputfield/InputField.jsx";
-import OptionInputBox from "../../../../components/common/optioninputbox/OptionInputBox.jsx";
 import { useTheme } from "../../../../context/ThemeContext.jsx";
 import { useNavigate } from 'react-router-dom';
 import { formConfig } from "../../../../config/formConfig.js";
 import "./SignIn.css";
 import { login } from "../../../../redux/slices/authSlice";
+import { Link } from "react-router-dom";
 
 const SignIn = () => {
   const { setTheme } = useTheme();
@@ -37,34 +37,17 @@ const SignIn = () => {
   useEffect(() => {
     setTheme("light");
   }, []);
+
   
 /* State variables for form fields and UI control */
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");
-  const [roles, setRoles] = useState([]);
-  const [type, setType] = useState(""); 
   const [fullName, setFullName] = useState("");
-  const [organizationName, setOrganizationName] = useState("");
   const [remember, setRemember] = useState(false);
+  const [confirmPassword, setConfirmPassword] = useState("");
   const dispatch = useDispatch();
-  const { loading, error } = useSelector((state) => state.auth);
   const navigate = useNavigate();
-
-  /* Fetch roles on component mount 
-     called only once when component mounts
-  */
-useEffect(() => {
-  const fetchRoles = async () => {
-    try {
-      const response = await authServices.getRoles();
-      setRoles(response?.data || []);
-    } catch {
-      toast.error("Failed to fetch roles");
-    }
-  };
-  fetchRoles();
-}, []);
 
 /* Handle login button click for the sign in form */
 const handleLogin = async () => {
@@ -93,20 +76,21 @@ const handleSignup = async () => {
     !email ||
     !password ||
     !mobileNumber ||
-    !organizationName ||
-    !type
+    !confirmPassword
   ) {
     toast.error("Please fill all required fields");
     return;
   }
-
+  if (password !== confirmPassword) {
+    toast.error("Confirm Password does not match Password");
+    return;
+  }
   const payload = {
     name: fullName,         
     email: email,
     password: password,
-    phone: mobileNumber,     
-    orgName: organizationName, 
-    role: type,              
+    phone: mobileNumber, 
+    confirmPassword: confirmPassword,                  
   };
   try {
     const response = await authServices.signup(payload);
@@ -116,8 +100,7 @@ const handleSignup = async () => {
     setEmail("");
     setPassword("");
     setMobileNumber("");
-    setOrganizationName("");
-    setType("");
+    setConfirmPassword("");
 
   } catch (error) {
     toast.error(
@@ -245,14 +228,6 @@ const handleSignup = async () => {
               name="mobileNumber"
               validationType="MOBILE"
             />
-             <InputField 
-              label={formConfig.signin.organization.label}
-              type="tel" 
-              value={organizationName} 
-              onChange={(e) => setOrganizationName(e.target.value)}
-              max={50}
-              validationType="ALPHANUMERIC"
-            />
             <InputField 
               label={formConfig.signin.email.label} 
               type="email" 
@@ -269,16 +244,15 @@ const handleSignup = async () => {
               name="signupPassword"
               validationType="PASSWORD"
             />
-          
-             <OptionInputBox
-              label={formConfig.signin.role.label}
-              name="role"
-              value={type}
-              classN="large"
-              options={roles}
-              onChange={(e) => setType(e.target.value)}
-            />
-         
+            <InputField 
+              label={formConfig.signin.confirmPassword.label}
+              type="password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              name="confirmPassword"
+              validationType="PASSWORD"
+            />         
+       
            <div className="signin-divider">
             <span className="line"></span>
             <span className="or-text">Create Account and Start Your Journey</span>
@@ -291,7 +265,13 @@ const handleSignup = async () => {
             </div>
             <div className="signup-back">
               <button type="button" className="forgot" onClick={handleBackToSignIn}>Back to Sign In</button>
-              <Footer>PayVance Innovations Private Limited © 2025</Footer>  
+              <Footer>PayVance Innovations Private Limited © 2025</Footer> 
+              <div className="partner-link">
+              <Link to="/partnerwithus" className="forgot">
+                Partner with us
+              </Link>
+            </div>
+            
             </div>
           </div>
           {/* signup inner container end */}

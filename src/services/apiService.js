@@ -36,6 +36,15 @@ export const authServices = {
   signup: (data) => api.post(API_ENDPOINTS.AUTH.SIGNUP, data),
 };
 
+export const profileServices = {
+  createOrUpdateProfile: (data, roleId) =>
+    api.post(API_ENDPOINTS.PROFILE.CREATE, data, {
+      headers: {
+        ROLE_ID: roleId, // ✅ REQUIRED BY BACKEND
+      },
+    }),
+};
+
 // ======================================
 // DEFAULT EXPORT (optional)
 // ======================================

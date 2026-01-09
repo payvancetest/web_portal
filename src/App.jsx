@@ -13,6 +13,7 @@ import Dashboard from './pages/superadmin/Dashboard/Dashboard.jsx'
 // Subscription Plan component
 import SubscriptionPlan from './pages/superadmin/subscriptionplan/SubscriptionPlan.jsx'
 import ProfilePage from './pages/profile/ProfilePage.jsx';
+import PartnerSignup from './pages/auth/partner/PartnerSignup.jsx';
 
 
 /**
@@ -52,6 +53,7 @@ function App() {
           path="/profile"
           element={<ProfilePage/>}
         />
+        <Route path="/partnerwithus" element={<PartnerSignup />} />
       </Routes>
     </BrowserRouter>
   )

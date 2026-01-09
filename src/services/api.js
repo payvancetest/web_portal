@@ -6,6 +6,9 @@ export const API_ENDPOINTS = {
     ROLE: "/api/roles/dropdown",
     SIGNUP: "/api/tenants/signup"
   },
+  PROFILE: {
+    CREATE: "/api/profile/upsert",  
+  },
 };
 
 

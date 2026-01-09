@@ -2,25 +2,26 @@ import { useState } from "react";
 import InputField from "../../../components/common/inputfield/InputField";
 import { formConfig } from "../../../config/formConfig";
 
-const AddressDetails = () => {
-  const [addressData, setAddressData] = useState({
-    houseNo: "",
-    buildingName: "",
-    area: "",
-    landmark: "",
-    country: "",
-    pincode: "",
-    city: "",
-    village: "",
-    taluka: "",
-    district: "",
-    state: "",
-    postOffice: "",
-  });
+const AddressDetails = ({ addressData, setAddressData }) => {
+  // const [addressData, setAddressData] = useState({
+  //   houseNo: "",
+  //   buildingName: "",
+  //   area: "",
+  //   landmark: "",
+  //   country: "",
+  //   pincode: "",
+  //   city: "",
+  //   village: "",
+  //   taluka: "",
+  //   district: "",
+  //   state: "",
+  //   postOffice: "",
+  // });
 
   const handleChange = (name, value) => {
-    setAddressData((prev) => ({ ...prev, [name]: value }));
+    setAddressData(prev => ({ ...prev, [name]: value }));
   };
+
 
   return (
     <div className="profile-section">

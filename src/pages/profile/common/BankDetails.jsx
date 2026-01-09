@@ -2,17 +2,18 @@ import { useState } from "react";
 import InputField from "../../../components/common/inputfield/InputField";
 import { formConfig } from "../../../config/formConfig";
 
-const BankDetails = () => {
-  const [bankData, setBankData] = useState({
-    bankName: "",
-    branchName: "",
-    accountNumber: "",
-    ifscCode: "",
-  });
+const BankDetails = ({ bankData, setBankData }) => {
+  // const [bankData, setBankData] = useState({
+  //   bankName: "",
+  //   branchName: "",
+  //   accountNumber: "",
+  //   ifscCode: "",
+  // });
 
-  const handleChange = (name, value) => {
-    setBankData((prev) => ({ ...prev, [name]: value }));
+   const handleChange = (name, value) => {
+    setBankData(prev => ({ ...prev, [name]: value }));
   };
+
 
   return (
     <div className="profile-section">
