@@ -6,21 +6,26 @@ export const API_ENDPOINTS = {
     ROLE: "/api/roles/dropdown",
     SIGNUP: "/api/tenants/signup"
   },
+  
+  // VENDOR LICENSE ENDPOINTS
+  VENDOR_LICENSES: {
+    BATCHES: "/api/vendor/licenses/batches",
+    BATCH_DETAIL: (id) => `/api/vendor/licenses/batches/${id}`,
+    KEYS: "/api/vendor/licenses/keys",
+    ISSUE_KEY: (id) => `/api/vendor/licenses/keys/${id}/issue`,
+  },
+  
   // ADMIN ENDPOINTS
-    PLANS: {
+  PLANS: {
     CREATE: "/api/admin/plans",
-    // fetch all plans
     LIST: "/api/admin/plans",       
-    // fetch plan by id
     GET_BY_ID: (id) => `/api/admin/plans/${id}` 
   },
 
   // ADD-ON ENDPOINTS
-    ADDONS: {
+  ADDONS: {
     CREATE: "/api/admin/addons",
-    // fetch all add-ons
     LIST: "/api/admin/addons",
-    // fetch add-on by id
     GET_BY_ID: (id) => `/api/admin/addons/${id}`
   }
 };

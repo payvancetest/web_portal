@@ -37,7 +37,7 @@ const Navbar = ({ isSidebarCollapsed }) => {
     };
   };
 
-  const { title, menuItems } = getPageConfig();
+  const { menuItems } = getPageConfig();
 
   const handleThemeChange = (selectedTheme) => {
 

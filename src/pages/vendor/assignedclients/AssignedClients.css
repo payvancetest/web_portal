@@ -1,0 +1,137 @@
+/* Subscription Plans Page Styles */
+
+.assigned-clients-content {
+  background-color: var(--bg-secondary);
+  min-height: calc(100vh - var(--navbar-height));
+  margin-top: var(--navbar-height);
+}
+
+.assigned-clients-header {
+  margin-bottom: 32px;
+}
+
+.assigned-clients-title {
+  color: var(--text-primary);
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+}
+
+.assigned-clients-subtitle {
+  color: var(--text-primary);
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* License Keys Table Styles */
+.assigned-clients-table {
+  background: var(--bg-primary, white);
+  border-radius: var(--border-radius-md, 8px);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.1));
+  overflow: hidden;
+  height: calc(100vh - var(--navbar-height) - 180px);
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid;
+  margin-top: 24px;
+}
+
+/* Issue Key Button Styles */
+.license-keys-table .issue-key-button {
+  background-color: var(--primary-color, #007bff);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.license-keys-table .issue-key-button:hover:not(:disabled) {
+  background-color: var(--primary-hover, #0056b3);
+}
+
+.license-keys-table .issue-key-button:disabled {
+  background-color: var(--bg-disabled, #6c757d);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.license-keys-table .issue-key-button i {
+  font-size: 14px;
+}
+
+/* Status Badge Styles */
+.license-keys-table .status-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.license-keys-table .status-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.license-keys-table .status-unused {
+  background-color: var(--success-light, #d4edda);
+  color: var(--success-dark, #155724);
+}
+
+.license-keys-table .status-issued {
+  background-color: var(--info-light, #d1ecf1);
+  color: var(--info-dark, #0c5460);
+}
+
+.license-keys-table .status-redeemed {
+  background-color: var(--primary-light, #cce5ff);
+  color: var(--primary-dark, #004085);
+}
+
+.license-keys-table .status-expired {
+  background-color: var(--warning-light, #fff3cd);
+  color: var(--warning-dark, #856404);
+}
+
+.license-keys-table .status-revoked {
+  background-color: var(--danger-light, #f8d7da);
+  color: var(--danger-dark, #721c24);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .assigned-clients-content {
+    padding: 1rem;
+  }
+  
+  .assigned-clients-title {
+    font-size: 1.5rem;
+  }
+  
+  .assigned-clients-subtitle {
+    font-size: 1rem;
+  }
+  
+  .assigned-clients-table {
+    height: calc(100vh - var(--navbar-height) - 200px);
+  }
+}
+
+@media (max-width: 480px) {
+  .assigned-clients-page {
+    padding: 12px;
+  }
+  
+  .assigned-clients-title {
+    font-size: 20px;
+  }
+  
+  .assigned-clients-table {
+    height: calc(100vh - var(--navbar-height) - 220px);
+  }
+}

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import './SuperAdminSidebar.css';
+import '../Sidebar.css';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
@@ -31,7 +31,7 @@ const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
   const isPlanRelatedRoute = location.pathname.startsWith('/subscriptionplan') || location.pathname.startsWith('/addonplan');
 
   return (
-    <aside className={`superadmin-sidebar ${isCollapsed ? 'collapsed' : ''}`}>
+    <aside className={`sidebar ${isCollapsed ? 'collapsed' : ''}`}>
       {/* Header */}
       <div className="sidebar-header">
         <div className="header-content">

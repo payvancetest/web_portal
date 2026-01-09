@@ -71,6 +71,72 @@ export const addonServices = {
 
 
 // ======================================
+// VENDOR LICENSE SERVICES
+// ======================================
+export const vendorLicenseServices = {
+  // Search/List license batches with pagination, sorting, and filtering
+  getLicenseBatches: (params = {}) => {
+    const queryParams = new URLSearchParams();
+    
+    // Add query parameters if they exist
+    if (params.vendorId) queryParams.append('vendorId', params.vendorId);
+    if (params.page !== undefined) queryParams.append('page', params.page);
+    if (params.size !== undefined) queryParams.append('size', params.size);
+    if (params.sortBy) queryParams.append('sortBy', params.sortBy);
+    if (params.sortDir) queryParams.append('sortDir', params.sortDir);
+    if (params.status) queryParams.append('status', params.status);
+    if (params.planId) queryParams.append('planId', params.planId);
+    if (params.startDate) queryParams.append('startDate', params.startDate);
+    if (params.endDate) queryParams.append('endDate', params.endDate);
+    
+    const url = `${API_ENDPOINTS.VENDOR_LICENSES.BATCHES}?${queryParams.toString()}`;
+    return api.get(url);
+  },
+
+  // Get batch details by ID
+  getBatchById: (id) => 
+    api.get(API_ENDPOINTS.VENDOR_LICENSES.BATCH_DETAIL(id)),
+
+  // Create new license batch
+  createBatch: (data) =>
+    api.post(API_ENDPOINTS.VENDOR_LICENSES.BATCHES, data),
+
+  // Update license batch
+  updateBatch: (id, data) =>
+    api.put(API_ENDPOINTS.VENDOR_LICENSES.BATCH_DETAIL(id), data),
+
+  // Delete license batch
+  deleteBatch: (id) =>
+    api.delete(API_ENDPOINTS.VENDOR_LICENSES.BATCH_DETAIL(id)),
+
+  // ======================================
+  // LICENSE KEYS SERVICES
+  // ======================================
+  
+  // Get license keys with pagination and filtering
+  getLicenseKeys: (params) => {
+    const queryParams = new URLSearchParams();
+    
+    if (params.vendorBatchId) queryParams.append('vendorBatchId', params.vendorBatchId);
+    if (params.page !== undefined) queryParams.append('page', params.page);
+    if (params.size !== undefined) queryParams.append('size', params.size);
+    if (params.sortBy) queryParams.append('sortBy', params.sortBy);
+    if (params.sortDir) queryParams.append('sortDir', params.sortDir);
+    if (params.status) queryParams.append('status', params.status);
+    if (params.issuedToEmail) queryParams.append('issuedToEmail', params.issuedToEmail);
+    if (params.issuedToPhone) queryParams.append('issuedToPhone', params.issuedToPhone);
+    if (params.plainCodeLast4) queryParams.append('plainCodeLast4', params.plainCodeLast4);
+    
+    const url = `${API_ENDPOINTS.VENDOR_LICENSES.KEYS}?${queryParams.toString()}`;
+    return api.get(url);
+  },
+
+  // Issue a license key
+  issueLicenseKey: (id) =>
+    api.post(API_ENDPOINTS.VENDOR_LICENSES.ISSUE_KEY(id)),
+};
+
+// ======================================
 // DEFAULT EXPORT (optional)
 // ======================================
 export default api;
