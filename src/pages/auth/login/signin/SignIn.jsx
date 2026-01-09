@@ -79,9 +79,9 @@ const handleLogin = async () => {
  
     const roleId = result.roleId;
     if (roleId === 4 || roleId === 5) {
-      navigate("/vendordashboard");
+      navigate("/profile");
     } else {
-      navigate("/vendordashboard");
+      navigate("/dashboard");
     }
   } catch (error) {
     toast.error(error.response.data || "Login failed. Please try again.");

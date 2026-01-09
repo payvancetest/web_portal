@@ -6,5 +6,6 @@ export { default as SearchFilter } from './SearchFilter';
 // Export column configuration
 export { 
   COLUMN_TYPES,
-  LICENSE_BATCH_COLUMNS 
-} from '../../config/columnConfig';
+  LICENSE_BATCH_COLUMNS,
+  LICENSE_KEYS_COLUMNS 
+} from '../../../config/columnConfig';

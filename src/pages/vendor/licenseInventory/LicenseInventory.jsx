@@ -2,7 +2,7 @@ import React, { useCallback } from 'react';
 import './LicenseInventory.css';
 import VendorLayout from '../../../layouts/VendorLayout';
 import PageContainer from '../../../components/common/pagecontainer/PageContainer';
-import { DataTable } from '../../../components/Table';
+import { DataTable } from '../../../components/common/table';
 import { LICENSE_BATCH_COLUMNS } from '../../../config/columnConfig';
 import { vendorLicenseServices } from '../../../services/apiService';
 import PageHeader from '../../../components/common/pageheader/PageHeader';
