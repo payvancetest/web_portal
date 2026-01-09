@@ -69,6 +69,40 @@ export const addonServices = {
     api.get(API_ENDPOINTS.ADDONS.GET_BY_ID(id)),
 };
 
+// ======================================
+// VENDOR DISCOUNT SERVICES
+// ======================================
+export const vendorDiscountServices = {
+  upsertDiscount: (data) =>
+    api.post(API_ENDPOINTS.VENDOR_DISCOUNT.UPSERT, data),
+
+  getAllDiscounts: () =>
+    api.get(API_ENDPOINTS.VENDOR_DISCOUNT.LIST)
+};
+
+// ======================================
+// REFERRAL PROGRAM SERVICES
+// ======================================
+export const referralProgramServices = {
+  upsertReferral: (data) =>
+    api.post(API_ENDPOINTS.REFERRAL_PROGRAM.UPSERT, data),
+
+  getAllReferrals: () =>
+    api.get(API_ENDPOINTS.REFERRAL_PROGRAM.LIST)
+};
+
+// ======================================
+// COUPON / OFFER SERVICES
+// ======================================
+export const couponServices = {
+  upsertCoupon: (data) =>
+    api.post(API_ENDPOINTS.COUPONS.UPSERT, data),
+
+  getAllCoupons: () =>
+    api.get(API_ENDPOINTS.COUPONS.LIST)
+};
+
+
 
 // ======================================
 // VENDOR LICENSE SERVICES

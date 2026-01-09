@@ -16,6 +16,8 @@ import PopUp from '../../../components/common/popups/PopUp';
 import InputField from '../../../components/common/inputfield/InputField';
 // option input box import
 import OptionInputBox from '../../../components/common/optioninputbox/OptionInputBox';
+// coupon services import
+import { couponServices } from '../../../services/apiService';
 
 // offer management component 
 const OfferManagement = () => {
@@ -45,56 +47,46 @@ const OfferManagement = () => {
   }, []);
 
   // function to fetch offers now its hardcoded
-  const fetchOffers = async () => {
-    setLoading(true);
-    try {
-      // Mock data for now
-      const mockOffers = [
-        {
-          id: 1,
-          name: 'Tech Ltd',
-          subtitle: 'TECH20',
-          status: 'ACTIVE',
-          price: 20,
-          period: 'per offer',
-          stats: {
-            code: 'TECH20',
-            subscribers: "-",
-            revenue: "-"
-          },
-          features: [
-            'Offer: 20%',
-            'Valid: 2024-01-01 to 2024-12-31',
-            'Special offer for tech solutions'
-          ]
-        },
-        {
-          id: 2,
-          name: 'Global Ltd',
-          subtitle: 'GLOBAL15',
-          status: 'ACTIVE',
-          price: 15,
-          period: 'per offer',
-          stats: {
-            code: 'GLOBAL15',
-            subscribers: "-",
-            revenue: "-"
-          },
-          features: [
-            'Offer: 15%',
-            'Valid: 2024-06-01 to 2024-11-30',
-            'Seasonal offer'
-          ]
-        }
-      ];
-      setOffers(mockOffers);
-    } catch (error) {
-      console.error('Failed to fetch offers:', error);
-      alert('Failed to load offers');
-    } finally {
-      setLoading(false);
-    }
-  };
+const fetchOffers = async () => {
+  setLoading(true);
+  try {
+    const { data } = await couponServices.getAllCoupons();
+
+    const formatted = data.map((item) => ({
+      id: item.id,
+      name: item.code,
+      subtitle: item.discountType,
+      status: item.status,
+      price:
+        item.discountType === 'PERCENTAGE'
+          ? item.discountPercentage
+          : item.discountValue,
+      period: 'per offer',
+      stats: {
+        code: item.code,
+        subscribers: "-",
+        revenue: "-"
+      },
+      features: [
+        `Discount Type: ${item.discountType}`,
+        item.discountType === 'PERCENTAGE'
+          ? `Discount: ${item.discountPercentage}%`
+          : `Discount: ${item.currency} ${item.discountValue}`,
+        `Valid From: ${item.validFrom}`,
+        `Valid To: ${item.validTo}`,
+        `Max Uses: ${item.maxUses}`
+      ]
+    }));
+
+    setOffers(formatted);
+  } catch (error) {
+    console.error('Failed to fetch offers:', error);
+    alert('Failed to load offers ❌');
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   // function to handle edit offer
   const handleEditOffer = (offer) => {
@@ -134,38 +126,46 @@ const OfferManagement = () => {
   };
 
   // function to handle submit create offer
-  const handleSubmitCreateOffer = async () => {
-    setIsSubmitting(true);
-    try {
-      console.log('Creating offer:', formData);
-      
-      // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      alert('Offer created successfully ');
-      setIsCreatePopupOpen(false);
-      setFormData({
-        offerCode: '',
-        description: '',
-        offerType: 'percentage',
-        offerValue: '',
-        percentageValue: '',
-        flatDiscount: '',
-        percentageDiscount: '',
-        validFrom: '',
-        validTo: '',
-        maxUses: '',
-        status: 'active'
-      });
-      
-      await fetchOffers();
-    } catch (error) {
-      console.error('Create offer error:', error);
-      alert('Failed to create offer');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+ const handleSubmitCreateOffer = async () => {
+  setIsSubmitting(true);
+
+  // create payload
+  try {
+    const payload = {
+      id: null, // set id when editing
+      code: formData.offerCode,
+      discountType: formData.offerType === 'percentage' ? 'PERCENTAGE' : 'FLAT',
+      discountPercentage:
+        formData.offerType === 'percentage'
+          ? Number(formData.percentageDiscount)
+          : null,
+      discountValue:
+        formData.offerType === 'flat'
+          ? Number(formData.flatDiscount)
+          : null,
+      currency: "INR",
+      validFrom: formData.validFrom,
+      validTo: formData.validTo,
+      maxUses: Number(formData.maxUses),
+      discription: formData.description,
+      status: formData.status.toUpperCase()
+    };
+
+    console.log("Coupon Payload:", payload);
+
+    await couponServices.upsertCoupon(payload);
+
+    alert('Offer created successfully ✅');
+    handleCloseCreatePopup();
+    fetchOffers();
+
+  } catch (error) {
+    console.error('Create offer error:', error);
+    alert('Failed to create offer ❌');
+  } finally {
+    setIsSubmitting(false);
+  }
+};
 
   return (
     // page container component

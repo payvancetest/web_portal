@@ -16,6 +16,9 @@ import PopUp from '../../../components/common/popups/PopUp';
 import InputField from '../../../components/common/inputfield/InputField';
 // option input box import
 import OptionInputBox from '../../../components/common/optioninputbox/OptionInputBox';
+// referral program services import
+import { referralProgramServices } from '../../../services/apiService';
+
 
 
 // referral config component 
@@ -44,55 +47,43 @@ const RefferalConfig = () => {
 
   // function to fetch referrals now its hardcoded
   const fetchReferrals = async () => {
-    setLoading(true);
-    try {
-      // Mock data for now
-      const mockReferrals = [
-        {
-          id: 1,
-          name: 'Tech Ltd',
-          subtitle: 'TECH20',
-          status: 'ACTIVE',
-          price: 20,
-          period: 'per referral',
-          stats: {
-            code: 'TECH20',
-            subscribers: "-",
-            revenue: "-"
-          },
-          features: [
-            'Referral: 20%',
-            'Valid: 2024-01-01 to 2024-12-31',
-            'Special referral for tech solutions'
-          ]
-        },
-        {
-          id: 2,
-          name: 'Global Ltd',
-          subtitle: 'GLOBAL15',
-          status: 'ACTIVE',
-          price: 15,
-          period: 'per referral',
-          stats: {
-            code: 'GLOBAL15',
-            subscribers: "-",
-            revenue: "-"
-          },
-          features: [
-            'Referral: 15%',
-            'Valid: 2024-06-01 to 2024-11-30',
-            'Seasonal referral offer'
-          ]
-        }
-      ];
-      setReferrals(mockReferrals);
-    } catch (error) {
-      console.error('Failed to fetch referrals:', error);
-      alert('Failed to load referral configurations');
-    } finally {
-      setLoading(false);
-    }
-  };
+  setLoading(true);
+  try {
+    const { data } = await referralProgramServices.getAllReferrals();
+
+    const formatted = data.map((item) => ({
+      id: item.id,
+      name: item.name,
+      subtitle: item.code,
+      status: item.status,
+      price: item.rewardType === 'PERCENTAGE'
+        ? item.rewardPercentage
+        : item.rewardValue,
+      period: 'per referral',
+      stats: {
+        code: item.code,
+        subscribers: "-",
+        revenue: "-"
+      },
+      features: [
+        `Reward Type: ${item.rewardType}`,
+        item.rewardType === 'PERCENTAGE'
+          ? `Reward Percentage: ${item.rewardPercentage}%`
+          : `Reward Value: ₹${item.rewardValue}`,
+        `Max Per Referrer: ${item.maxPerReferrer}`,
+        `Owner Type: ${item.ownerType}`
+      ]
+    }));
+
+    setReferrals(formatted);
+  } catch (error) {
+    console.error('Failed to fetch referrals:', error);
+    alert('Failed to load referral configurations ❌');
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   // function to handle edit referral
   const handleEditReferral = (referral) => {
@@ -130,34 +121,44 @@ const RefferalConfig = () => {
 
   // function to handle submit create referral
   const handleSubmitCreateReferral = async () => {
-    setIsSubmitting(true);
-    try {
-      console.log('Creating referral:', formData);
-      
-      // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      alert('Referral configuration created successfully ');
-      setIsCreatePopupOpen(false);
-      setFormData({
-        referralCode: '',
-        referralName: '',
-        rewardType: 'percentage',
-        rewardValue: '',
-        maxPerReferrer: '',
-        referralStatus: 'active',
-        rewardPercentage: '',
-        ownerType: 'CA'
-      });
-      
-      await fetchReferrals();
-    } catch (error) {
-      console.error('Create referral error:', error);
-      alert('Failed to create referral configuration');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  setIsSubmitting(true);
+
+  try {
+    // create payload
+    const payload = {
+      id: null, // null for create, set value for update
+      code: formData.referralCode,
+      name: formData.referralName,
+      ownerType: formData.ownerType,
+      rewardType: formData.rewardType === 'percentage' ? 'PERCENTAGE' : 'FLAT',
+      rewardValue:
+        formData.rewardType === 'flat'
+          ? Number(formData.rewardValue)
+          : null,
+      rewardPercentage:
+        formData.rewardType === 'percentage'
+          ? Number(formData.rewardPercentage)
+          : null,
+      maxPerReferrer: Number(formData.maxPerReferrer || 0),
+      status: formData.referralStatus.toUpperCase()
+    };
+
+    console.log("Referral Payload:", payload);
+
+    await referralProgramServices.upsertReferral(payload);
+
+    alert('Referral configuration created successfully ✅');
+    handleCloseCreatePopup();
+    fetchReferrals();
+
+  } catch (error) {
+    console.error('Create referral error:', error);
+    alert('Failed to create referral configuration ❌');
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
 
   return (
     // page container component

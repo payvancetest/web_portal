@@ -16,6 +16,9 @@ import PopUp from '../../../components/common/popups/PopUp';
 import InputField from '../../../components/common/inputfield/InputField';
 // option input box import
 import OptionInputBox from '../../../components/common/optioninputbox/OptionInputBox';
+// vendor discount services import
+import { vendorDiscountServices } from '../../../services/apiService';
+
 
 
 // vendor discount component 
@@ -38,56 +41,41 @@ const VendorDiscount = () => {
   }, []);
 
   // function to fetch discounts now its hardcoded
-  const fetchDiscounts = async () => {
-    setLoading(true);
-    try {
-      // Mock data for now
-      const mockDiscounts = [
-        {
-          id: 1,
-          name: 'Tech Ltd',
-          subtitle: 'TECH20',
-          status: 'ACTIVE',
-          price: 20,
-          period: 'per discount',
-          stats: {
-            code: 'TECH20',
-            subscribers: "-",
-            revenue: "-"
-          },
-          features: [
-            'Discount: 20%',
-            'Valid: 2024-01-01 to 2024-12-31',
-            'Special discount for tech solutions'
-          ]
-        },
-        {
-          id: 2,
-          name: 'Global Ltd',
-          subtitle: 'GLOBAL15',
-          status: 'ACTIVE',
-          price: 15,
-          period: 'per discount',
-          stats: {
-            code: 'GLOBAL15',
-            subscribers: "-",
-            revenue: "-"
-          },
-          features: [
-            'Discount: 15%',
-            'Valid: 2024-06-01 to 2024-11-30',
-            'Seasonal discount offer'
-          ]
-        }
-      ];
-      setDiscounts(mockDiscounts);
-    } catch (error) {
-      console.error('Failed to fetch discounts:', error);
-      alert('Failed to load vendor discounts');
-    } finally {
-      setLoading(false);
-    }
-  };
+ const fetchDiscounts = async () => {
+  setLoading(true);
+  try {
+    // fetch discounts
+    const { data } = await vendorDiscountServices.getAllDiscounts();
+
+    // Map API response to SubscriptionCard format
+    const formatted = data.map((item) => ({
+      id: item.id,
+      name: item.name,
+      subtitle: item.type,
+      status: "ACTIVE",
+      price: item.value,
+      period: "per discount",
+      stats: {
+        code: item.name,
+        subscribers: "-",
+        revenue: "-"
+      },
+      features: [
+        `Discount Type: ${item.type}`,
+        `Discount Value: ${item.value}`,
+        `Effective Date: ${item.effectiveDate}`
+      ]
+    }));
+
+    setDiscounts(formatted);
+  } catch (error) {
+    console.error("Failed to fetch discounts:", error);
+    alert("Failed to load vendor discounts ❌");
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   // function to handle edit discount
   const handleEditDiscount = (discount) => {
@@ -119,30 +107,40 @@ const VendorDiscount = () => {
   };
 
   // function to handle submit create discount
-  const handleSubmitCreateDiscount = async () => {
-    setIsSubmitting(true);
-    try {
-      console.log('Creating discount:', formData);
-      
-      // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      alert('Vendor discount created successfully ✅');
-      setIsCreatePopupOpen(false);
-      setFormData({
-        discountType: 'percentage',
-        discountValue: '',
-        percentageValue: ''
-      });
-      
-      await fetchDiscounts();
-    } catch (error) {
-      console.error('Create discount error:', error);
-      alert('Failed to create vendor discount');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+const handleSubmitCreateDiscount = async () => {
+  setIsSubmitting(true);
+
+  try {
+    // 🔹 Prepare API payload as per Swagger
+    const payload = {
+      type: formData.discountType === 'percentage' ? 'PERCENTAGE' : 'FLAT',
+      name:
+        formData.discountType === 'percentage'
+          ? `${formData.percentageValue}% OFF`
+          : `₹${formData.discountValue} OFF`,
+      value:
+        formData.discountType === 'percentage'
+          ? Number(formData.percentageValue)
+          : Number(formData.discountValue),
+      effectiveDate: new Date().toISOString().split('T')[0] // YYYY-MM-DD
+    };
+
+    console.log("Vendor Discount Payload:", payload);
+
+    await vendorDiscountServices.upsertDiscount(payload);
+
+    alert('Vendor discount created successfully ✅');
+    handleCloseCreatePopup();
+    fetchDiscounts();
+
+  } catch (error) {
+    console.error('Create discount error:', error);
+    alert('Failed to create vendor discount ❌');
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
 
   return (
     // page container component
