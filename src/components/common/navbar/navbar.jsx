@@ -58,7 +58,7 @@ const Navbar = ({ isSidebarCollapsed }) => {
     };
   };
 
-  const { title, menuItems } = getPageConfig();
+  const { menuItems } = getPageConfig();
 
   // Determine active menu item based on current path
   const getActiveMenuItem = () => {

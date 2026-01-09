@@ -1,5 +1,7 @@
+/* Common Sidebar Styles - Shared between SuperAdmin and Vendor Sidebars */
+
 /* Root Sidebar */
-.superadmin-sidebar {
+.sidebar {
   width: 260px;
   height: 100vh;
   background-color: var(--sidebar-bg);
@@ -24,6 +26,7 @@
   justify-content: space-between;
   align-items: center;
 }
+
 /* Professional logo styling for sidebar header */
 .header-content {
   display: flex;
@@ -52,7 +55,7 @@
   transform: scale(1.1);
 }
 
-/* Collapsed logo container , Users see the layout-sidebar-reverse icon*/
+/* Collapsed logo container, Users see layout-sidebar-reverse icon */
 .collapsed-logo-container {
   position: relative;
   display: flex;
@@ -240,11 +243,11 @@
 }
 
 /* Custom tooltips for collapsed sidebar */
-.superadmin-sidebar.collapsed .sidebar-nav li {
+.sidebar.collapsed .sidebar-nav li {
   position: relative;
 }
 
-.superadmin-sidebar.collapsed .sidebar-nav li::before {
+.sidebar.collapsed .sidebar-nav li::before {
   content: attr(title);
   position: absolute;
   left: 100%;
@@ -266,13 +269,13 @@
   pointer-events: none;
 }
 
-.superadmin-sidebar.collapsed .sidebar-nav li:hover::before {
+.sidebar.collapsed .sidebar-nav li:hover::before {
   opacity: 1;
   visibility: visible;
 }
 
 /* Collapsed state dropdown positioning in sidebar */
-.superadmin-sidebar.collapsed .profile-dropdown {
+.sidebar.collapsed .profile-dropdown {
   left: 15px;
   bottom: 80px;
   z-index: 3000;
@@ -323,48 +326,48 @@
 
 /* Mobile */
 /* @media (max-width: 768px) {
-  .superadmin-sidebar {
+  .sidebar {
     transform: translateX(-100%);
     transition: transform 0.3s ease;
   }
 
-  .superadmin-sidebar.open {
+  .sidebar.open {
     transform: translateX(0);
   }
 } */
 
 /* Collapsed State */
-.superadmin-sidebar.collapsed {
+.sidebar.collapsed {
   width: 60px;
   /* Ensure no horizontal overflow when collapsed */
   overflow-x: hidden;
 }
 
-.superadmin-sidebar.collapsed .header-content {
+.sidebar.collapsed .header-content {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.superadmin-sidebar.collapsed .logo,
-.superadmin-sidebar.collapsed .subtitle {
+.sidebar.collapsed .logo,
+.sidebar.collapsed .subtitle {
   display: none;
 }
 
-.superadmin-sidebar.collapsed .logo-icon {
+.sidebar.collapsed .logo-icon {
   display: block;
   font-size: 24px;
 }
 
-.superadmin-sidebar.collapsed .collapse-btn {
+.sidebar.collapsed .collapse-btn {
   margin: 0 auto;
 }
 
-.superadmin-sidebar.collapsed .label {
+.sidebar.collapsed .label {
   display: none;
 }
 
-.superadmin-sidebar.collapsed .sidebar-nav a {
+.sidebar.collapsed .sidebar-nav a {
   justify-content: center;
   padding: 10px 14px;
   /* Ensure consistent spacing and prevent text overflow when collapsed */
@@ -372,11 +375,11 @@
   overflow: hidden;
 }
 
-.superadmin-sidebar.collapsed .sidebar-nav li.active::before {
+.sidebar.collapsed .sidebar-nav li.active::before {
   display: none;
 }
 
-.superadmin-sidebar.collapsed .user-profile {
+.sidebar.collapsed .user-profile {
   justify-content: center;
   padding: 10px;
   /* Ensure consistent spacing and prevent text overflow when collapsed */
@@ -384,18 +387,17 @@
   overflow: hidden;
 }
 
-.superadmin-sidebar.collapsed .user-info {
+.sidebar.collapsed .user-info {
   display: none;
 }
 
-.superadmin-sidebar.collapsed .avatar {
+.sidebar.collapsed .avatar {
   margin: 0 auto;
 }
 
 .profile-dropdown .dropdown-item {
   display: flex;
   align-items: center;
-  /* Added the gap between the icon and names */
   gap: 12px;
   width: 100%;
   padding: 10px 12px;

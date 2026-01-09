@@ -1,0 +1,69 @@
+
+.license-inventory-content {
+  background-color: var(--bg-secondary);
+  min-height: calc(100vh - var(--navbar-height));
+  margin-top: var(--navbar-height);
+}
+
+.license-inventory-header {
+  margin-bottom: 32px;
+}
+
+.license-inventory-title {
+  color: var(--text-primary);
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+}
+
+.license-inventory-subtitle {
+  color: var(--text-primary);
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Table Container - Fix Clipping Issue */
+.license-inventory-table {
+  background: var(--bg-primary, white);
+  border-radius: var(--border-radius-md, 8px);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.1));
+  overflow: hidden;
+  height: calc(100vh - var(--navbar-height) - 180px);
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .license-inventory-content {
+    padding: var(--spacing-md, 16px);
+  }
+  
+  .license-inventory-title {
+    font-size: 1.5rem;
+  }
+  
+  .license-inventory-subtitle {
+    font-size: 14px;
+  }
+  
+  .license-inventory-table {
+    height: calc(100vh - var(--navbar-height) - 200px);
+  }
+}
+
+@media (max-width: 480px) {
+  .license-inventory-content {
+    padding: var(--spacing-sm, 12px);
+  }
+  
+  .license-inventory-title {
+    font-size: 1rem;
+  }
+  
+  .license-inventory-table {
+    height: calc(100vh - var(--navbar-height) - 220px);
+  }
+}
