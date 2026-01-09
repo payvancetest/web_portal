@@ -69,8 +69,6 @@ const PartnerSignup = () => {
       phone: mobileNumber,
       email: email,
       password: password,
-      confirmPassword: confirmPassword,
-      signupType: "PARTNER", 
     };
 
     try {

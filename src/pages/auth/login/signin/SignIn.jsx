@@ -46,8 +46,29 @@ const SignIn = () => {
   const [fullName, setFullName] = useState("");
   const [remember, setRemember] = useState(false);
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [roleId, setRoleId] = useState(null);
+  const [tenantAdminRole, setTenantAdminRole] = useState(null);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  useEffect(() => {
+  const fetchRoles = async () => {
+    try {
+      const response = await authServices.getRoles();
+      const roles = response?.data || [];
+
+      const tenantAdmin = roles.find(
+        (role) => role.value === "Tenant Admin"
+      );
+      setTenantAdminRole(tenantAdmin); 
+    } catch {
+      toast.error("Failed to fetch roles");
+    }
+  };
+
+  fetchRoles();
+}, []);
+
 
 /* Handle login button click for the sign in form */
 const handleLogin = async () => {
@@ -58,10 +79,10 @@ const handleLogin = async () => {
     ).unwrap();
 
     const roleId = result.roleId;
-    if (roleId === 4 || roleId === 5) {
-      navigate("/profile");
-    } else {
+    if (roleId === 2) {
       navigate("/dashboard");
+    } else {
+      navigate("/profile");
     }
   } catch (error) {
     toast.error(error.response.data || "Login failed. Please try again.");
@@ -81,34 +102,33 @@ const handleSignup = async () => {
     toast.error("Please fill all required fields");
     return;
   }
+
   if (password !== confirmPassword) {
     toast.error("Confirm Password does not match Password");
     return;
   }
+
   const payload = {
-    name: fullName,         
+    name: fullName,
     email: email,
     password: password,
-    phone: mobileNumber, 
-    confirmPassword: confirmPassword,                  
+    phone: mobileNumber,
+    role: tenantAdminRole.code, // ✅ 2
+    // roleName: tenantAdminRole.value (ONLY if backend needs it)
   };
+
   try {
     const response = await authServices.signup(payload);
     toast.success(response.data || "Registered successfully. Verify email.");
     setShowRegister(false);
-    setFullName("");
-    setEmail("");
-    setPassword("");
-    setMobileNumber("");
-    setConfirmPassword("");
-
   } catch (error) {
     toast.error(
-     error.response.data ||
-      "Signup failed. Please try again."
+      error?.response?.data || "Signup failed. Please try again."
     );
   }
 };
+
+
 
 
 /* State to control display of sign up panel */

@@ -8,6 +8,9 @@ import SuperAdminLayout from "../../layouts/SuperAdminLayout";
 import Button from "../../components/common/button/Button";
 import { profileServices } from "../../services/apiService";
 import { toast } from "react-toastify";
+import { useEffect } from "react";
+import { authServices } from "../../services/apiService";
+
 
 const ProfilePage = () => {
   const userId = useSelector((state) => state.auth.userId);
@@ -20,6 +23,32 @@ const ProfilePage = () => {
   const [bankData, setBankData] = useState({});
   const [addressData, setAddressData] = useState({});
   const [showCA, setShowCA] = useState(false);
+  const [roles, setRoles] = useState([]);
+  const [selectedRoleId, setSelectedRoleId] = useState(null);
+
+  useEffect(() => {
+  const fetchRoles = async () => {
+    try {
+      const response = await authServices.getRoles();
+      const rolesData = response?.data || [];
+      setRoles(rolesData);
+
+      // Default role = Vendor
+      const vendorRole = rolesData.find(
+        (role) => role.value === "Vendor"
+      );
+
+      if (vendorRole) {
+        setSelectedRoleId(vendorRole.code); // 4
+      }
+    } catch (error) {
+      toast.error("Failed to fetch roles");
+    }
+  };
+
+  fetchRoles();
+}, []);
+
 
   /* =========================
      Submit Handler
@@ -29,8 +58,9 @@ const ProfilePage = () => {
 
     let payload = {
       userId,
-      status: "ACTIVE",
-
+      roleId: selectedRoleId,
+      status: "INACTIVE",
+   
       /* Vendor */
       name: vendorData.businessName || "",
       email: vendorData.email || "",
@@ -126,7 +156,19 @@ const ProfilePage = () => {
             <input
               type="checkbox"
               checked={showCA}
-              onChange={(e) => setShowCA(e.target.checked)}
+              onChange={(e) => {
+  const isChecked = e.target.checked;
+  setShowCA(isChecked);
+
+  const role = roles.find((r) =>
+    isChecked ? r.value === "Chartered Accountant" : r.value === "Vendor"
+  );
+
+  if (role) {
+    setSelectedRoleId(role.code); // 5 or 4
+  }
+}}
+
             />
             <span className="ca-text">Is CA</span>
           </label>
