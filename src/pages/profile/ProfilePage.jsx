@@ -121,19 +121,16 @@ const ProfilePage = () => {
           />
 
           {/* ================= Toggle ================= */}
-         <div className={`ca-toggle-pill ${showCA ? "active" : ""}`}>
-  <span className="ca-text">Is CA</span>
-
-  <label className="switch">
-    <input
-      type="checkbox"
-      checked={showCA}
-      onChange={() => setShowCA(!showCA)}
-    />
-    <span className="slider"></span>
-  </label>
-</div>
-
+         <div className="ca-checkbox-box">
+          <label className="ca-checkbox-label">
+            <input
+              type="checkbox"
+              checked={showCA}
+              onChange={(e) => setShowCA(e.target.checked)}
+            />
+            <span className="ca-text">Is CA</span>
+          </label>
+        </div>
 
           {/* ================= CA Section ================= */}
           {showCA && (

@@ -124,80 +124,39 @@
 }
 
 /* ===============================
-   CA Toggle Pill Container
+   Simple CA Checkbox Container
    =============================== */
 
-.ca-toggle-pill {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 220px;
+.ca-checkbox-box {
+  display: inline-flex;
   padding: 10px 16px;
-  border-radius: 999px; /* pill shape */
-  border: 1.5px solid #d1d5db;
-  background: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  transition: all 0.3s ease;
-  margin: 20px 0;
+  border-radius: 8px;
+  border: 2px solid #b7b9bb;
+  background-color: #ffffff;
+  margin: 16px 0;
+  margin-top: 1px;
 }
 
-/* ON state */
-.ca-toggle-pill.active {
-  border-color: #eb25d1;
-  background: #ffeffe;
+/* Label layout */
+.ca-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* Native checkbox (keep default) */
+.ca-checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
 }
 
 /* Text */
 .ca-text {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   color: #000;
-}
-
-/* ===============================
-   Toggle Switch (same as before)
-   =============================== */
-
-.switch {
-  position: relative;
-  display: inline-block;
-  width: 42px;
-  height: 22px;
-}
-
-.switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.slider {
-  position: absolute;
-  cursor: pointer;
-  inset: 0;
-  background-color: #d1d5db;
-  transition: 0.3s;
-  border-radius: 34px;
-}
-
-.slider::before {
-  content: "";
-  position: absolute;
-  height: 16px;
-  width: 16px;
-  left: 3px;
-  bottom: 3px;
-  background-color: #fff;
-  transition: 0.3s;
-  border-radius: 50%;
-}
-
-.switch input:checked + .slider {
-  background-color: #2563eb;
-}
-
-.switch input:checked + .slider::before {
-  transform: translateX(20px);
 }
 
 
