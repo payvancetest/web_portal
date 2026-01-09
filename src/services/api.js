@@ -11,6 +11,8 @@ export const API_ENDPOINTS = {
   VENDOR_LICENSES: {
     BATCHES: "/api/vendor/licenses/batches",
     BATCH_DETAIL: (id) => `/api/vendor/licenses/batches/${id}`,
+    KEYS: "/api/vendor/licenses/keys",
+    ISSUE_KEY: (id) => `/api/vendor/licenses/keys/${id}/issue`,
   },
   
   // ADMIN ENDPOINTS

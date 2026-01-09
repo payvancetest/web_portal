@@ -194,21 +194,23 @@ const DataTable = ({
     <div className={`data-table-container ${className}`}>
       {/* Search/Filter */}
       <div className="table-controls">
-        <input
-          type="text"
-          placeholder="Search..."
-          value={searchInput || ''}
-          onChange={handleSearchInputChange}
-          onKeyPress={handleSearchKeyPress}
-          className="table-search-input"
-        />
-        <button 
-          onClick={handleSearchClick}
-          className="table-search-button"
-          type="button"
-        >
-          Search
-        </button>
+        <div className="search-container">
+          <input
+            type="text"
+            placeholder="Search..."
+            value={searchInput || ''}
+            onChange={handleSearchInputChange}
+            onKeyPress={handleSearchKeyPress}
+            className="table-search-input"
+          />
+          <button 
+            onClick={handleSearchClick}
+            className="table-search-button"
+            type="button"
+          >
+            Search
+          </button>
+        </div>
       </div>
 
       {/* Table */}
@@ -229,12 +231,6 @@ const DataTable = ({
                           header.column.columnDef.header,
                           header.getContext()
                         )}
-                    {header.column.getCanSort() && (
-                      <span className="sort-indicator">
-                        {header.column.getIsSorted() === 'asc' ? ' ↑' : 
-                         header.column.getIsSorted() === 'desc' ? ' ↓' : ' ↕'}
-                      </span>
-                    )}
                   </th>
                 ))}
               </tr>

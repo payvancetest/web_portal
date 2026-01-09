@@ -1,5 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
+import 'bootstrap-icons/font/bootstrap-icons.css';
 import './DataTable.css';
 
 const TableActions = ({
@@ -38,36 +39,72 @@ const TableActions = ({
   return (
     <div className="table-actions">
       {showEditButton && (
-        <button
-          onClick={handleEdit}
-          disabled={editButtonDisabled}
-          className="action-button edit-button"
-          title="Edit"
-        >
-          ✏️
-        </button>
+        onEdit ? (
+          <button
+            onClick={handleEdit}
+            disabled={editButtonDisabled}
+            className="action-button edit-button"
+            title="Edit"
+          >
+            <i className="bi bi-pencil"></i>
+          </button>
+        ) : (
+          <NavLink
+            to={`${basePath}/${actionPath}/edit`}
+            className="action-button edit-button"
+            title="Edit"
+          >
+            <i className="bi bi-pencil"></i>
+          </NavLink>
+        )
       )}
 
       {showViewButton && (
-        <button
-          onClick={handleView}
-          disabled={viewButtonDisabled}
-          className="action-button view-button"
-          title="View"
-        >
-          👁️
-        </button>
+        onView ? (
+          <button
+            onClick={handleView}
+            disabled={viewButtonDisabled}
+            className="action-button view-button"
+            title="View"
+          >
+            <i className="bi bi-eye"></i>
+          </button>
+        ) : (
+          <NavLink
+            to={`${basePath}/${actionPath}/view`}
+            className="action-button view-button"
+            title="View"
+          >
+            <i className="bi bi-eye"></i>
+          </NavLink>
+        )
       )}
 
       {showDeleteButton && (
-        <button
-          onClick={handleDelete}
-          disabled={deleteButtonDisabled}
-          className="action-button delete-button"
-          title="Delete"
-        >
-          🗑️
-        </button>
+        onDelete ? (
+          <button
+            onClick={handleDelete}
+            disabled={deleteButtonDisabled}
+            className="action-button delete-button"
+            title="Delete"
+          >
+            <i className="bi bi-trash"></i>
+          </button>
+        ) : (
+          <button
+            onClick={() => {
+              if (window.confirm('Are you sure you want to delete this item?')) {
+                // Handle delete navigation or API call
+                console.log('Delete action for:', rowData);
+              }
+            }}
+            disabled={deleteButtonDisabled}
+            className="action-button delete-button"
+            title="Delete"
+          >
+            <i className="bi bi-trash"></i>
+          </button>
+        )
       )}
 
       {/* Custom actions */}

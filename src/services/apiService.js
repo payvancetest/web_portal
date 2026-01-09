@@ -108,6 +108,32 @@ export const vendorLicenseServices = {
   // Delete license batch
   deleteBatch: (id) =>
     api.delete(API_ENDPOINTS.VENDOR_LICENSES.BATCH_DETAIL(id)),
+
+  // ======================================
+  // LICENSE KEYS SERVICES
+  // ======================================
+  
+  // Get license keys with pagination and filtering
+  getLicenseKeys: (params) => {
+    const queryParams = new URLSearchParams();
+    
+    if (params.vendorBatchId) queryParams.append('vendorBatchId', params.vendorBatchId);
+    if (params.page !== undefined) queryParams.append('page', params.page);
+    if (params.size !== undefined) queryParams.append('size', params.size);
+    if (params.sortBy) queryParams.append('sortBy', params.sortBy);
+    if (params.sortDir) queryParams.append('sortDir', params.sortDir);
+    if (params.status) queryParams.append('status', params.status);
+    if (params.issuedToEmail) queryParams.append('issuedToEmail', params.issuedToEmail);
+    if (params.issuedToPhone) queryParams.append('issuedToPhone', params.issuedToPhone);
+    if (params.plainCodeLast4) queryParams.append('plainCodeLast4', params.plainCodeLast4);
+    
+    const url = `${API_ENDPOINTS.VENDOR_LICENSES.KEYS}?${queryParams.toString()}`;
+    return api.get(url);
+  },
+
+  // Issue a license key
+  issueLicenseKey: (id) =>
+    api.post(API_ENDPOINTS.VENDOR_LICENSES.ISSUE_KEY(id)),
 };
 
 // ======================================

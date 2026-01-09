@@ -15,9 +15,15 @@
   padding: var(--spacing-md, 16px);
   border-bottom: 1px solid var(--border-color, #e0e0e0);
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;  /* Changed from space-between */
   align-items: center;
-  gap: var(--spacing-md, 16px);
+  gap: var(--spacing-sm, 8px);  /* Reduced gap */
+}
+
+.search-container {
+  display: flex;
+  gap: var(--spacing-xs, 4px);
+  align-items: center;
 }
 
 .table-search-input {
@@ -25,11 +31,12 @@
   border: 1px solid var(--border-color, #ddd);
   border-radius: var(--border-radius-sm, 4px);
   font-size: var(--font-size-sm, 14px);
-  min-width: 250px;
+  width: 250px;
+  max-width: 250px;
+  flex: none;
   transition: border-color 0.2s;
   background: var(--bg-input, white);
   color: var(--text-primary, #333);
-  flex: 1;
 }
 
 .table-search-input:focus {
@@ -110,17 +117,10 @@
   vertical-align: middle;
   line-height: 1.4;
   color: var(--text-primary, #333);
+  background-color: var(--bg-primary, white);
 }
 
 .data-table tr.table-row:hover {
-  background-color: var(--bg-hover, #f9f9f9);
-}
-
-.data-table tr.table-row:nth-child(even) {
-  background-color: var(--bg-tertiary, #fafafa);
-}
-
-.data-table tr.table-row:nth-child(even):hover {
   background-color: var(--bg-hover, #f5f5f5);
 }
 

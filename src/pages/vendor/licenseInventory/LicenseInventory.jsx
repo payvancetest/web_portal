@@ -1,9 +1,14 @@
 import React, { useCallback } from 'react';
-import PageContainer from '../../../components/common/pagecontainer/PageContainer';
+import './LicenseInventory.css';
 import VendorLayout from '../../../layouts/VendorLayout';
+import PageContainer from '../../../components/common/pagecontainer/PageContainer';
 import { DataTable } from '../../../components/Table';
 import { LICENSE_BATCH_COLUMNS } from '../../../config/columnConfig';
 import { vendorLicenseServices } from '../../../services/apiService';
+import PageHeader from '../../../components/common/pageheader/PageHeader';
+import PopUp from '../../../components/common/popups/PopUp';
+import InputField from '../../../components/common/inputfield/InputField';
+import OptionInputBox from '../../../components/common/optioninputbox/OptionInputBox';
 // Theme CSS
 import '../../../theme/LightTheme.css';
 import './LicenseInventory.css';
@@ -18,6 +23,78 @@ const LicenseInventory = () => {
     size: 10,
   });
   const [loading, setLoading] = React.useState(false);
+
+  // State for create popup
+  const [isCreatePopupOpen, setIsCreatePopupOpen] = React.useState(false);
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
+
+  // Form data for create license batch
+  const [formData, setFormData] = React.useState({
+    licenseModelId: '',
+    totalActivations: '',
+    resalePrice: '',
+    vendorDiscountId: '',
+    costPrice: '',
+  });
+
+  // State for dropdown options
+  const [planOptions, setPlanOptions] = React.useState([]);
+
+  // Handle create license batch
+  const handleCreateLicenseBatch = () => {
+    setIsCreatePopupOpen(true);
+  };
+
+  // Handle close create popup
+  const handleCloseCreatePopup = () => {
+    setIsCreatePopupOpen(false);
+  };
+
+  // Handle input change
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  // Handle submit create license batch
+  const handleSubmitCreateLicenseBatch = async () => {
+    setIsSubmitting(true);
+
+    try {
+      const payload = {
+        licenseModelId: formData.licenseModelId,
+        totalActivations: formData.totalActivations,
+        resalePrice: formData.resalePrice,
+        vendorDiscountId: formData.vendorDiscountId,
+        costPrice: formData.costPrice,
+      };
+
+      // Call API to create license batch
+      const response = await vendorLicenseServices.createBatch(payload);
+
+      // Close popup and reset form
+      setIsCreatePopupOpen(false);
+      setFormData({
+        licenseModelId: '',
+        totalActivations: '',
+        resalePrice: '',
+        vendorDiscountId: '',
+        costPrice: '',
+      });
+
+      // Refresh table data
+      fetchData({ page: 0, size: 10 });
+
+    } catch (error) {
+      console.error('Error creating license batch:', error);
+      // TODO: Add error handling with toast notifications
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   // Fetch data function - matches Spring Boot API contract
   const fetchData = useCallback(async ({ page, size, sortField, sortOrder, filters }) => {
@@ -72,10 +149,11 @@ const LicenseInventory = () => {
     <PageContainer>
       <VendorLayout>
         <div className="license-inventory-content">
-          <div className="license-inventory-header">
-            <h1 className="license-inventory-title">License Batches</h1>
-            <p className="license-inventory-subtitle">Manage your license batch requests</p>
-          </div>
+          <PageHeader 
+            title="License Batches"
+            subtitle="Manage your license batch requests"
+            button={<button className="create-plan-btn" onClick={handleCreateLicenseBatch}>Create License Batch</button>}
+          />
 
           <div className="license-inventory-table">
             <DataTable
@@ -93,6 +171,91 @@ const LicenseInventory = () => {
               className="license-table"
             />
           </div>
+
+          {/* Create License Batch Popup */}
+          <PopUp
+            isOpen={isCreatePopupOpen}
+            onClose={handleCloseCreatePopup}
+            title="Create New License Batch"
+            size="large"
+          >
+            <div className="create-plan-form">
+              <div className="form-row">
+                {/* Plan Dropdown */}
+                <OptionInputBox
+                  label="Plan"
+                  name="licenseModelId"
+                  value={formData.licenseModelId}
+                  onChange={handleInputChange}
+                  options={planOptions}
+                  required
+                  classN="large"
+                />
+              </div>
+
+              <div className="form-row">
+                {/* Batch Size */}
+                <InputField
+                  label="Batch Size"
+                  name="totalActivations"
+                  value={formData.totalActivations}
+                  onChange={handleInputChange}
+                  validationType="NUMBER"
+                  required
+                  classN="large"
+                />
+              </div>
+
+              <div className="form-row">
+                {/* Base Price */}
+                <InputField
+                  label="Base Price (INR)"
+                  name="costPrice"
+                  value={formData.costPrice}
+                  onChange={handleInputChange}
+                  validationType="AMOUNT"
+                  required
+                  classN="large"
+                />
+              </div>
+
+              <div className="form-row">
+                {/* Discount Value */}
+                <InputField
+                  label="Discount Value (%)"
+                  name="vendorDiscountId"
+                  value={formData.vendorDiscountId}
+                  onChange={handleInputChange}
+                  validationType="NUMBER"
+                  required
+                  classN="large"
+                />
+              </div>
+
+              <div className="form-row">
+                {/* Resale Price */}
+                <InputField
+                  label="Resale Price (INR)"
+                  name="resalePrice"
+                  value={formData.resalePrice}
+                  onChange={handleInputChange}
+                  validationType="AMOUNT"
+                  required
+                  classN="large"
+                />
+              </div>
+
+              <div className="form-actions">
+                <button
+                  className="btn-full btn-primary"
+                  onClick={handleSubmitCreateLicenseBatch}
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? 'Creating...' : 'Create License Batch'}
+                </button>
+              </div>
+            </div>
+          </PopUp>
         </div>
       </VendorLayout>
     </PageContainer>
