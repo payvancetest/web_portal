@@ -2,7 +2,9 @@
 .offer-management-page {
     padding: 24px;
     background-color: var(--bg-secondary);
-    min-height: calc(100vh - 64px);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 }
 
 /* popup form centering */
@@ -16,11 +18,11 @@
     margin-bottom: 20px;
 }
 
-    .form-actions {
-        display: flex;
-        justify-content: center;
-        width: 100%;
-    }
+.form-actions {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
 
 /* offer header */
 .offer-header {
@@ -47,8 +49,8 @@
     gap: 24px;
     margin-top: 24px;
     padding: 8px;
-    overflow-x: scroll;
-    min-width: max-content;
+    flex: 1;
+    overflow-y: auto;
 }
 
 /* offer card */
@@ -156,12 +158,12 @@
     .offer-management-page {
         padding: 16px;
     }
-    
+
     .offers-grid {
         grid-template-columns: 1fr;
         padding: 4px;
     }
-    
+
     .form-row {
         flex-direction: column;
         gap: 16px;

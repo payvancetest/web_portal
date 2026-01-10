@@ -14,7 +14,6 @@
 /* page header text */
 .page-header-text {
   flex: 1;
-  margin-top: 10px;
 }
 /* page header title */
 .page-header-title {
@@ -31,6 +30,7 @@
   margin: 0;
   font-weight: 400;
 }
+
 /* page header action */
 .page-header-action {
   flex-shrink: 0;
@@ -42,19 +42,19 @@
     flex-direction: column;
     gap: 16px;
   }
-  
+
   .page-header-title {
     font-size: 24px;
   }
-  
+
   .page-header-subtitle {
     font-size: 14px;
   }
-  
+
   .page-header-action {
     width: 100%;
   }
-  
+
   .page-header-action button {
     width: 100%;
   }

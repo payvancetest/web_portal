@@ -47,42 +47,42 @@ const RefferalConfig = () => {
 
   // function to fetch referrals now its hardcoded
   const fetchReferrals = async () => {
-  setLoading(true);
-  try {
-    const { data } = await referralProgramServices.getAllReferrals();
+    setLoading(true);
+    try {
+      const { data } = await referralProgramServices.getAllReferrals();
 
-    const formatted = data.map((item) => ({
-      id: item.id,
-      name: item.name,
-      subtitle: item.code,
-      status: item.status,
-      price: item.rewardType === 'PERCENTAGE'
-        ? item.rewardPercentage
-        : item.rewardValue,
-      period: 'per referral',
-      stats: {
-        code: item.code,
-        subscribers: "-",
-        revenue: "-"
-      },
-      features: [
-        `Reward Type: ${item.rewardType}`,
-        item.rewardType === 'PERCENTAGE'
-          ? `Reward Percentage: ${item.rewardPercentage}%`
-          : `Reward Value: ₹${item.rewardValue}`,
-        `Max Per Referrer: ${item.maxPerReferrer}`,
-        `Owner Type: ${item.ownerType}`
-      ]
-    }));
+      const formatted = data.map((item) => ({
+        id: item.id,
+        name: item.name,
+        subtitle: item.code,
+        status: item.status,
+        price: item.rewardType === 'PERCENTAGE'
+          ? item.rewardPercentage
+          : item.rewardValue,
+        period: 'per referral',
+        stats: {
+          code: item.code,
+          subscribers: "-",
+          revenue: "-"
+        },
+        features: [
+          `Reward Type: ${item.rewardType}`,
+          item.rewardType === 'PERCENTAGE'
+            ? `Reward Percentage: ${item.rewardPercentage}%`
+            : `Reward Value: ₹${item.rewardValue}`,
+          `Max Per Referrer: ${item.maxPerReferrer}`,
+          `Owner Type: ${item.ownerType}`
+        ]
+      }));
 
-    setReferrals(formatted);
-  } catch (error) {
-    console.error('Failed to fetch referrals:', error);
-    alert('Failed to load referral configurations ❌');
-  } finally {
-    setLoading(false);
-  }
-};
+      setReferrals(formatted);
+    } catch (error) {
+      console.error('Failed to fetch referrals:', error);
+      alert('Failed to load referral configurations ❌');
+    } finally {
+      setLoading(false);
+    }
+  };
 
 
   // function to handle edit referral
@@ -121,91 +121,87 @@ const RefferalConfig = () => {
 
   // function to handle submit create referral
   const handleSubmitCreateReferral = async () => {
-  setIsSubmitting(true);
+    setIsSubmitting(true);
 
-  try {
-    // create payload
-    const payload = {
-      id: null, // null for create, set value for update
-      code: formData.referralCode,
-      name: formData.referralName,
-      ownerType: formData.ownerType,
-      rewardType: formData.rewardType === 'percentage' ? 'PERCENTAGE' : 'FLAT',
-      rewardValue:
-        formData.rewardType === 'flat'
-          ? Number(formData.rewardValue)
-          : null,
-      rewardPercentage:
-        formData.rewardType === 'percentage'
-          ? Number(formData.rewardPercentage)
-          : null,
-      maxPerReferrer: Number(formData.maxPerReferrer || 0),
-      status: formData.referralStatus.toUpperCase()
-    };
+    try {
+      // create payload
+      const payload = {
+        id: null, // null for create, set value for update
+        code: formData.referralCode,
+        name: formData.referralName,
+        ownerType: formData.ownerType,
+        rewardType: formData.rewardType === 'percentage' ? 'PERCENTAGE' : 'FLAT',
+        rewardValue:
+          formData.rewardType === 'flat'
+            ? Number(formData.rewardValue)
+            : null,
+        rewardPercentage:
+          formData.rewardType === 'percentage'
+            ? Number(formData.rewardPercentage)
+            : null,
+        maxPerReferrer: Number(formData.maxPerReferrer || 0),
+        status: formData.referralStatus.toUpperCase()
+      };
 
-    console.log("Referral Payload:", payload);
+      console.log("Referral Payload:", payload);
 
-    await referralProgramServices.upsertReferral(payload);
+      await referralProgramServices.upsertReferral(payload);
 
-    alert('Referral configuration created successfully ✅');
-    handleCloseCreatePopup();
-    fetchReferrals();
+      alert('Referral configuration created successfully ✅');
+      handleCloseCreatePopup();
+      fetchReferrals();
 
-  } catch (error) {
-    console.error('Create referral error:', error);
-    alert('Failed to create referral configuration ❌');
-  } finally {
-    setIsSubmitting(false);
-  }
-};
+    } catch (error) {
+      console.error('Create referral error:', error);
+      alert('Failed to create referral configuration ❌');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
 
   return (
-    // page container component
-    <PageContainer>
-      {/* // super admin layout component */}
-      <SuperAdminLayout>
-        {/* // subscription container div start */}
-        <div className="subscription-container">
-          {/* Page Header Component */}
-          <PageHeader 
-            title="Referral Configuration"
-            subtitle="Manage referral codes and offers"
-            // button component to create referral
-            button={<button className="create-plan-btn" onClick={handleCreateReferral}>Create Referral</button>}
-          />
+    <SuperAdminLayout>
+      <div className="referral-config-page">
+        {/* Page Header Component */}
+        <PageHeader
+          title="Referral Configuration"
+          subtitle="Manage referral codes and offers"
+          // button component to create referral
+          button={<button className="create-plan-btn" onClick={handleCreateReferral}>Create Referral</button>}
+        />
 
-          {/* subscription plans grid div start */}
-          <div className="plans-grid">
-              {loading ? (
-                <p>Loading referral configurations...</p>
-              ) : referrals.length === 0 ? (
-                <p>No referral configurations found</p>
-              ) : (
-              referrals.map((referral) => (
-                <SubscriptionCard
-                  key={referral.id}
-                  plan={referral}
-                  onEdit={handleEditReferral}
-                />
-              ))
-            )}
-            
-          </div>
+        {/* subscription plans grid div start */}
+        <div className="plans-grid">
+          {loading ? (
+            <p>Loading referral configurations...</p>
+          ) : referrals.length === 0 ? (
+            <p>No referral configurations found</p>
+          ) : (
+            referrals.map((referral) => (
+              <SubscriptionCard
+                key={referral.id}
+                plan={referral}
+                onEdit={handleEditReferral}
+              />
+            ))
+          )}
+
         </div>
+      </div>
 
-        {/* // referral create popup div start */}
-        <PopUp
-          isOpen={isCreatePopupOpen}
-          onClose={handleCloseCreatePopup}
-          title="Create Referral Configuration"
-          // added subtitle to popup
-          subtitle="Configure referral settings and offers"
-          size="large"
-        >
-          {/* create referral form div start */}
-          <div className="create-plan-form">
-            <div className="form-table">
+      {/* // referral create popup div start */}
+      <PopUp
+        isOpen={isCreatePopupOpen}
+        onClose={handleCloseCreatePopup}
+        title="Create Referral Configuration"
+        // added subtitle to popup
+        subtitle="Configure referral settings and offers"
+        size="large"
+      >
+        {/* create referral form div start */}
+        <div className="create-plan-form">
+          <div className="form-table">
             <div className="form-row">
               <InputField
                 label="Referral Code"
@@ -303,27 +299,24 @@ const RefferalConfig = () => {
                 classN="large"
               />
             </div>
-            
-            </div>
-            {/* form actions div start */}
-            <div className="form-actions">
-              <button
-                className="btn-full btn-primary"
-                onClick={handleSubmitCreateReferral}
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? 'Creating...' : 'Create Referral'}
-              </button>
-            </div>
-            {/* form actions div end */}
+
           </div>
-          {/* create referral form div end */}
-        </PopUp>
-        {/* // referral create popup div end */}
-      </SuperAdminLayout>
-      {/* // subscription container div end */}
-    </PageContainer>
-    // page container div end
+          {/* form actions div start */}
+          <div className="form-actions">
+            <button
+              className="btn-full btn-primary"
+              onClick={handleSubmitCreateReferral}
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? 'Creating...' : 'Create Referral'}
+            </button>
+          </div>
+          {/* form actions div end */}
+        </div>
+        {/* create referral form div end */}
+      </PopUp>
+      {/* // referral create popup div end */}
+    </SuperAdminLayout>
   );
 };
 

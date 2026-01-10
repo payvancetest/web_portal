@@ -109,7 +109,7 @@ const LicenseInventory = () => {
   const fetchData = useCallback(async ({ page, size, sortField, sortOrder, filters }) => {
     try {
       setLoading(true);
-      
+
       // Map table parameters to API parameters
       const apiParams = {
         page: page || 0,
@@ -124,11 +124,11 @@ const LicenseInventory = () => {
         // startDate: filters?.startDate,
         // endDate: filters?.endDate,
       };
-      
+
       // Call Spring Boot API
       const response = await vendorLicenseServices.getLicenseBatches(apiParams);
       const data = response.data;
-      
+
       setTableData({
         content: data.content || [],
         totalElements: data.totalElements || 0,
@@ -136,12 +136,12 @@ const LicenseInventory = () => {
         number: data.number || 0,
         size: data.size || 10,
       });
-      
+
     } catch (error) {
       console.error('Error fetching license batches:', error);
       // Handle error response
       const errorMessage = error.response?.data?.message || error.message || 'Failed to fetch license batches';
-      
+
       setTableData({
         content: [],
         totalElements: 0,
@@ -155,150 +155,148 @@ const LicenseInventory = () => {
   }, []);
 
   return (
-    <PageContainer>
-      <VendorLayout>
-        <div className="license-inventory-content">
-          <PageHeader 
-            title="License Batches"
-            subtitle="Manage your license batch requests"
-            button={<button className="create-plan-btn" onClick={handleCreateLicenseBatch}>Create License Batch</button>}
+    <VendorLayout>
+      <div className="license-inventory-content">
+        <PageHeader
+          title="License Batches"
+          subtitle="Manage your license batch requests"
+          button={<button className="create-plan-btn" onClick={handleCreateLicenseBatch}>Create License Batch</button>}
+        />
+
+        <div className="license-inventory-table">
+          <DataTable
+            data={tableData}
+            columns={LICENSE_BATCH_COLUMNS}
+            fetchData={fetchData}
+            loading={loading}
+            basePath="/vendor/license-batches"
+            primaryKeys={['id']}
+            showActions={true}
+            showEditButton={true}
+            showViewButton={true}
+            editButtonDisabled={false}
+            viewButtonDisabled={false}
+            className="license-table"
           />
-
-          <div className="license-inventory-table">
-            <DataTable
-              data={tableData}
-              columns={LICENSE_BATCH_COLUMNS}
-              fetchData={fetchData}
-              loading={loading}
-              basePath="/vendor/license-batches"
-              primaryKeys={['id']}
-              showActions={true}
-              showEditButton={true}
-              showViewButton={true}
-              editButtonDisabled={false}
-              viewButtonDisabled={false}
-              className="license-table"
-            />
-          </div>
-
-          {/* Create License Batch Popup */}
-          <PopUp
-            isOpen={isCreatePopupOpen}
-            onClose={handleCloseCreatePopup}
-            title="Create New License Batch"
-            size="large"
-          >
-            <div className="create-plan-form">
-              <div className="form-row">
-                {/* Software Type Dropdown */}
-                <OptionInputBox
-                  label="Software Type"
-                  name="softwareType"
-                  value={formData.softwareType}
-                  onChange={handleInputChange}
-                  options={softwareTypeOptions}
-                  required
-                  classN="large"
-                />
-              </div>
-
-              <div className="form-row">
-                {/* Plan Dropdown */}
-                <OptionInputBox
-                  label="Plan"
-                  name="planId"
-                  value={formData.planId}
-                  onChange={handleInputChange}
-                  options={planOptions}
-                  required
-                  classN="large"
-                />
-              </div>
-
-              <div className="form-row">
-                {/* Batch Size */}
-                <InputField
-                  label="Batch Size"
-                  name="batchSize"
-                  value={formData.batchSize}
-                  onChange={handleInputChange}
-                  validationType="NUMBER"
-                  required
-                  classN="large"
-                />
-              </div>
-
-              <div className="form-row">
-                {/* Base Price */}
-                <InputField
-                  label="Base Price (INR)"
-                  name="basePrice"
-                  value={formData.basePrice}
-                  onChange={handleInputChange}
-                  validationType="NUMBER"
-                  required
-                  classN="large"
-                />
-              </div>
-
-              <div className="form-row">
-                {/* Discount Value */}
-                <InputField
-                  label="Discount Value (%)"
-                  name="discountValue"
-                  value={formData.discountValue}
-                  onChange={handleInputChange}
-                  validationType="NUMBER"
-                  required
-                  classN="large"
-                />
-              </div>
-
-              <div className="form-row">
-                {/* Cost Price */}
-                <InputField
-                  label="Cost Price (INR)"
-                  name="costPrice"
-                  value={formData.costPrice}
-                  onChange={handleInputChange}
-                  validationType="NUMBER"
-                  required
-                  classN="large"
-                />
-              </div>
-
-              <div className="form-row">
-                {/* Status */}
-                <OptionInputBox
-                  label="Status"
-                  name="status"
-                  value={formData.status}
-                  onChange={handleInputChange}
-                  options={[
-                    { code: 'Pending payment', value: 'Pending payment' },
-                    { code: 'pending', value: 'Pending' },
-                    { code: 'Approved', value: 'Approved' },
-                    { code: 'Rejected', value: 'Rejected' },
-                  ]}
-                  required
-                  classN="large"
-                />
-              </div>
-
-              <div className="form-actions">
-                <button
-                  className="btn-full btn-primary"
-                  onClick={handleSubmitCreateLicenseBatch}
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? 'Creating...' : 'Create License Batch'}
-                </button>
-              </div>
-            </div>
-          </PopUp>
         </div>
-      </VendorLayout>
-    </PageContainer>
+
+        {/* Create License Batch Popup */}
+        <PopUp
+          isOpen={isCreatePopupOpen}
+          onClose={handleCloseCreatePopup}
+          title="Create New License Batch"
+          size="large"
+        >
+          <div className="create-plan-form">
+            <div className="form-row">
+              {/* Software Type Dropdown */}
+              <OptionInputBox
+                label="Software Type"
+                name="softwareType"
+                value={formData.softwareType}
+                onChange={handleInputChange}
+                options={softwareTypeOptions}
+                required
+                classN="large"
+              />
+            </div>
+
+            <div className="form-row">
+              {/* Plan Dropdown */}
+              <OptionInputBox
+                label="Plan"
+                name="planId"
+                value={formData.planId}
+                onChange={handleInputChange}
+                options={planOptions}
+                required
+                classN="large"
+              />
+            </div>
+
+            <div className="form-row">
+              {/* Batch Size */}
+              <InputField
+                label="Batch Size"
+                name="batchSize"
+                value={formData.batchSize}
+                onChange={handleInputChange}
+                validationType="NUMBER"
+                required
+                classN="large"
+              />
+            </div>
+
+            <div className="form-row">
+              {/* Base Price */}
+              <InputField
+                label="Base Price (INR)"
+                name="basePrice"
+                value={formData.basePrice}
+                onChange={handleInputChange}
+                validationType="NUMBER"
+                required
+                classN="large"
+              />
+            </div>
+
+            <div className="form-row">
+              {/* Discount Value */}
+              <InputField
+                label="Discount Value (%)"
+                name="discountValue"
+                value={formData.discountValue}
+                onChange={handleInputChange}
+                validationType="NUMBER"
+                required
+                classN="large"
+              />
+            </div>
+
+            <div className="form-row">
+              {/* Cost Price */}
+              <InputField
+                label="Cost Price (INR)"
+                name="costPrice"
+                value={formData.costPrice}
+                onChange={handleInputChange}
+                validationType="NUMBER"
+                required
+                classN="large"
+              />
+            </div>
+
+            <div className="form-row">
+              {/* Status */}
+              <OptionInputBox
+                label="Status"
+                name="status"
+                value={formData.status}
+                onChange={handleInputChange}
+                options={[
+                  { code: 'Pending payment', value: 'Pending payment' },
+                  { code: 'pending', value: 'Pending' },
+                  { code: 'Approved', value: 'Approved' },
+                  { code: 'Rejected', value: 'Rejected' },
+                ]}
+                required
+                classN="large"
+              />
+            </div>
+
+            <div className="form-actions">
+              <button
+                className="btn-full btn-primary"
+                onClick={handleSubmitCreateLicenseBatch}
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Creating...' : 'Create License Batch'}
+              </button>
+            </div>
+          </div>
+        </PopUp>
+      </div>
+    </VendorLayout>
   );
 };
 

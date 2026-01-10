@@ -14,7 +14,7 @@ const Navbar = ({ isSidebarCollapsed }) => {
   const navigate = useNavigate();
   const [isThemeDropdownOpen, setIsThemeDropdownOpen] = useState(false);
   const { theme, setTheme, isDark, isCustom } = useTheme();
-  
+
   // Determine page title and menu items based on current path
   const getPageConfig = () => {
     if (location.pathname === '/subscriptionplan') {
@@ -54,7 +54,7 @@ const Navbar = ({ isSidebarCollapsed }) => {
     }
     return {
       title: 'Dashboard',
-      menuItems:['Subscription Plans', 'Add-on Plans']
+      menuItems: ['Subscription Plans', 'Add-on Plans']
     };
   };
 
@@ -77,7 +77,7 @@ const Navbar = ({ isSidebarCollapsed }) => {
     // Set the theme using ThemeContext
     setTheme(selectedTheme);
   };
-// handle menu click function
+  // handle menu click function
   const handleMenuClick = (item) => {
     if (item === 'Dashboard') {
       navigate('/dashboard');
@@ -101,8 +101,8 @@ const Navbar = ({ isSidebarCollapsed }) => {
       <div className="navbar-left">
         {menuItems.map((item, index) => (
           // Menu button with click handler and active state
-          <button 
-            key={index} 
+          <button
+            key={index}
             className={`navbar-btn ${item === activeMenuItem ? 'active' : ''}`}
             onClick={() => handleMenuClick(item)}
           >
@@ -115,7 +115,7 @@ const Navbar = ({ isSidebarCollapsed }) => {
       <div className="navbar-right">
         <div className="theme-button-container">
           {/* Theme button */}
-          <button 
+          <button
             className="navbar-btn theme-btn"
             onClick={() => setIsThemeDropdownOpen(!isThemeDropdownOpen)}
           >
@@ -128,7 +128,7 @@ const Navbar = ({ isSidebarCollapsed }) => {
             )}
           </button>
 
-          <ThemeDropdown 
+          <ThemeDropdown
             isOpen={isThemeDropdownOpen}
             onClose={() => setIsThemeDropdownOpen(false)}
             onThemeChange={handleThemeChange}
