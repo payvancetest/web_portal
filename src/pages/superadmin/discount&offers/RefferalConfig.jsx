@@ -1,30 +1,36 @@
 // src/pages/superadmin/discount&offers/RefferalConfig.jsx
-import React, { useState, useEffect } from 'react';
+import React, { useState, useCallback } from 'react';
 // css file import
 import './VenderDiscount.css';
 // super admin layout import
 import SuperAdminLayout from '../../../layouts/SuperAdminLayout';
-// page container import
-import PageContainer from '../../../components/common/pagecontainer/PageContainer';
 // page header import
 import PageHeader from '../../../components/common/pageheader/PageHeader';
-// subscription card import
-import SubscriptionCard from '../../../components/common/subscriptioncard/SubscriptionCard';
+// data table import
+import { DataTable } from '../../../components/common/table';
+import { REFERRAL_PROGRAM_COLUMNS } from '../../../config/columnConfig';
+// referral program services import
+import { referralProgramServices } from '../../../services/apiService';
 // pop up import
 import PopUp from '../../../components/common/popups/PopUp';
 // input field import
 import InputField from '../../../components/common/inputfield/InputField';
 // option input box import
 import OptionInputBox from '../../../components/common/optioninputbox/OptionInputBox';
-// referral program services import
-import { referralProgramServices } from '../../../services/apiService';
-
-
+// Theme CSS
+import '../../../theme/LightTheme.css';
 
 // referral config component 
 const RefferalConfig = () => {
+  // State for table data
+  const [tableData, setTableData] = useState({
+    content: [],
+    totalElements: 0,
+    totalPages: 0,
+    number: 0,
+    size: 10,
+  });
   const [loading, setLoading] = useState(false);
-  const [referrals, setReferrals] = useState([]);
   const [isCreatePopupOpen, setIsCreatePopupOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -40,54 +46,71 @@ const RefferalConfig = () => {
     ownerType: 'CA'
   });
 
-  // useEffect to fetch referrals
-  useEffect(() => {
-    fetchReferrals();
-  }, []);
-
-  // function to fetch referrals now its hardcoded
-  const fetchReferrals = async () => {
-    setLoading(true);
+  // Fetch data function - matches Spring Boot API contract
+  const fetchData = useCallback(async ({ page, size, sortField, sortOrder, filters }) => {
     try {
-      const { data } = await referralProgramServices.getAllReferrals();
+      setLoading(true);
 
-      const formatted = data.map((item) => ({
-        id: item.id,
-        name: item.name,
-        subtitle: item.code,
-        status: item.status,
-        price: item.rewardType === 'PERCENTAGE'
-          ? item.rewardPercentage
-          : item.rewardValue,
-        period: 'per referral',
-        stats: {
-          code: item.code,
-          subscribers: "-",
-          revenue: "-"
-        },
-        features: [
-          `Reward Type: ${item.rewardType}`,
-          item.rewardType === 'PERCENTAGE'
-            ? `Reward Percentage: ${item.rewardPercentage}%`
-            : `Reward Value: ₹${item.rewardValue}`,
-          `Max Per Referrer: ${item.maxPerReferrer}`,
-          `Owner Type: ${item.ownerType}`
-        ]
-      }));
+      // Since getAllReferrals doesn't support pagination yet, we'll fetch all and paginate locally
+      const response = await referralProgramServices.getAllReferrals();
+      const allReferrals = response.data || [];
 
-      setReferrals(formatted);
+      // Apply search filter if exists
+      let filteredReferrals = allReferrals;
+      if (filters?.search) {
+        filteredReferrals = allReferrals.filter(referral => 
+          referral.name.toLowerCase().includes(filters.search.toLowerCase()) ||
+          referral.code.toLowerCase().includes(filters.search.toLowerCase())
+        );
+      }
+
+      // Apply sorting
+      if (sortField) {
+        filteredReferrals.sort((a, b) => {
+          let aVal = a[sortField];
+          let bVal = b[sortField];
+          
+          if (typeof aVal === 'string') aVal = aVal.toLowerCase();
+          if (typeof bVal === 'string') bVal = bVal.toLowerCase();
+          
+          if (sortOrder === 'desc') {
+            return aVal > bVal ? -1 : aVal < bVal ? 1 : 0;
+          }
+          return aVal > bVal ? 1 : aVal < bVal ? -1 : 0;
+        });
+      }
+
+      // Apply pagination
+      const startIndex = (page || 0) * (size || 10);
+      const endIndex = startIndex + (size || 10);
+      const paginatedReferrals = filteredReferrals.slice(startIndex, endIndex);
+
+      setTableData({
+        content: paginatedReferrals,
+        totalElements: filteredReferrals.length,
+        totalPages: Math.ceil(filteredReferrals.length / (size || 10)),
+        number: page || 0,
+        size: size || 10,
+      });
+
     } catch (error) {
-      console.error('Failed to fetch referrals:', error);
-      alert('Failed to load referral configurations ❌');
+      console.error('Error fetching referral programs:', error);
+      setTableData({
+        content: [],
+        totalElements: 0,
+        totalPages: 0,
+        number: 0,
+        size: 10,
+      });
     } finally {
       setLoading(false);
     }
-  };
-
+  }, []);
 
   // function to handle edit referral
   const handleEditReferral = (referral) => {
     console.log('Edit referral:', referral);
+    // TODO: Implement edit functionality
   };
 
   // function to handle create referral
@@ -149,7 +172,8 @@ const RefferalConfig = () => {
 
       alert('Referral configuration created successfully ✅');
       handleCloseCreatePopup();
-      fetchReferrals();
+      // Refresh table data
+      fetchData({ page: 0, size: 10 });
 
     } catch (error) {
       console.error('Create referral error:', error);
@@ -158,7 +182,6 @@ const RefferalConfig = () => {
       setIsSubmitting(false);
     }
   };
-
 
   return (
     <SuperAdminLayout>
@@ -171,22 +194,22 @@ const RefferalConfig = () => {
           button={<button className="create-plan-btn" onClick={handleCreateReferral}>Create Referral</button>}
         />
 
-        {/* subscription plans grid div start */}
-        <div className="plans-grid">
-          {loading ? (
-            <p>Loading referral configurations...</p>
-          ) : referrals.length === 0 ? (
-            <p>No referral configurations found</p>
-          ) : (
-            referrals.map((referral) => (
-              <SubscriptionCard
-                key={referral.id}
-                plan={referral}
-                onEdit={handleEditReferral}
-              />
-            ))
-          )}
-
+        {/* Data Table */}
+        <div className="referral-config-table">
+          <DataTable
+            data={tableData}
+            columns={REFERRAL_PROGRAM_COLUMNS}
+            fetchData={fetchData}
+            loading={loading}
+            basePath="/superadmin/referral-config"
+            primaryKeys={['id']}
+            showActions={true}
+            showEditButton={true}
+            showViewButton={false}
+            editButtonDisabled={false}
+            viewButtonDisabled={false}
+            className="referral-config-data-table"
+          />
         </div>
       </div>
 

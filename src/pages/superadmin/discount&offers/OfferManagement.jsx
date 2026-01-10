@@ -1,28 +1,36 @@
 // src/pages/superadmin/discount&offers/OfferManagement.jsx
-import React, { useState, useEffect } from 'react';
+import React, { useState, useCallback } from 'react';
 // css file import
 import './OfferManagement.css';
 // super admin layout import
 import SuperAdminLayout from '../../../layouts/SuperAdminLayout';
-// page container import
-import PageContainer from '../../../components/common/pagecontainer/PageContainer';
 // page header import
 import PageHeader from '../../../components/common/pageheader/PageHeader';
-// subscription card import
-import SubscriptionCard from '../../../components/common/subscriptioncard/SubscriptionCard';
+// data table import
+import { DataTable } from '../../../components/common/table';
+import { OFFER_MANAGEMENT_COLUMNS } from '../../../config/columnConfig';
+// coupon services import
+import { couponServices } from '../../../services/apiService';
 // pop up import
 import PopUp from '../../../components/common/popups/PopUp';
 // input field import
 import InputField from '../../../components/common/inputfield/InputField';
 // option input box import
 import OptionInputBox from '../../../components/common/optioninputbox/OptionInputBox';
-// coupon services import
-import { couponServices } from '../../../services/apiService';
+// Theme CSS
+import '../../../theme/LightTheme.css';
 
 // offer management component 
 const OfferManagement = () => {
+  // State for table data
+  const [tableData, setTableData] = useState({
+    content: [],
+    totalElements: 0,
+    totalPages: 0,
+    number: 0,
+    size: 10,
+  });
   const [loading, setLoading] = useState(false);
-  const [offers, setOffers] = useState([]);
   const [isCreatePopupOpen, setIsCreatePopupOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -41,56 +49,71 @@ const OfferManagement = () => {
     status: 'active'
   });
 
-  // useEffect to fetch offers
-  useEffect(() => {
-    fetchOffers();
-  }, []);
-
-  // function to fetch offers now its hardcoded
-  const fetchOffers = async () => {
-    setLoading(true);
+  // Fetch data function - matches Spring Boot API contract
+  const fetchData = useCallback(async ({ page, size, sortField, sortOrder, filters }) => {
     try {
-      const { data } = await couponServices.getAllCoupons();
+      setLoading(true);
 
-      const formatted = data.map((item) => ({
-        id: item.id,
-        name: item.code,
-        subtitle: item.discountType,
-        status: item.status,
-        price:
-          item.discountType === 'PERCENTAGE'
-            ? item.discountPercentage
-            : item.discountValue,
-        period: 'per offer',
-        stats: {
-          code: item.code,
-          subscribers: "-",
-          revenue: "-"
-        },
-        features: [
-          `Discount Type: ${item.discountType}`,
-          item.discountType === 'PERCENTAGE'
-            ? `Discount: ${item.discountPercentage}%`
-            : `Discount: ${item.currency} ${item.discountValue}`,
-          `Valid From: ${item.validFrom}`,
-          `Valid To: ${item.validTo}`,
-          `Max Uses: ${item.maxUses}`
-        ]
-      }));
+      // Since getAllCoupons doesn't support pagination yet, we'll fetch all and paginate locally
+      const response = await couponServices.getAllCoupons();
+      const allOffers = response.data || [];
 
-      setOffers(formatted);
+      // Apply search filter if exists
+      let filteredOffers = allOffers;
+      if (filters?.search) {
+        filteredOffers = allOffers.filter(offer => 
+          offer.code.toLowerCase().includes(filters.search.toLowerCase()) ||
+          offer.discountType.toLowerCase().includes(filters.search.toLowerCase())
+        );
+      }
+
+      // Apply sorting
+      if (sortField) {
+        filteredOffers.sort((a, b) => {
+          let aVal = a[sortField];
+          let bVal = b[sortField];
+          
+          if (typeof aVal === 'string') aVal = aVal.toLowerCase();
+          if (typeof bVal === 'string') bVal = bVal.toLowerCase();
+          
+          if (sortOrder === 'desc') {
+            return aVal > bVal ? -1 : aVal < bVal ? 1 : 0;
+          }
+          return aVal > bVal ? 1 : aVal < bVal ? -1 : 0;
+        });
+      }
+
+      // Apply pagination
+      const startIndex = (page || 0) * (size || 10);
+      const endIndex = startIndex + (size || 10);
+      const paginatedOffers = filteredOffers.slice(startIndex, endIndex);
+
+      setTableData({
+        content: paginatedOffers,
+        totalElements: filteredOffers.length,
+        totalPages: Math.ceil(filteredOffers.length / (size || 10)),
+        number: page || 0,
+        size: size || 10,
+      });
+
     } catch (error) {
-      console.error('Failed to fetch offers:', error);
-      alert('Failed to load offers ❌');
+      console.error('Error fetching offers:', error);
+      setTableData({
+        content: [],
+        totalElements: 0,
+        totalPages: 0,
+        number: 0,
+        size: 10,
+      });
     } finally {
       setLoading(false);
     }
-  };
-
+  }, []);
 
   // function to handle edit offer
   const handleEditOffer = (offer) => {
     console.log('Edit offer:', offer);
+    // TODO: Implement edit functionality
   };
 
   // function to handle create offer
@@ -157,7 +180,8 @@ const OfferManagement = () => {
 
       alert('Offer created successfully ✅');
       handleCloseCreatePopup();
-      fetchOffers();
+      // Refresh table data
+      fetchData({ page: 0, size: 10 });
 
     } catch (error) {
       console.error('Create offer error:', error);
@@ -178,22 +202,22 @@ const OfferManagement = () => {
           button={<button className="create-plan-btn" onClick={handleCreateOffer}>Create Offer</button>}
         />
 
-        {/* subscription plans grid div start */}
-        <div className="offers-grid">
-          {loading ? (
-            <p>Loading offers...</p>
-          ) : offers.length === 0 ? (
-            <p>No offers found</p>
-          ) : (
-            offers.map((offer) => (
-              <SubscriptionCard
-                key={offer.id}
-                plan={offer}
-                onEdit={handleEditOffer}
-              />
-            ))
-          )}
-
+        {/* Data Table */}
+        <div className="offer-management-table">
+          <DataTable
+            data={tableData}
+            columns={OFFER_MANAGEMENT_COLUMNS}
+            fetchData={fetchData}
+            loading={loading}
+            basePath="/superadmin/offer-management"
+            primaryKeys={['id']}
+            showActions={true}
+            showEditButton={true}
+            showViewButton={false}
+            editButtonDisabled={false}
+            viewButtonDisabled={false}
+            className="offer-management-data-table"
+          />
         </div>
       </div>
 

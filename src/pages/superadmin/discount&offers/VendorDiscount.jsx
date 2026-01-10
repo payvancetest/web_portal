@@ -1,30 +1,38 @@
 // src/pages/superadmin/discount&offers/VendorDiscount.jsx
-import React, { useState, useEffect } from 'react';
+import React, { useState, useCallback } from 'react';
 // css file import
 import './VenderDiscount.css';
 // super admin layout import
 import SuperAdminLayout from '../../../layouts/SuperAdminLayout';
-// page container import
-import PageContainer from '../../../components/common/pagecontainer/PageContainer';
 // page header import
 import PageHeader from '../../../components/common/pageheader/PageHeader';
-// subscription card import
-import SubscriptionCard from '../../../components/common/subscriptioncard/SubscriptionCard';
+// data table import
+import { DataTable } from '../../../components/common/table';
+import { VENDOR_DISCOUNT_COLUMNS } from '../../../config/columnConfig';
+// vendor discount services import
+import { vendorDiscountServices } from '../../../services/apiService';
 // pop up import
 import PopUp from '../../../components/common/popups/PopUp';
 // input field import
 import InputField from '../../../components/common/inputfield/InputField';
 // option input box import
 import OptionInputBox from '../../../components/common/optioninputbox/OptionInputBox';
-// vendor discount services import
-import { vendorDiscountServices } from '../../../services/apiService';
+// Theme CSS
+import '../../../theme/LightTheme.css';
 
 
 
 // vendor discount component 
 const VendorDiscount = () => {
+  // State for table data
+  const [tableData, setTableData] = useState({
+    content: [],
+    totalElements: 0,
+    totalPages: 0,
+    number: 0,
+    size: 10,
+  });
   const [loading, setLoading] = useState(false);
-  const [discounts, setDiscounts] = useState([]);
   const [isCreatePopupOpen, setIsCreatePopupOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -35,51 +43,72 @@ const VendorDiscount = () => {
     percentageValue: ''
   });
 
-  // useEffect to fetch discounts
-  useEffect(() => {
-    fetchDiscounts();
-  }, []);
-
-  // function to fetch discounts now its hardcoded
-  const fetchDiscounts = async () => {
-    setLoading(true);
+  // Fetch data function - matches Spring Boot API contract
+  const fetchData = useCallback(async ({ page, size, sortField, sortOrder, filters }) => {
     try {
-      // fetch discounts
-      const { data } = await vendorDiscountServices.getAllDiscounts();
+      setLoading(true);
 
-      // Map API response to SubscriptionCard format
-      const formatted = data.map((item) => ({
-        id: item.id,
-        name: item.name,
-        subtitle: item.type,
-        status: "ACTIVE",
-        price: item.value,
-        period: "per discount",
-        stats: {
-          code: item.name,
-          subscribers: "-",
-          revenue: "-"
-        },
-        features: [
-          `Discount Type: ${item.type}`,
-          `Discount Value: ${item.value}`,
-          `Effective Date: ${item.effectiveDate}`
-        ]
-      }));
+      // Since getAllDiscounts doesn't support pagination yet, we'll fetch all and paginate locally
+      const response = await vendorDiscountServices.getAllDiscounts();
+      const allDiscounts = response.data || [];
 
-      setDiscounts(formatted);
+      // Apply search filter if exists
+      let filteredDiscounts = allDiscounts;
+      if (filters?.search) {
+        filteredDiscounts = allDiscounts.filter(discount => 
+          discount.name.toLowerCase().includes(filters.search.toLowerCase()) ||
+          discount.type.toLowerCase().includes(filters.search.toLowerCase())
+        );
+      }
+
+      // Apply sorting
+      if (sortField) {
+        filteredDiscounts.sort((a, b) => {
+          let aVal = a[sortField];
+          let bVal = b[sortField];
+          
+          if (typeof aVal === 'string') aVal = aVal.toLowerCase();
+          if (typeof bVal === 'string') bVal = bVal.toLowerCase();
+          
+          if (sortOrder === 'desc') {
+            return aVal > bVal ? -1 : aVal < bVal ? 1 : 0;
+          }
+          return aVal > bVal ? 1 : aVal < bVal ? -1 : 0;
+        });
+      }
+
+      // Apply pagination
+      const startIndex = (page || 0) * (size || 10);
+      const endIndex = startIndex + (size || 10);
+      const paginatedDiscounts = filteredDiscounts.slice(startIndex, endIndex);
+
+      setTableData({
+        content: paginatedDiscounts,
+        totalElements: filteredDiscounts.length,
+        totalPages: Math.ceil(filteredDiscounts.length / (size || 10)),
+        number: page || 0,
+        size: size || 10,
+      });
+
     } catch (error) {
-      console.error("Failed to fetch discounts:", error);
-      alert("Failed to load vendor discounts ❌");
+      console.error('Error fetching vendor discounts:', error);
+      setTableData({
+        content: [],
+        totalElements: 0,
+        totalPages: 0,
+        number: 0,
+        size: 10,
+      });
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
 
   // function to handle edit discount
   const handleEditDiscount = (discount) => {
     console.log('Edit discount:', discount);
+    // TODO: Implement edit functionality
   };
 
   // function to handle create discount
@@ -131,7 +160,8 @@ const VendorDiscount = () => {
 
       alert('Vendor discount created successfully ✅');
       handleCloseCreatePopup();
-      fetchDiscounts();
+      // Refresh table data
+      fetchData({ page: 0, size: 10 });
 
     } catch (error) {
       console.error('Create discount error:', error);
@@ -154,22 +184,22 @@ const VendorDiscount = () => {
           button={<button className="create-plan-btn" onClick={handleCreateDiscount}>Create Discount</button>}
         />
 
-        {/* subscription plans grid div start */}
-        <div className="plans-grid">
-          {loading ? (
-            <p>Loading vendor discounts...</p>
-          ) : discounts.length === 0 ? (
-            <p>No vendor discounts found</p>
-          ) : (
-            discounts.map((discount) => (
-              <SubscriptionCard
-                key={discount.id}
-                plan={discount}
-                onEdit={handleEditDiscount}
-              />
-            ))
-          )}
-
+        {/* Data Table */}
+        <div className="vendor-discount-table">
+          <DataTable
+            data={tableData}
+            columns={VENDOR_DISCOUNT_COLUMNS}
+            fetchData={fetchData}
+            loading={loading}
+            basePath="/superadmin/vendor-discounts"
+            primaryKeys={['id']}
+            showActions={true}
+            showEditButton={true}
+            showViewButton={false}
+            editButtonDisabled={false}
+            viewButtonDisabled={false}
+            className="vendor-discount-data-table"
+          />
         </div>
       </div>
 

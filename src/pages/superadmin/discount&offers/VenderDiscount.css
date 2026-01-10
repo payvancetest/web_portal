@@ -2,12 +2,25 @@
 
 /* subscription plan container */
 .vendor-discount-page,
-.referral-config-page {
-    padding: 24px;
+.referral-config-page,
+.offer-management-page {
+    padding: 5px 18px 18px 18px;
+
     background-color: var(--bg-secondary);
     display: flex;
     flex-direction: column;
     height: 100%;
+    overflow: hidden;
+}
+
+/* Table container with scroll */
+.vendor-discount-table,
+.referral-config-table,
+.offer-management-table {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
 /* popup form centering */
