@@ -35,18 +35,84 @@ const PartnerSignup = () => {
     setTheme("light");
   }, []);
 
-  /* ===============================
-     State Variables
-     =============================== */
+  /* State variables for the partner page */
   const [fullName, setFullName] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [otp, setOtp] = useState(Array(6).fill(""));
+const [otpSent, setOtpSent] = useState(false);
+const [otpVerified, setOtpVerified] = useState(false);
+const [otpLoading, setOtpLoading] = useState(false);
+const [showOtpModal, setShowOtpModal] = useState(false);
 
-  /* ===============================
-     Handle Partner Signup
-     =============================== */
+const handleSendOtp = async () => {
+  if (!mobileNumber || mobileNumber.length !== 10) {
+    toast.error("Enter valid mobile number");
+    return;
+  }
+
+  try {
+    setOtpLoading(true);
+    await authServices.otpsend(mobileNumber); // query param
+    toast.success("OTP sent successfully");
+    setOtpSent(true);
+    setShowOtpModal(true);
+  } catch (error) {
+    toast.error(error?.response?.data || "Failed to send OTP");
+  } finally {
+    setOtpLoading(false);
+  }
+};
+
+const handleVerifyOtp = async () => {
+  const otpValue = otp.join("");
+
+  if (otpValue.length !== 6) {
+    toast.error("Enter valid OTP");
+    return;
+  }
+
+  try {
+    setOtpLoading(true);
+    await authServices.otpverify({ mobile: mobileNumber, otp: otpValue });
+    toast.success("OTP verified successfully");
+    setOtpVerified(true);
+    setShowOtpModal(false);
+  } catch (error) {
+    toast.error(error?.response?.data || "Invalid OTP");
+  } finally {
+    setOtpLoading(false);
+  }
+};
+
+const handleOtpChange = (value, index) => {
+  if (!/^\d?$/.test(value)) return;
+
+  const newOtp = [...otp];
+  newOtp[index] = value;
+  setOtp(newOtp);
+
+  if (value && index < 5) {
+    document.getElementById(`otp-${index + 1}`)?.focus();
+  }
+};
+
+const handleOtpKeyDown = (e, index) => {
+  if (e.key === "Backspace" && !otp[index] && index > 0) {
+    document.getElementById(`otp-${index - 1}`)?.focus();
+  }
+};
+
+const handleCancelOtp = () => {
+  setShowOtpModal(false);
+  setOtp(Array(6).fill("")); // clear OTP boxes
+};
+
+  /* 
+     Handle Partner Signup with the validation for the confirmed password
+   */
   const handleSignup = async () => {
     if (
       !fullName ||
@@ -84,9 +150,7 @@ const PartnerSignup = () => {
     }
   };
 
-  /* ===============================
-     JSX
-     =============================== */
+  /* Return jsx for the partner wrapper */
   return (
     <div className="partner-wrapper">
       <div className="partner-card">
@@ -109,14 +173,36 @@ const PartnerSignup = () => {
             max={50}
           />
 
-          <InputField
-            label={formConfig.signin.mobileno.label}
-            type="tel"
-            value={mobileNumber}
-            classN="large"
-            onChange={(e) => setMobileNumber(e.target.value)}
-            validationType="MOBILE"
-          />
+          <div className="partner-otp-row">
+  <div className="partner-otp-input">
+    <InputField
+      label={formConfig.signin.mobileno.label}
+      type="tel"
+      value={mobileNumber}
+      classN="large"
+      onChange={(e) => setMobileNumber(e.target.value)}
+      validationType="MOBILE"
+      disabled={otpVerified}
+    />
+  </div>
+
+  <div className="partner-otp-btn-wrapper">
+    {!otpVerified ? (
+      <button
+        type="button"
+        className="partner-otp-btn"
+        onClick={handleSendOtp}
+        disabled={otpLoading}
+      >
+        {otpSent ? "Resend OTP" : "Send OTP"}
+      </button>
+    ) : (
+      <span className="partner-otp-verified">✔ Verified</span>
+    )}
+  </div>
+</div>
+
+
 
           <InputField
             label={formConfig.signin.email.label}
@@ -144,11 +230,11 @@ const PartnerSignup = () => {
             onChange={(e) => setConfirmPassword(e.target.value)}
             validationType="PASSWORD"
           />
-        </div>
+        </div> {/*End of the form */}
 
         {/* Submit */}
         <div className="partner-submit">
-          <Button text="Create Partner Account" onClick={handleSignup} />
+          <Button text="Create Partner Account" onClick={handleSignup} disabled={!otpVerified}/>
         </div>
 
         {/* Footer */}
@@ -162,8 +248,50 @@ const PartnerSignup = () => {
           </button>
 
           <Footer>PayVance Innovations Private Limited © 2025</Footer>
-        </div>
+        </div> { /* End of the partner footer page */}
+       {showOtpModal && (
+  <div className="otp-modal-overlay">
+    <div className="otp-modal">
+      <h3>Verify OTP</h3>
+      <p>Enter the 6-digit OTP sent to</p>
+      <strong>+91 {mobileNumber}</strong>
+
+      <div className="otp-box-wrapper">
+        {otp.map((digit, index) => (
+          <input
+            key={index}
+            id={`otp-${index}`}
+            type="text"
+            maxLength="1"
+            value={digit}
+            onChange={(e) => handleOtpChange(e.target.value, index)}
+            onKeyDown={(e) => handleOtpKeyDown(e, index)}
+            className="otp-box"
+          />
+        ))}
       </div>
+
+      <Button
+        text="Verify OTP"
+        onClick={handleVerifyOtp}
+        disabled={otpLoading}
+      />
+
+      {/* ✅ Cancel Button */}
+      <button
+        type="button"
+        className="partner-otp-cancel"
+        onClick={handleCancelOtp}
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+)}
+
+
+
+      </div>  { /* End of the partner card which handled the input fields*/}
     </div>
   );
 };

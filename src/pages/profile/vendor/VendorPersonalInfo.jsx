@@ -1,11 +1,26 @@
-import { useState } from "react";
+/**
+ * Copyright: © 2025 Payvance Innovation Pvt. Ltd.
+ *
+ * Organization: Payvance Innovation Pvt. Ltd.
+ *
+ * This is unpublished, proprietary, confidential source code of
+ * Payvance Innovation Pvt. Ltd.
+ *
+ **/
+
+/**
+ *
+ * author                version        date        change description
+ * Neha Tembhe           1.0.0         08/01/2026   vendor profile component created
+ *
+ **/
+
 import InputField from "../../../components/common/inputfield/InputField";
 import OptionInputBox from "../../../components/common/optioninputbox/OptionInputBox";
 import { formConfig } from "../../../config/formConfig";
 
 const VendorPersonalInfo = ({ vendorData, setVendorData }) => {
   const handleChange = (name, value) => {
-    // Handle OptionInputBox differently since it returns an object
     if (name === "vendorType" && value && value.target) {
       setVendorData((prev) => ({ ...prev, [name]: value.target.value }));
     } else {
@@ -13,9 +28,8 @@ const VendorPersonalInfo = ({ vendorData, setVendorData }) => {
     }
   };
 
-  // Alternatively, you can fix the OptionInputBox onChange handler directly
+  /* Alternatively, you can fix the OptionInputBox onChange handler directly */
   const handleOptionChange = (value) => {
-    // If value is an object with target, extract the value
     const actualValue = value?.target?.value ? value.target.value : value;
     setVendorData((prev) => ({ ...prev, vendorType: actualValue }));
   };

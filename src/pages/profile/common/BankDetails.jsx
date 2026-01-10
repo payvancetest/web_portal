@@ -1,15 +1,26 @@
-import { useState } from "react";
+/**
+ * Copyright: © 2025 Payvance Innovation Pvt. Ltd.
+ *
+ * Organization: Payvance Innovation Pvt. Ltd.
+ *
+ * This is unpublished, proprietary, confidential source code of
+ * Payvance Innovation Pvt. Ltd.
+ *
+ **/
+
+/**
+ *
+ * author                version        date        change description
+ * Neha Tembhe           1.0.0         07/01/2026   Bank details component created
+ *
+ **/
+
 import InputField from "../../../components/common/inputfield/InputField";
 import { formConfig } from "../../../config/formConfig";
 
 const BankDetails = ({ bankData, setBankData }) => {
-  // const [bankData, setBankData] = useState({
-  //   bankName: "",
-  //   branchName: "",
-  //   accountNumber: "",
-  //   ifscCode: "",
-  // });
 
+/* Handled the changed function for the bank details form*/ 
    const handleChange = (name, value) => {
     setBankData(prev => ({ ...prev, [name]: value }));
   };
@@ -29,7 +40,6 @@ const BankDetails = ({ bankData, setBankData }) => {
           max={50}
           required
         />
-
         <InputField
           label={formConfig.bankdetails.branchname.label}
           name="branchName"
@@ -39,7 +49,6 @@ const BankDetails = ({ bankData, setBankData }) => {
           max={50}
           required
         />
-
         <InputField
           label={formConfig.bankdetails.accountno.label}
           name="accountNumber"
@@ -49,7 +58,6 @@ const BankDetails = ({ bankData, setBankData }) => {
           max={20}
           required
         />
-
         <InputField
           label={formConfig.bankdetails.ifsccode.label}
           name="ifscCode"

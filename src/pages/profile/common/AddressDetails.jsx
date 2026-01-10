@@ -1,27 +1,28 @@
-import { useState } from "react";
+/**
+ * Copyright: © 2025 Payvance Innovation Pvt. Ltd.
+ *
+ * Organization: Payvance Innovation Pvt. Ltd.
+ *
+ * This is unpublished, proprietary, confidential source code of
+ * Payvance Innovation Pvt. Ltd.
+ *
+ **/
+
+/**
+ *
+ * author                version        date        change description
+ * Neha Tembhe           1.0.0         07/01/2026   Address Details component created.
+ *
+ **/
 import InputField from "../../../components/common/inputfield/InputField";
 import { formConfig } from "../../../config/formConfig";
 
 const AddressDetails = ({ addressData, setAddressData }) => {
-  // const [addressData, setAddressData] = useState({
-  //   houseNo: "",
-  //   buildingName: "",
-  //   area: "",
-  //   landmark: "",
-  //   country: "",
-  //   pincode: "",
-  //   city: "",
-  //   village: "",
-  //   taluka: "",
-  //   district: "",
-  //   state: "",
-  //   postOffice: "",
-  // });
 
+  /* Handled the changed function for the address details form */
   const handleChange = (name, value) => {
     setAddressData(prev => ({ ...prev, [name]: value }));
   };
-
 
   return (
     <div className="profile-section">

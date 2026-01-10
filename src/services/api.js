@@ -4,7 +4,9 @@ export const API_ENDPOINTS = {
   AUTH: {
     LOGIN: "/api/auth/login",
     ROLE: "/api/roles/dropdown",
-    SIGNUP: "/api/tenants/signup"
+    SIGNUP: "/api/tenants/signup",
+    OTPSEND: "/api/otp/send",
+    OTPVERIFY: "/api/otp/verify",
   },
   PROFILE: {
     CREATE: "/api/profile/upsert",  

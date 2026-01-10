@@ -1,3 +1,20 @@
+/**
+ * Copyright: © 2025 Payvance Innovation Pvt. Ltd.
+ *
+ * Organization: Payvance Innovation Pvt. Ltd.
+ *
+ * This is unpublished, proprietary, confidential source code of
+ * Payvance Innovation Pvt. Ltd.
+ *
+ **/
+
+/**
+ *
+ * author                version        date        change description
+ * Neha Tembhe           1.0.0         08/01/2026   Profile page component created
+ *
+ **/
+
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import VendorPersonalInfo from "./vendor/VendorPersonalInfo";
@@ -15,9 +32,7 @@ import { authServices } from "../../services/apiService";
 const ProfilePage = () => {
   const userId = useSelector((state) => state.auth.userId);
 
-  /* =========================
-     State
-     ========================= */
+  /* State variables for the profile page */
   const [vendorData, setVendorData] = useState({});
   const [caData, setCaData] = useState({});
   const [bankData, setBankData] = useState({});
@@ -26,33 +41,30 @@ const ProfilePage = () => {
   const [roles, setRoles] = useState([]);
   const [selectedRoleId, setSelectedRoleId] = useState(null);
 
+  /* Getting roles for the dropdown and passed this role to the payload while checkbox clicking */
   useEffect(() => {
   const fetchRoles = async () => {
     try {
       const response = await authServices.getRoles();
       const rolesData = response?.data || [];
       setRoles(rolesData);
-
-      // Default role = Vendor
       const vendorRole = rolesData.find(
         (role) => role.value === "Vendor"
       );
-
       if (vendorRole) {
-        setSelectedRoleId(vendorRole.code); // 4
+        setSelectedRoleId(vendorRole.code); 
       }
     } catch (error) {
       toast.error("Failed to fetch roles");
     }
   };
-
   fetchRoles();
 }, []);
 
 
-  /* =========================
-     Submit Handler
-     ========================= */
+  /* his function is used for the caling the api for the insertion of ca and vendor profile data 
+    Sends the status as inactive while data is sends
+  */
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -128,7 +140,6 @@ const ProfilePage = () => {
   return (
     <SuperAdminLayout>
       <form className="form-page" onSubmit={handleSubmit}>
-        {/* ✅ FIXED TITLE */}
         <h2 className="form-heading">Profile Details</h2>
 
         <div className="form-card">
@@ -150,24 +161,25 @@ const ProfilePage = () => {
             setBankData={setBankData}
           />
 
-          {/* ================= Toggle ================= */}
+          {/* ================= Toggle =================
+            if i clicked on the toggle then ca role is passed and if not clicked vendor role is passed
+          */}
          <div className="ca-checkbox-box">
           <label className="ca-checkbox-label">
             <input
               type="checkbox"
               checked={showCA}
               onChange={(e) => {
-  const isChecked = e.target.checked;
-  setShowCA(isChecked);
+              const isChecked = e.target.checked;
+              setShowCA(isChecked);
+              const role = roles.find((r) =>
+                isChecked ? r.value === "Chartered Accountant" : r.value === "Vendor"
+              );
 
-  const role = roles.find((r) =>
-    isChecked ? r.value === "Chartered Accountant" : r.value === "Vendor"
-  );
-
-  if (role) {
-    setSelectedRoleId(role.code); // 5 or 4
-  }
-}}
+              if (role) {
+                setSelectedRoleId(role.code); 
+              }
+            }}
 
             />
             <span className="ca-text">Is CA</span>
@@ -186,8 +198,8 @@ const ProfilePage = () => {
           <div className="profile-footer">
             <Button type="submit" text="Submit" />
           </div>
-        </div>
-      </form>
+        </div> 
+      </form> {/* End of the form*/}
     </SuperAdminLayout>
   );
 };

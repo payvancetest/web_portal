@@ -107,6 +107,79 @@
   color: #9F52D0;
   text-decoration: underline;
 }
+/* ============================= */
+/* Partner OTP Layout ONLY       */
+/* ============================= */
+
+.partner-otp-row {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.partner-otp-input {
+  width: 110%;
+}
+
+.partner-otp-btn-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 13px;
+}
+
+.partner-otp-btn {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #7E56E4, #BF4FBB);
+  color: #fff;
+  border: none;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.partner-otp-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.partner-otp-verified {
+  color: #22c55e;
+  font-size: 13px;
+  font-weight: 600;
+}
+/* Cancel button inside OTP modal */
+.partner-otp-cancel {
+  margin-top: 10px;
+  background: none;
+  border: none;
+  color: #7E56E4;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.partner-otp-cancel:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .partner-otp-row {
+    grid-template-columns: 1fr;
+  }
+
+  .partner-otp-btn-wrapper {
+    padding-top: 0;
+  }
+
+  .partner-otp-btn {
+    width: 100%;
+  }
+}
 
 /* ===============================
    Responsive

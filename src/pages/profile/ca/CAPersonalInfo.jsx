@@ -1,3 +1,20 @@
+/**
+ * Copyright: © 2025 Payvance Innovation Pvt. Ltd.
+ *
+ * Organization: Payvance Innovation Pvt. Ltd.
+ *
+ * This is unpublished, proprietary, confidential source code of
+ * Payvance Innovation Pvt. Ltd.
+ *
+ **/
+
+/**
+ *
+ * author                version        date        change description
+ * Neha Tembhe           1.0.0         07/01/2026   CA information component created
+ *
+ **/
+
 import InputField from "../../../components/common/inputfield/InputField";
 import OptionInputBox from "../../../components/common/optioninputbox/OptionInputBox";
 import formConfig from "../../../config/formConfig";
@@ -15,9 +32,8 @@ const CAPersonalInfo = ({ caData, setCaData }) => {
     }
   };
 
-  // Separate handler for OptionInputBox to handle event object
+  /* Separate handler for OptionInputBox to handle event object */
   const handleOptionChange = (field, value) => {
-    // If value is an object with target, extract the value
     const actualValue = value?.target?.value ? value.target.value : value;
     setCaData((prev) => ({ ...prev, [field]: actualValue }));
   };
@@ -89,8 +105,8 @@ const CAPersonalInfo = ({ caData, setCaData }) => {
           max={50}
           required
         />       
-      </div>
-    </div>
+      </div> { /* End of second row*/}
+    </div> 
   );
 };
 

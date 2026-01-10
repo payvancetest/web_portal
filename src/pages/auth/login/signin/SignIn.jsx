@@ -46,17 +46,24 @@ const SignIn = () => {
   const [fullName, setFullName] = useState("");
   const [remember, setRemember] = useState(false);
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [roleId, setRoleId] = useState(null);
   const [tenantAdminRole, setTenantAdminRole] = useState(null);
+  const [isOtpModalOpen, setIsOtpModalOpen] = useState(false);
+const [otp, setOtp] = useState(Array(6).fill(""));
+
+const [otpSent, setOtpSent] = useState(false);
+const [otpVerified, setOtpVerified] = useState(false);
+const [otpLoading, setOtpLoading] = useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
+  /* This useeffect is used for the getting roles from the dropdown
+     Set the role tenenet admin
+  */
   useEffect(() => {
   const fetchRoles = async () => {
     try {
       const response = await authServices.getRoles();
       const roles = response?.data || [];
-
       const tenantAdmin = roles.find(
         (role) => role.value === "Tenant Admin"
       );
@@ -65,12 +72,78 @@ const SignIn = () => {
       toast.error("Failed to fetch roles");
     }
   };
-
   fetchRoles();
 }, []);
 
+const handleSendOtp = async () => {
+  if (!mobileNumber || mobileNumber.length !== 10) {
+    toast.error("Enter valid mobile number");
+    return;
+  }
 
-/* Handle login button click for the sign in form */
+  try {
+    setOtpLoading(true);
+    await authServices.otpsend(mobileNumber);
+    toast.success("OTP sent successfully");
+    setOtpSent(true);
+    setIsOtpModalOpen(true);
+  } catch (error) {
+    toast.error(error?.response?.data || "Failed to send OTP");
+  } finally {
+    setOtpLoading(false);
+  }
+};
+
+
+
+const handleVerifyOtp = async () => {
+  const otpValue = otp.join("");
+
+if (otpValue.length !== 6) {
+  toast.error("Enter valid OTP");
+  return;
+}
+
+
+  try {
+    setOtpLoading(true);
+    await authServices.otpverify({
+  mobile: mobileNumber,
+  otp: otpValue,
+});
+    toast.success("OTP verified successfully");
+    setOtpVerified(true);
+    setIsOtpModalOpen(false);
+  } catch (error) {
+    toast.error(error?.response?.data || "Invalid OTP");
+  } finally {
+    setOtpLoading(false);
+  }
+};
+
+const handleOtpChange = (value, index) => {
+  if (!/^\d?$/.test(value)) return; // allow only single digit
+
+  const newOtp = [...otp];
+  newOtp[index] = value;
+  setOtp(newOtp);
+
+  // auto focus next box
+  if (value && index < 5) {
+    document.getElementById(`otp-${index + 1}`)?.focus();
+  }
+};
+
+const handleOtpKeyDown = (e, index) => {
+  if (e.key === "Backspace" && !otp[index] && index > 0) {
+    document.getElementById(`otp-${index - 1}`)?.focus();
+  }
+};
+
+
+/* Handle login button click for the sign in form
+   if role=2 (tenent admin) then it redirect to the dashboard otherwise profile page
+*/
 const handleLogin = async () => {
   if (!email || !password) return;
   try {
@@ -113,10 +186,8 @@ const handleSignup = async () => {
     email: email,
     password: password,
     phone: mobileNumber,
-    role: tenantAdminRole.code, // ✅ 2
-    // roleName: tenantAdminRole.value (ONLY if backend needs it)
+    role: tenantAdminRole.code, 
   };
-
   try {
     const response = await authServices.signup(payload);
     toast.success(response.data || "Registered successfully. Verify email.");
@@ -127,9 +198,6 @@ const handleSignup = async () => {
     );
   }
 };
-
-
-
 
 /* State to control display of sign up panel */
   const [showRegister, setShowRegister] = useState(false);
@@ -240,14 +308,36 @@ const handleSignup = async () => {
               validationType="NAME"
               max={50}
             />
-            <InputField
-              label={formConfig.signin.mobileno.label}
-              type="tel" 
-              value={mobileNumber} 
-              onChange={(e) => setMobileNumber(e.target.value)}
-              name="mobileNumber"
-              validationType="MOBILE"
-            />
+           <div className="form-group otp-row">
+  <div className="otp-input-col">
+    <InputField
+      label={formConfig.signin.mobileno.label}
+      type="tel"
+      value={mobileNumber}
+      onChange={(e) => setMobileNumber(e.target.value)}
+      name="mobileNumber"
+      validationType="MOBILE"
+      disabled={otpVerified}
+    />
+  </div>
+
+  <div className="otp-btn-col">
+    {!otpVerified ? (
+      <button
+        type="button"
+        className="otp-btn"
+        onClick={handleSendOtp}
+        disabled={otpLoading}
+      >
+        {otpSent ? "Resend OTP" : "Send OTP"}
+      </button>
+    ) : (
+      <span className="otp-verified">✔ Verified</span>
+    )}
+  </div>
+</div>
+
+
             <InputField 
               label={formConfig.signin.email.label} 
               type="email" 
@@ -280,7 +370,7 @@ const handleSignup = async () => {
           </div>
             
             <div className="signin-submit">
-              <Button text="Create Account" onClick={handleSignup} />
+              <Button text="Create Account" onClick={handleSignup} disabled={!otpVerified} />
 
             </div>
             <div className="signup-back">
@@ -290,13 +380,52 @@ const handleSignup = async () => {
               <Link to="/partnerwithus" className="forgot">
                 Partner with us
               </Link>
-            </div>
-            
+            </div>           
             </div>
           </div>
           {/* signup inner container end */}
         </div>
         {/* signup panel end */}
+        {isOtpModalOpen && (
+  <div className="otp-modal-overlay">
+    <div className="otp-modal">
+      <h3>Verify OTP</h3>
+      <p>Enter the 6-digit OTP sent to</p>
+      <strong>+91 {mobileNumber}</strong>
+
+     <div className="otp-box-wrapper">
+  {otp.map((digit, index) => (
+    <input
+      key={index}
+      id={`otp-${index}`}
+      type="text"
+      maxLength="1"
+      value={digit}
+      onChange={(e) => handleOtpChange(e.target.value, index)}
+      onKeyDown={(e) => handleOtpKeyDown(e, index)}
+      className="otp-box"
+    />
+  ))}
+</div>
+
+
+      <div className="otp-actions">
+        <Button
+          text="Verify OTP"
+          onClick={handleVerifyOtp}
+          disabled={otpLoading}
+        />
+        <button
+          className="forgot"
+          onClick={() => setIsOtpModalOpen(false)}
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+)}
+
       </div> {/* signin card end */}
     </div>
     // signin wrapper end
