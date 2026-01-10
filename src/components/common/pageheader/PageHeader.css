@@ -1,9 +1,6 @@
 /* src/components/common/pageheader/PageHeader.css */
 
-/* page header */
-.page-header {
-  margin-bottom: 21px;
-}
+
 /* page header content */
 .page-header-content {
   display: flex;

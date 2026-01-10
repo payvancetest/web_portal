@@ -38,16 +38,18 @@ const SubscriptionCard = ({
       {/* ---------- Pricing Section ---------- */}
       {/* Displays price and billing period */}
       <div className="subscription-card-pricing">
-        <h2 className="subscription-card-price">₹{price}</h2>
-        <p className="subscription-card-period">{period}</p>
-      </div>
+        <div className="subscription-pricing-info">
+          <h2 className="subscription-card-price">₹{price}</h2>
+          <p className="subscription-card-period">{period}</p>
+        </div>
 
-      {/* ---------- Stats Section ---------- */}
-      {/* Displays key metrics like code */}
-      <div className="subscription-card-stats">
-        <div className="subscription-stat-item">
-          <span className="subscription-stat-label">CODE</span>
-          <span className="subscription-stat-value">{stats.code}</span>
+        {/* ---------- Stats Section ---------- */}
+        {/* Displays key metrics like code */}
+        <div className="subscription-card-stats">
+          <div className="subscription-stat-item">
+            <span className="subscription-stat-label">CODE</span>
+            <span className="subscription-stat-value">{stats.code}</span>
+          </div>
         </div>
       </div>
 

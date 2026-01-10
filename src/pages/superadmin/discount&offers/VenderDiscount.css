@@ -23,6 +23,15 @@
     flex-direction: column;
 }
 
+/* Table borders */
+.vendor-discount-data-table,
+.referral-config-data-table,
+.offer-management-data-table {
+    border: 1px solid var(--border-color, #e0e0e0);
+    border-radius: var(--border-radius-md, 8px);
+    overflow: hidden;
+}
+
 /* popup form centering */
 .form-row {
     display: flex;
