@@ -54,7 +54,7 @@ const Navbar = ({ isSidebarCollapsed }) => {
     }
     return {
       title: 'Dashboard',
-      menuItems: ['Subscription Plans', 'Add-on Plans']
+      menuItems: []
     };
   };
 
