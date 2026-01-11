@@ -26,6 +26,7 @@ import { authServices } from "../../../services/apiService";
 import { formConfig } from "../../../config/formConfig.js";
 import "./PartnerSignup.css";
 import useOtp from "../../../hooks/useOtp";
+import PaswordInputBox from "../../../components/common/inputfield/PaswordInputBox.jsx";
 
 
 
@@ -175,12 +176,11 @@ const PartnerSignup = () => {
             validationType="EMAIL"
           />
 
-          <InputField
+          <PaswordInputBox
             label={formConfig.signin.password.label}
             type="password"
             value={password}
-            classN="large"
-            onChange={(e) => setPassword(e.target.value)}
+           onChange={setPassword}
             validationType="PASSWORD"
           />
 

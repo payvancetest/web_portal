@@ -443,8 +443,6 @@ background: linear-gradient(
   }
 }
 
-
-
 @media (max-width: 600px) {
   .signin-card { margin: 12px; }
   .signin-left { padding: 20px 16px; }

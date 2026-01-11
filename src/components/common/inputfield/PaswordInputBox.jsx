@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./paswordInputBox.css";
-import { userFormConfig } from "../../Config/UserFormConfig";
-const PaswordInputBox = () => {
-  const [password, setPassword] = useState("");
+import { formConfig } from "../../../config/formConfig.js";
+
+const PaswordInputBox = ({ label, value, onChange }) => {
+  const inputRef = useRef(null);
+  const [showBox, setShowBox] = useState(false);
+  const [boxStyle, setBoxStyle] = useState({});
   const [validation, setValidation] = useState({
     length: false,
     uppercase: false,
@@ -10,60 +13,73 @@ const PaswordInputBox = () => {
     number: false,
     special: false,
   });
-  const [showBox, setShowBox] = useState(false);
-  const [isPasswordVisible] = useState(false);
 
-  const validatePassword = (value) => {
-    setPassword(value);
-
+  const validatePassword = (val) => {
+    onChange(val); // update parent state
     setValidation({
-      length: value.length >= 8,
-      uppercase: /[A-Z]/.test(value),
-      lowercase: /[a-z]/.test(value),
-      number: /[0-9]/.test(value),
-      special: /[\W_]/.test(value), // Checks for at least one special character
+      length: val.length >= 8,
+      uppercase: /[A-Z]/.test(val),
+      lowercase: /[a-z]/.test(val),
+      number: /[0-9]/.test(val),
+      special: /[\W_]/.test(val),
     });
   };
 
+  const handleFocus = () => {
+    if (!inputRef.current) return;
+    const rect = inputRef.current.getBoundingClientRect();
+    const boxWidth = 220;
+    const gap = 12;
+
+    let left = rect.right + gap;
+    if (left + boxWidth > window.innerWidth) left = rect.left - boxWidth - gap;
+
+    let top = rect.top;
+    if (top + 180 > window.innerHeight) top = window.innerHeight - 200;
+
+    setBoxStyle({ position: "fixed", top, left, zIndex: 999999 });
+    setShowBox(true);
+  };
+
+  const floating = value && value.length > 0; // label floats if there’s value
+
   return (
     <div className="password-wrapper">
-      {/* 🟢 Floating Validation Box */}
       {showBox && (
-        <div className="validation-box">
+        <div className="validation-box" style={boxStyle}>
           <ul>
             <li className={validation.lowercase ? "valid" : ""}>
-              {validation.lowercase ? "✔" : "⚫"} Lower-case
+              {validation.lowercase ? "✔" : "⚪"} Lower-case
             </li>
             <li className={validation.uppercase ? "valid" : ""}>
-              {validation.uppercase ? "✔" : "⚫"} Upper-case
+              {validation.uppercase ? "✔" : "⚪"} Upper-case
             </li>
             <li className={validation.number ? "valid" : ""}>
-              {validation.number ? "✔" : "⚫"} Number
+              {validation.number ? "✔" : "⚪"} Number
             </li>
             <li className={validation.special ? "valid" : ""}>
-              {validation.special ? "✔" : "⚫"} Special character
+              {validation.special ? "✔" : "⚪"} Special character
             </li>
             <li className={validation.length ? "valid" : ""}>
-              {validation.length ? "✔" : "⚫"} More than 8 characters
+              {validation.length ? "✔" : "⚪"} More than 8 characters
             </li>
           </ul>
         </div>
       )}
 
-      {/* 🔑 Password Input Field */}
-      <div className={`input-container `}>
+      {/* Input + label */}
+      <div className={`input-container ${floating ? "floating" : ""}`}>
         <input
-          className="InputField-input-field"
-          type={isPasswordVisible ? "text" : "password"}
-          label={userFormConfig.securitySettings.password.label}
-          value={password}
-          id="inputId"
+          ref={inputRef}
+          type="password"
+          value={value}
           onChange={(e) => validatePassword(e.target.value)}
-          onFocus={() => setShowBox(true)}
-          onBlur={() => setTimeout(() => setShowBox(false), 500)}
+          onFocus={handleFocus}
+          onBlur={() => setTimeout(() => setShowBox(false), 200)}
+          autoComplete="new-password"
         />
-        <label htmlFor="inputId">
-          Password
+        <label>
+          {label || formConfig.signin.password.label}
           <span className="required">*</span>
         </label>
       </div>

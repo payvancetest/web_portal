@@ -16,7 +16,7 @@
  *
  **/
 import { useState, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch} from "react-redux";
 import { authServices } from "../../../../services/apiService";
 import { toast } from "react-toastify";
 import Button from "../../../../components/common/button/Button.jsx";
@@ -30,7 +30,7 @@ import "./SignIn.css";
 import { login } from "../../../../redux/slices/authSlice";
 import { Link } from "react-router-dom";
 import useOtp from "../../../../hooks/useOtp.js";
-
+import PaswordInputBox from "../../../../components/common/inputfield/PaswordInputBox.jsx"
 
 const SignIn = () => {
   const {
@@ -308,11 +308,11 @@ const handleSignup = async () => {
               name="signupEmail"
               validationType="EMAIL"
             />
-            <InputField 
+            <PaswordInputBox 
               label={formConfig.signin.password.label} 
               type="password" 
               value={password} 
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={setPassword}
               name="signupPassword"
               validationType="PASSWORD"
             />
