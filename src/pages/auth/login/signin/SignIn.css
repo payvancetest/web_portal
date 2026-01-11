@@ -427,6 +427,14 @@ background: linear-gradient(
   box-shadow: 0 0 0 3px rgba(126, 86, 228, 0.15);
 }
 
+/* Disabled resend OTP (popup) */
+.disabled-link {
+  color: #9ca3af;           /* grey */
+  cursor: not-allowed;
+  pointer-events: none;
+  text-decoration: none;
+}
+
 /* Mobile friendly */
 @media (max-width: 600px) {
   .otp-box {

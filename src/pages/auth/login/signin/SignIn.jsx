@@ -49,6 +49,10 @@ const SignIn = () => {
   const [tenantAdminRole, setTenantAdminRole] = useState(null);
   const [isOtpModalOpen, setIsOtpModalOpen] = useState(false);
 const [otp, setOtp] = useState(Array(6).fill(""));
+const RESEND_TIME = 30;
+
+const [resendTimer, setResendTimer] = useState(0);
+const [canResend, setCanResend] = useState(true);
 
 const [otpSent, setOtpSent] = useState(false);
 const [otpVerified, setOtpVerified] = useState(false);
@@ -75,6 +79,22 @@ const [otpLoading, setOtpLoading] = useState(false);
   fetchRoles();
 }, []);
 
+useEffect(() => {
+  if (!isOtpModalOpen) return;
+
+  if (resendTimer === 0) {
+    setCanResend(true);
+    return;
+  }
+
+  const timer = setTimeout(() => {
+    setResendTimer((prev) => prev - 1);
+  }, 1000);
+
+  return () => clearTimeout(timer);
+}, [resendTimer, isOtpModalOpen]);
+
+
 const handleSendOtp = async () => {
   if (!mobileNumber || mobileNumber.length !== 10) {
     toast.error("Enter valid mobile number");
@@ -84,15 +104,23 @@ const handleSendOtp = async () => {
   try {
     setOtpLoading(true);
     await authServices.otpsend(mobileNumber);
+
     toast.success("OTP sent successfully");
+
     setOtpSent(true);
     setIsOtpModalOpen(true);
+    setOtp(Array(6).fill(""));
+
+    // 🔽 popup resend control
+    setResendTimer(RESEND_TIME);
+    setCanResend(false);
   } catch (error) {
     toast.error(error?.response?.data || "Failed to send OTP");
   } finally {
     setOtpLoading(false);
   }
 };
+
 
 
 
@@ -120,6 +148,26 @@ if (otpValue.length !== 6) {
     setOtpLoading(false);
   }
 };
+
+const handleResendOtp = async () => {
+  try {
+    setOtpLoading(true);
+    await authServices.otpsend(mobileNumber);
+
+    toast.success("OTP resent successfully");
+
+    setOtp(Array(6).fill(""));
+    setResendTimer(RESEND_TIME);
+    setCanResend(false);
+
+    document.getElementById("otp-0")?.focus();
+  } catch (error) {
+    toast.error(error?.response?.data || "Failed to resend OTP");
+  } finally {
+    setOtpLoading(false);
+  }
+};
+
 
 const handleOtpChange = (value, index) => {
   if (!/^\d?$/.test(value)) return; // allow only single digit
@@ -322,19 +370,20 @@ const handleSignup = async () => {
   </div>
 
   <div className="otp-btn-col">
-    {!otpVerified ? (
-      <button
-        type="button"
-        className="otp-btn"
-        onClick={handleSendOtp}
-        disabled={otpLoading}
-      >
-        {otpSent ? "Resend OTP" : "Send OTP"}
-      </button>
-    ) : (
-      <span className="otp-verified">✔ Verified</span>
-    )}
-  </div>
+  {!otpVerified ? (
+    <button
+      type="button"
+      className="otp-btn"
+      onClick={handleSendOtp}
+      disabled={otpLoading}
+    >
+      Send OTP
+    </button>
+  ) : (
+    <span className="otp-verified">✔ Verified</span>
+  )}
+</div>
+
 </div>
 
 
@@ -409,19 +458,33 @@ const handleSignup = async () => {
 </div>
 
 
-      <div className="otp-actions">
-        <Button
-          text="Verify OTP"
-          onClick={handleVerifyOtp}
-          disabled={otpLoading}
-        />
-        <button
-          className="forgot"
-          onClick={() => setIsOtpModalOpen(false)}
-        >
-          Cancel
-        </button>
-      </div>
+    <div className="otp-actions">
+  <Button
+    text="Verify OTP"
+    onClick={handleVerifyOtp}
+    disabled={otpLoading}
+  />
+
+ <button
+  className={`forgot ${!canResend ? "disabled-link" : ""}`}
+  disabled={!canResend || otpLoading}
+  onClick={handleResendOtp}
+>
+  {canResend
+    ? "Resend OTP"
+    : `Resend OTP in ${resendTimer}s`}
+</button>
+
+
+  <button
+    className="forgot"
+    onClick={() => setIsOtpModalOpen(false)}
+  >
+    Cancel
+  </button>
+</div>
+
+
     </div>
   </div>
 )}
