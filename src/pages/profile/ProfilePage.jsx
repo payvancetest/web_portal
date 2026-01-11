@@ -137,68 +137,76 @@ const ProfilePage = () => {
     }
   };
 
-  return (
-      <form className="form-page" onSubmit={handleSubmit}>
-        <h2 className="form-heading">Profile Details</h2>
+return (
+    <div className="form-page">
+      <form className="form-card" onSubmit={handleSubmit}>
+        
+        {/* Header with gradient title and subtitle */}
+        <h1 className="form-heading">Profile Details</h1>
+        <span className="form-subtitle">Complete your profile information</span>
+        <div className="gradient-line"></div>
 
-        <div className="form-card">
-          {/* ================= Vendor Section ================= */}
+        {/* Vendor Section - Single card, just a title */}
+        <div className="form-section">
           <VendorPersonalInfo
             vendorData={vendorData}
             setVendorData={setVendorData}
           />
+        </div>
 
-          {/* ================= Address ================= */}
+        {/* Address Section */}
+        <div className="form-section">
           <AddressDetails
             addressData={addressData}
             setAddressData={setAddressData}
           />
+        </div>
 
-          {/* ================= Bank ================= */}
+        {/* Bank Section */}
+        <div className="form-section">
           <BankDetails
             bankData={bankData}
             setBankData={setBankData}
           />
+        </div>
 
-          {/* ================= Toggle =================
-            if i clicked on the toggle then ca role is passed and if not clicked vendor role is passed
-          */}
-         <div className="ca-checkbox-box">
+        {/* CA Toggle Section */}
+        <div className="ca-checkbox-box">
           <label className="ca-checkbox-label">
             <input
               type="checkbox"
               checked={showCA}
               onChange={(e) => {
-              const isChecked = e.target.checked;
-              setShowCA(isChecked);
-              const role = roles.find((r) =>
-                isChecked ? r.value === "Chartered Accountant" : r.value === "Vendor"
-              );
-
-              if (role) {
-                setSelectedRoleId(role.code); 
-              }
-            }}
-
+                const isChecked = e.target.checked;
+                setShowCA(isChecked);
+                const role = roles.find((r) =>
+                  isChecked ? r.value === "Chartered Accountant" : r.value === "Vendor"
+                );
+                if (role) {
+                  setSelectedRoleId(role.code);
+                }
+              }}
             />
-            <span className="ca-text">Is CA</span>
+            <span className="ca-text">Is Chartered Accountant</span>
           </label>
         </div>
 
-          {/* ================= CA Section ================= */}
-          {showCA && (
+        {/* CA Section (conditionally shown) */}
+        {showCA && (
+          <div className="form-section">
             <CAPersonalInfo
               caData={caData}
               setCaData={setCaData}
             />
-          )}
-
-          {/* ================= Submit ================= */}
-          <div className="profile-footer">
-            <Button type="submit" text="Submit" />
           </div>
-        </div> 
-      </form> 
+        )}
+
+        {/* Submit Button */}
+       <div className="profile-footer">
+  <Button type="submit" text="Submit" />
+</div>
+      </form>
+    </div>
   );
 };
 

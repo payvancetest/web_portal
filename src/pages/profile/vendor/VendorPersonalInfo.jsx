@@ -56,10 +56,10 @@ const VendorPersonalInfo = ({ vendorData, setVendorData }) => {
           value={vendorData.vendorType || ""}
           onChange={handleOptionChange}
           options={[
-            { label: "Individual", value: "INDIVIDUAL" },
-            { label: "Proprietor", value: "PROPRIETOR" },
-            { label: "Partnership", value: "PARTNERSHIP" },
-            { label: "Company", value: "COMPANY" },
+            { label: "Individual", value: "Individual" },
+            { label: "Proprietor", value: "Proprietor" },
+            { label: "Partnership", value: "Partnership" },
+            { label: "Company", value: "Company" },
           ]}
           required
         />
