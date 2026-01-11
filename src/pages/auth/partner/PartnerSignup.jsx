@@ -26,7 +26,11 @@ import { authServices } from "../../../services/apiService";
 import { formConfig } from "../../../config/formConfig.js";
 import "./PartnerSignup.css";
 import useOtp from "../../../hooks/useOtp";
-const {
+
+
+
+const PartnerSignup = () => {
+  const {
   otp,
   otpVerified,
   otpLoading,
@@ -40,9 +44,6 @@ const {
   handleOtpChange,
   handleOtpKeyDown,
 } = useOtp();
-
-
-const PartnerSignup = () => {
   const { setTheme } = useTheme();
   const navigate = useNavigate();
 

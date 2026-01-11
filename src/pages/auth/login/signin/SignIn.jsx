@@ -30,7 +30,10 @@ import "./SignIn.css";
 import { login } from "../../../../redux/slices/authSlice";
 import { Link } from "react-router-dom";
 import useOtp from "../../../../hooks/useOtp.js";
-const {
+
+
+const SignIn = () => {
+  const {
   otp,
   otpVerified,
   otpLoading,
@@ -44,7 +47,6 @@ const {
   handleOtpChange,
   handleOtpKeyDown,
 } = useOtp();
-const SignIn = () => {
   const { setTheme } = useTheme();
 
   /* Set theme to light on component mount */
@@ -84,20 +86,7 @@ const SignIn = () => {
   fetchRoles();
 }, []);
 
-useEffect(() => {
-  if (!isOtpModalOpen) return;
 
-  if (resendTimer === 0) {
-    setCanResend(true);
-    return;
-  }
-
-  const timer = setTimeout(() => {
-    setResendTimer((prev) => prev - 1);
-  }, 1000);
-
-  return () => clearTimeout(timer);
-}, [resendTimer, isOtpModalOpen]);
 
 
 
