@@ -74,42 +74,48 @@ const PartnerSignup = () => {
   /* 
      Handle Partner Signup with the validation for the confirmed password
    */
-  const handleSignup = async () => {
-    if (
-      !fullName ||
-      !mobileNumber ||
-      !email ||
-      !password ||
-      !confirmPassword
-    ) {
-      toast.error("Please fill all required fields");
-      return;
-    }
+const handleSignup = async () => {
+  // Check OTP verification first
+  if (!otpVerified) {
+    toast.error("Please complete OTP verification");
+    return;
+  }
+  
+  if (
+    !fullName ||
+    !mobileNumber ||
+    !email ||
+    !password ||
+    !confirmPassword
+  ) {
+    toast.error("Please fill all required fields");
+    return;
+  }
 
-    if (password !== confirmPassword) {
-      toast.error("Confirm Password does not match Password");
-      return;
-    }
+  if (password !== confirmPassword) {
+    toast.error("Confirm Password does not match Password");
+    return;
+  }
 
-    const payload = {
-      name: fullName,
-      phone: mobileNumber,
-      email: email,
-      password: password,
-    };
-
-    try {
-      const response = await authServices.signup(payload);
-      toast.success(
-        response?.data || "Partner registered successfully. Please verify email."
-      );
-      navigate("/signin");
-    } catch (error) {
-      toast.error(
-        error?.response?.data || "Partner signup failed. Please try again."
-      );
-    }
+  const payload = {
+    name: fullName,
+    phone: mobileNumber,
+    email: email,
+    password: password,
   };
+
+  try {
+    const response = await authServices.signup(payload);
+    toast.success(
+      response?.data || "Partner registered successfully. Please verify email."
+    );
+    navigate("/signin");
+  } catch (error) {
+    toast.error(
+      error?.response?.data || "Partner signup failed. Please try again."
+    );
+  }
+};
 
   /* Return jsx for the partner wrapper */
   return (

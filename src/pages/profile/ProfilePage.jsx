@@ -21,12 +21,12 @@ import VendorPersonalInfo from "./vendor/VendorPersonalInfo";
 import CAPersonalInfo from "./ca/CAPersonalInfo";
 import BankDetails from "./common/BankDetails";
 import AddressDetails from "./common/AddressDetails";
-import SuperAdminLayout from "../../layouts/SuperAdminLayout";
 import Button from "../../components/common/button/Button";
 import { profileServices } from "../../services/apiService";
 import { toast } from "react-toastify";
 import { useEffect } from "react";
 import { authServices } from "../../services/apiService";
+
 
 
 const ProfilePage = () => {
@@ -138,7 +138,6 @@ const ProfilePage = () => {
   };
 
   return (
-    <SuperAdminLayout>
       <form className="form-page" onSubmit={handleSubmit}>
         <h2 className="form-heading">Profile Details</h2>
 
@@ -199,8 +198,7 @@ const ProfilePage = () => {
             <Button type="submit" text="Submit" />
           </div>
         </div> 
-      </form> {/* End of the form*/}
-    </SuperAdminLayout>
+      </form> 
   );
 };
 

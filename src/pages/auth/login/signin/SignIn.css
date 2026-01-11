@@ -455,4 +455,11 @@ background: linear-gradient(
   .social-btn { width: 32px; height: 32px; }
   .signin-right p { max-width: none; font-size: 14px; }
 }
+/* Style for disabled buttons */
+button:disabled,
+.button-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 

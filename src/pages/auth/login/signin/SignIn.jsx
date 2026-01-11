@@ -126,6 +126,12 @@ const handleLogin = async () => {
 
 /* Handle signup button click for the sign up form  */
 const handleSignup = async () => {
+  // Check OTP verification first
+  if (!otpVerified) {
+    toast.error("Please complete OTP verification");
+    return;
+  }
+  
   if (
     !fullName ||
     !email ||
