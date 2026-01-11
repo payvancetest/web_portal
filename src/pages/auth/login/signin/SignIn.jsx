@@ -29,7 +29,21 @@ import { formConfig } from "../../../../config/formConfig.js";
 import "./SignIn.css";
 import { login } from "../../../../redux/slices/authSlice";
 import { Link } from "react-router-dom";
-
+import useOtp from "../../../../hooks/useOtp.js";
+const {
+  otp,
+  otpVerified,
+  otpLoading,
+  showOtpModal,
+  resendTimer,
+  canResend,
+  sendOtp,
+  verifyOtp,
+  resendOtp,
+  cancelOtp,
+  handleOtpChange,
+  handleOtpKeyDown,
+} = useOtp();
 const SignIn = () => {
   const { setTheme } = useTheme();
 
@@ -47,16 +61,7 @@ const SignIn = () => {
   const [remember, setRemember] = useState(false);
   const [confirmPassword, setConfirmPassword] = useState("");
   const [tenantAdminRole, setTenantAdminRole] = useState(null);
-  const [isOtpModalOpen, setIsOtpModalOpen] = useState(false);
-const [otp, setOtp] = useState(Array(6).fill(""));
-const RESEND_TIME = 30;
-
-const [resendTimer, setResendTimer] = useState(0);
-const [canResend, setCanResend] = useState(true);
-
-const [otpSent, setOtpSent] = useState(false);
-const [otpVerified, setOtpVerified] = useState(false);
-const [otpLoading, setOtpLoading] = useState(false);
+  
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -95,98 +100,17 @@ useEffect(() => {
 }, [resendTimer, isOtpModalOpen]);
 
 
-const handleSendOtp = async () => {
-  if (!mobileNumber || mobileNumber.length !== 10) {
-    toast.error("Enter valid mobile number");
-    return;
-  }
-
-  try {
-    setOtpLoading(true);
-    await authServices.otpsend(mobileNumber);
-
-    toast.success("OTP sent successfully");
-
-    setOtpSent(true);
-    setIsOtpModalOpen(true);
-    setOtp(Array(6).fill(""));
-
-    // 🔽 popup resend control
-    setResendTimer(RESEND_TIME);
-    setCanResend(false);
-  } catch (error) {
-    toast.error(error?.response?.data || "Failed to send OTP");
-  } finally {
-    setOtpLoading(false);
-  }
-};
 
 
 
 
-const handleVerifyOtp = async () => {
-  const otpValue = otp.join("");
-
-if (otpValue.length !== 6) {
-  toast.error("Enter valid OTP");
-  return;
-}
 
 
-  try {
-    setOtpLoading(true);
-    await authServices.otpverify({
-  mobile: mobileNumber,
-  otp: otpValue,
-});
-    toast.success("OTP verified successfully");
-    setOtpVerified(true);
-    setIsOtpModalOpen(false);
-  } catch (error) {
-    toast.error(error?.response?.data || "Invalid OTP");
-  } finally {
-    setOtpLoading(false);
-  }
-};
-
-const handleResendOtp = async () => {
-  try {
-    setOtpLoading(true);
-    await authServices.otpsend(mobileNumber);
-
-    toast.success("OTP resent successfully");
-
-    setOtp(Array(6).fill(""));
-    setResendTimer(RESEND_TIME);
-    setCanResend(false);
-
-    document.getElementById("otp-0")?.focus();
-  } catch (error) {
-    toast.error(error?.response?.data || "Failed to resend OTP");
-  } finally {
-    setOtpLoading(false);
-  }
-};
 
 
-const handleOtpChange = (value, index) => {
-  if (!/^\d?$/.test(value)) return; // allow only single digit
 
-  const newOtp = [...otp];
-  newOtp[index] = value;
-  setOtp(newOtp);
 
-  // auto focus next box
-  if (value && index < 5) {
-    document.getElementById(`otp-${index + 1}`)?.focus();
-  }
-};
 
-const handleOtpKeyDown = (e, index) => {
-  if (e.key === "Backspace" && !otp[index] && index > 0) {
-    document.getElementById(`otp-${index - 1}`)?.focus();
-  }
-};
 
 
 /* Handle login button click for the sign in form
@@ -374,7 +298,7 @@ const handleSignup = async () => {
     <button
       type="button"
       className="otp-btn"
-      onClick={handleSendOtp}
+      onClick={() => sendOtp(mobileNumber)}
       disabled={otpLoading}
     >
       Send OTP
@@ -435,7 +359,7 @@ const handleSignup = async () => {
           {/* signup inner container end */}
         </div>
         {/* signup panel end */}
-        {isOtpModalOpen && (
+        {showOtpModal && (
   <div className="otp-modal-overlay">
     <div className="otp-modal">
       <h3>Verify OTP</h3>
@@ -461,14 +385,14 @@ const handleSignup = async () => {
     <div className="otp-actions">
   <Button
     text="Verify OTP"
-    onClick={handleVerifyOtp}
+   onClick={() => verifyOtp(mobileNumber)}
     disabled={otpLoading}
   />
 
  <button
   className={`forgot ${!canResend ? "disabled-link" : ""}`}
   disabled={!canResend || otpLoading}
-  onClick={handleResendOtp}
+  onClick={() => resendOtp(mobileNumber)}
 >
   {canResend
     ? "Resend OTP"
@@ -476,12 +400,9 @@ const handleSignup = async () => {
 </button>
 
 
-  <button
-    className="forgot"
-    onClick={() => setIsOtpModalOpen(false)}
-  >
-    Cancel
-  </button>
+  <button className="forgot" onClick={cancelOtp}>
+  Cancel
+</button>
 </div>
 
 

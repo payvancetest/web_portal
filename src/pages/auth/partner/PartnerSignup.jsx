@@ -25,6 +25,22 @@ import { useTheme } from "../../../context/ThemeContext.jsx";
 import { authServices } from "../../../services/apiService";
 import { formConfig } from "../../../config/formConfig.js";
 import "./PartnerSignup.css";
+import useOtp from "../../../hooks/useOtp";
+const {
+  otp,
+  otpVerified,
+  otpLoading,
+  showOtpModal,
+  resendTimer,
+  canResend,
+  sendOtp,
+  verifyOtp,
+  resendOtp,
+  cancelOtp,
+  handleOtpChange,
+  handleOtpKeyDown,
+} = useOtp();
+
 
 const PartnerSignup = () => {
   const { setTheme } = useTheme();
@@ -41,116 +57,17 @@ const PartnerSignup = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [otp, setOtp] = useState(Array(6).fill(""));
-const [otpSent, setOtpSent] = useState(false);
-const [otpVerified, setOtpVerified] = useState(false);
-const [otpLoading, setOtpLoading] = useState(false);
-const [showOtpModal, setShowOtpModal] = useState(false);
-const RESEND_TIME = 30;
-const [resendTimer, setResendTimer] = useState(0);
-const [canResend, setCanResend] = useState(false);
+  
 
-useEffect(() => {
-  if (!showOtpModal) return;
 
-  if (resendTimer === 0) {
-    setCanResend(true);
-    return;
-  }
 
-  const timer = setTimeout(() => {
-    setResendTimer((prev) => prev - 1);
-  }, 1000);
 
-  return () => clearTimeout(timer);
-}, [resendTimer, showOtpModal]);
 
-const handleSendOtp = async () => {
-  if (!mobileNumber || mobileNumber.length !== 10) {
-    toast.error("Enter valid mobile number");
-    return;
-  }
 
-  try {
-    setOtpLoading(true);
-    await authServices.otpsend(mobileNumber); // query param
-    toast.success("OTP sent successfully");
-   setOtpSent(true);
-setShowOtpModal(true);
-setOtp(Array(6).fill(""));
 
-setResendTimer(RESEND_TIME);
-setCanResend(false);
 
-  } catch (error) {
-    toast.error(error?.response?.data || "Failed to send OTP");
-  } finally {
-    setOtpLoading(false);
-  }
-};
 
-const handleVerifyOtp = async () => {
-  const otpValue = otp.join("");
 
-  if (otpValue.length !== 6) {
-    toast.error("Enter valid OTP");
-    return;
-  }
-
-  try {
-    setOtpLoading(true);
-    await authServices.otpverify({ mobile: mobileNumber, otp: otpValue });
-    toast.success("OTP verified successfully");
-    setOtpVerified(true);
-    setShowOtpModal(false);
-  } catch (error) {
-    toast.error(error?.response?.data || "Invalid OTP");
-  } finally {
-    setOtpLoading(false);
-  }
-};
-
-const handleResendOtp = async () => {
-  try {
-    setOtpLoading(true);
-    await authServices.otpsend(mobileNumber);
-
-    toast.success("OTP resent successfully");
-
-    setOtp(Array(6).fill(""));
-    setResendTimer(RESEND_TIME);
-    setCanResend(false);
-
-    document.getElementById("otp-0")?.focus();
-  } catch (error) {
-    toast.error(error?.response?.data || "Failed to resend OTP");
-  } finally {
-    setOtpLoading(false);
-  }
-};
-
-const handleOtpChange = (value, index) => {
-  if (!/^\d?$/.test(value)) return;
-
-  const newOtp = [...otp];
-  newOtp[index] = value;
-  setOtp(newOtp);
-
-  if (value && index < 5) {
-    document.getElementById(`otp-${index + 1}`)?.focus();
-  }
-};
-
-const handleOtpKeyDown = (e, index) => {
-  if (e.key === "Backspace" && !otp[index] && index > 0) {
-    document.getElementById(`otp-${index - 1}`)?.focus();
-  }
-};
-
-const handleCancelOtp = () => {
-  setShowOtpModal(false);
-  setOtp(Array(6).fill("")); // clear OTP boxes
-};
 
   /* 
      Handle Partner Signup with the validation for the confirmed password
@@ -230,14 +147,15 @@ const handleCancelOtp = () => {
 
   <div className="partner-otp-btn-wrapper">
     {!otpVerified ? (
-      <button
+     <button
   type="button"
   className="partner-otp-btn"
-  onClick={handleSendOtp}
+  onClick={() => sendOtp(mobileNumber)}
   disabled={otpLoading}
 >
   Send OTP
 </button>
+
 
     ) : (
       <span className="partner-otp-verified">✔ Verified</span>
@@ -316,15 +234,16 @@ const handleCancelOtp = () => {
 
       <div className="otp-actions">
   <Button
-    text="Verify OTP"
-    onClick={handleVerifyOtp}
-    disabled={otpLoading}
-  />
+  text="Verify OTP"
+  onClick={() => verifyOtp(mobileNumber)}
+  disabled={otpLoading}
+/>
 
- <button
+
+<button
   className={`forgot ${!canResend ? "disabled-link" : ""}`}
   disabled={!canResend || otpLoading}
-  onClick={handleResendOtp}
+  onClick={() => resendOtp(mobileNumber)}
 >
   {canResend
     ? "Resend OTP"
@@ -332,12 +251,11 @@ const handleCancelOtp = () => {
 </button>
 
 
-  <button
-    className="forgot"
-    onClick={handleCancelOtp}
-  >
-    Cancel
-  </button>
+
+  <button className="forgot" onClick={cancelOtp}>
+  Cancel
+</button>
+
 </div>
     </div>
   </div>
