@@ -16,51 +16,68 @@
  *
  **/
 import { useState, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch} from "react-redux";
 import { authServices } from "../../../../services/apiService";
 import { toast } from "react-toastify";
 import Button from "../../../../components/common/button/Button.jsx";
 import Checkbox from "../../../../components/common/checkbox/Checkbox.jsx";
 import Footer from "../../../../components/common/footer/Footer.jsx";
 import InputField from "../../../../components/common/inputfield/InputField.jsx";
-import OptionInputBox from "../../../../components/common/optioninputbox/OptionInputBox.jsx";
 import { useTheme } from "../../../../context/ThemeContext.jsx";
 import { useNavigate } from 'react-router-dom';
 import { formConfig } from "../../../../config/formConfig.js";
-// import login action from authSlice
-import { login } from "../../../../redux/slices/authSlice";
-
 import "./SignIn.css";
+import { login } from "../../../../redux/slices/authSlice";
+import { Link } from "react-router-dom";
+import useOtp from "../../../../hooks/useOtp.js";
+import PaswordInputBox from "../../../../components/common/inputfield/PaswordInputBox.jsx"
 
 const SignIn = () => {
+  const {
+  otp,
+  otpVerified,
+  otpLoading,
+  showOtpModal,
+  resendTimer,
+  canResend,
+  sendOtp,
+  verifyOtp,
+  resendOtp,
+  cancelOtp,
+  handleOtpChange,
+  handleOtpKeyDown,
+} = useOtp();
   const { setTheme } = useTheme();
 
   /* Set theme to light on component mount */
   useEffect(() => {
     setTheme("light");
   }, []);
+
   
 /* State variables for form fields and UI control */
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");
-  const [roles, setRoles] = useState([]);
-  const [type, setType] = useState(""); 
   const [fullName, setFullName] = useState("");
-  const [organizationName, setOrganizationName] = useState("");
   const [remember, setRemember] = useState(false);
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [tenantAdminRole, setTenantAdminRole] = useState(null);
   const dispatch = useDispatch();
-  const { loading, error } = useSelector((state) => state.auth);
   const navigate = useNavigate();
 
-  /* Fetch roles on component mount 
-     called only once when component mounts
+  /* This useeffect is used for the getting roles from the dropdown
+     Set the role tenenet admin
   */
-useEffect(() => {
+  useEffect(() => {
   const fetchRoles = async () => {
     try {
       const response = await authServices.getRoles();
-      setRoles(response?.data || []);
+      const roles = response?.data || [];
+      const tenantAdmin = roles.find(
+        (role) => role.value === "Tenant Admin"
+      );
+      setTenantAdminRole(tenantAdmin); 
     } catch {
       toast.error("Failed to fetch roles");
     }
@@ -68,20 +85,20 @@ useEffect(() => {
   fetchRoles();
 }, []);
 
-/* Handle login button click for the sign in form */
-// login action and navigate based on role
+/* Handle login button click for the sign in form
+   if role=2 (tenent admin) then it redirect to the dashboard otherwise profile page
+*/
 const handleLogin = async () => {
   if (!email || !password) return;
   try {
      const result = await dispatch(
       login({ username: email, password })
     ).unwrap();
- 
     const roleId = result.roleId;
-    if (roleId === 4 || roleId === 5) {
-      navigate("/profile");
-    } else {
+    if (roleId === 2) {
       navigate("/dashboard");
+    } else {
+      navigate("/profile");
     }
   } catch (error) {
     toast.error(error.response.data || "Login failed. Please try again.");
@@ -90,45 +107,42 @@ const handleLogin = async () => {
 
 /* Handle signup button click for the sign up form  */
 const handleSignup = async () => {
+  // Check OTP verification first
+  if (!otpVerified) {
+    toast.error("Please complete OTP verification");
+    return;
+  }
   if (
     !fullName ||
     !email ||
     !password ||
     !mobileNumber ||
-    !organizationName ||
-    !type
+    !confirmPassword
   ) {
     toast.error("Please fill all required fields");
     return;
   }
-
+  if (password !== confirmPassword) {
+    toast.error("Confirm Password does not match Password");
+    return;
+  }
   const payload = {
-    name: fullName,         
+    name: fullName,
     email: email,
     password: password,
-    phone: mobileNumber,     
-    orgName: organizationName, 
-    role: type,              
+    phone: mobileNumber,
+    role: tenantAdminRole.code, 
   };
   try {
     const response = await authServices.signup(payload);
     toast.success(response.data || "Registered successfully. Verify email.");
     setShowRegister(false);
-    setFullName("");
-    setEmail("");
-    setPassword("");
-    setMobileNumber("");
-    setOrganizationName("");
-    setType("");
-
   } catch (error) {
     toast.error(
-     error.response.data ||
-      "Signup failed. Please try again."
+      error?.response?.data || "Signup failed. Please try again."
     );
   }
 };
-
 
 /* State to control display of sign up panel */
   const [showRegister, setShowRegister] = useState(false);
@@ -239,22 +253,33 @@ const handleSignup = async () => {
               validationType="NAME"
               max={50}
             />
-            <InputField
-              label={formConfig.signin.mobileno.label}
-              type="tel" 
-              value={mobileNumber} 
-              onChange={(e) => setMobileNumber(e.target.value)}
-              name="mobileNumber"
-              validationType="MOBILE"
-            />
-             <InputField 
-              label={formConfig.signin.organization.label}
-              type="tel" 
-              value={organizationName} 
-              onChange={(e) => setOrganizationName(e.target.value)}
-              max={50}
-              validationType="ALPHANUMERIC"
-            />
+           <div className="form-group otp-row">
+            <div className="otp-input-col">
+              <InputField
+                label={formConfig.signin.mobileno.label}
+                type="tel"
+                value={mobileNumber}
+                onChange={(e) => setMobileNumber(e.target.value)}
+                name="mobileNumber"
+                validationType="MOBILE"
+                disabled={otpVerified}
+              />
+            </div>
+            <div className="otp-btn-col">
+            {!otpVerified ? (
+              <button
+                type="button"
+                className="otp-btn"
+                onClick={() => sendOtp(mobileNumber)}
+                disabled={otpLoading}
+              >
+                Send OTP
+              </button>
+            ) : (
+              <span className="otp-verified">✔ Verified</span>
+            )}
+          </div>
+          </div>
             <InputField 
               label={formConfig.signin.email.label} 
               type="email" 
@@ -263,24 +288,23 @@ const handleSignup = async () => {
               name="signupEmail"
               validationType="EMAIL"
             />
-            <InputField 
+            <PaswordInputBox 
               label={formConfig.signin.password.label} 
               type="password" 
               value={password} 
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={setPassword}
               name="signupPassword"
               validationType="PASSWORD"
             />
-          
-             <OptionInputBox
-              label={formConfig.signin.role.label}
-              name="role"
-              value={type}
-              classN="large"
-              options={roles}
-              onChange={(e) => setType(e.target.value)}
-            />
-         
+            <InputField 
+              label={formConfig.signin.confirmPassword.label}
+              type="password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              name="confirmPassword"
+              validationType="PASSWORD"
+            />         
+       
            <div className="signin-divider">
             <span className="line"></span>
             <span className="or-text">Create Account and Start Your Journey</span>
@@ -288,20 +312,69 @@ const handleSignup = async () => {
           </div>
             
             <div className="signin-submit">
-              <Button text="Create Account" onClick={handleSignup} />
+              <Button text="Create Account" onClick={handleSignup} disabled={!otpVerified} />
 
             </div>
             <div className="signup-back">
               <button type="button" className="forgot" onClick={handleBackToSignIn}>Back to Sign In</button>
-              <Footer>PayVance Innovations Private Limited © 2025</Footer>  
+              <Footer>PayVance Innovations Private Limited © 2025</Footer> 
+              <div className="partner-link">
+              <Link to="/partnerwithus" className="forgot">
+                Partner with us
+              </Link>
+            </div>           
             </div>
           </div>
           {/* signup inner container end */}
         </div>
         {/* signup panel end */}
+        {showOtpModal && (
+       <div className="otp-modal-overlay">
+      <div className="otp-modal">
+      <h3>Verify OTP</h3>
+      <p>Enter the 6-digit OTP sent to</p>
+      <strong>+91 {mobileNumber}</strong>
+
+     <div className="otp-box-wrapper">
+      {otp.map((digit, index) => (
+        <input
+          key={index}
+          id={`otp-${index}`}
+          type="text"
+          maxLength="1"
+          value={digit}
+          onChange={(e) => handleOtpChange(e.target.value, index)}
+          onKeyDown={(e) => handleOtpKeyDown(e, index)}
+          className="otp-box"
+        />
+      ))}
+    </div>
+
+    <div className="otp-actions">
+      <Button
+        text="Verify OTP"
+      onClick={() => verifyOtp(mobileNumber)}
+        disabled={otpLoading}
+      />
+      <button
+        className={`forgot ${!canResend ? "disabled-link" : ""}`}
+        disabled={!canResend || otpLoading}
+        onClick={() => resendOtp(mobileNumber)}
+      >
+        {canResend
+          ? "Resend OTP"
+          : `Resend OTP in ${resendTimer}s`}
+      </button>
+          <button className="forgot" onClick={cancelOtp}>
+          Cancel
+        </button>
+        </div>
+            </div>
+          </div>
+        )}
+
       </div> {/* signin card end */}
     </div>
-    // signin wrapper end
   );
 };
 

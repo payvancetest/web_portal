@@ -124,7 +124,7 @@ label.InputField-input-label {
   outline: none;
   border: 2px solid var(--primary-color);
   box-shadow: 0 0 5px var(--primary-color);
-  background-color: var(--input-focus);
+  background-color: var(-- --primary-100);
 }
 
 .InputField-input-field:disabled,

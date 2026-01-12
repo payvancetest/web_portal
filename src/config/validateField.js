@@ -20,9 +20,11 @@ export const VALIDATION_PATTERNS = {
   
   // Name validation (letters, spaces, and basic punctuation)
   NAME: {
-    pattern: /^[a-zA-Z\s\-'\.]+$/,
-    message: "Name can only contain letters, spaces, hyphens, apostrophes, and periods"
-  },
+  pattern: /^[a-zA-Z\s\-'\.]*$/,
+  message:
+    "Name can only contain letters, spaces, hyphens, apostrophes, and periods",
+},
+
   
   // Mobile number validation (10 digits)
  MOBILE: {
@@ -75,10 +77,9 @@ export const VALIDATION_PATTERNS = {
     message: "Account number must be between 9 and 20 digits",
   },
   ALPHABETS_AND_SPACE: {
-    pattern: /^[A-Za-z\s]*$/,
-    message: "Only alphabets and spaces allowed",
+  pattern: /^[A-Za-z\s]*$/,
+  message: "Only alphabets and spaces allowed",
   },
-
   GRADE: {
     pattern: /^[A-F][+-]?$/,
     message:

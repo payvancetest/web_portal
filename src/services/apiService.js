@@ -34,6 +34,24 @@ export const authServices = {
     api.post(API_ENDPOINTS.AUTH.LOGIN, {email, password }),
   getRoles: () => api.get(API_ENDPOINTS.AUTH.ROLE),
   signup: (data) => api.post(API_ENDPOINTS.AUTH.SIGNUP, data),
+   otpsend: (mobile) =>
+    api.post(API_ENDPOINTS.AUTH.OTPSEND, null, {
+      params: { mobile },
+    }),
+
+  otpverify: ({ mobile, otp }) =>
+    api.post(API_ENDPOINTS.AUTH.OTPVERIFY, null, {
+      params: { mobile, otp },
+    }),
+};
+
+export const profileServices = {
+  createOrUpdateProfile: (data, roleId) =>
+    api.post(API_ENDPOINTS.PROFILE.CREATE, data, {
+      headers: {
+        ROLE_ID: roleId, // ✅ REQUIRED BY BACKEND
+      },
+    }),
 };
 
 // ======================================
