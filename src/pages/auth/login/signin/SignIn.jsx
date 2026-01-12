@@ -79,7 +79,7 @@ const handleLogin = async () => {
  
     const roleId = result.roleId;
     if (roleId === 4 || roleId === 5) {
-      navigate("/profie");
+      navigate("/vendorDashboard");
     } else {
       navigate("/dashboard");
     }
