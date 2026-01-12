@@ -253,7 +253,8 @@
   border-radius: 20px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   padding: 11px;
-  margin-top: 5px;
+  /* added margin-top */
+  margin-top: 3rem;
 }
 
 .date-picker-container {

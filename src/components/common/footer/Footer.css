@@ -3,7 +3,9 @@
    ===============================
     /* This footer width of the page and stays at the bottom */
 .footer {
-  width: 113%;
+  /* the width should be 100 % of the parent container */
+  width: 100%;
+  padding: 2px 0;
   color: var(--text-quaternary);
   font-size: 12px;
   text-align: center;
@@ -16,5 +18,7 @@
     Tablet & Small Desktop View
    =============================== */
 @media (max-width: 600px) {
-  .footer { font-size: 12px; }
+  .footer {
+    font-size: 12px;
+  }
 }

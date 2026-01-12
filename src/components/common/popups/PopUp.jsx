@@ -11,6 +11,7 @@ import './PopUp.css';
  * - onClose (function): Callback fired when popup closes
  * - children (node): Popup content/body
  * - title (string): Optional popup header title
+ * - subtitle (string): Optional popup header subtitle
  * - showCloseButton (boolean): Toggles header close button
  * - closeOnBackdropClick (boolean): Enables closing when clicking outside popup
  * - size (string): Size variant - 'small' | 'medium' | 'large'
@@ -20,6 +21,7 @@ const PopUp = ({
   onClose, 
   children,
   title,
+  subtitle,
   showCloseButton = true,
   closeOnBackdropClick = true,
   size = 'medium' // default size
@@ -50,9 +52,17 @@ const PopUp = ({
         {title && (
           <div className="popup-header">
 
-            {/* Title Text */}
-            <h3 className="popup-title">{title}</h3>
-
+            {/* Title and Subtitle Container */}
+            <div className="popup-title-container">
+              {/* Title Text */}
+              <h3 className="popup-title">{title}</h3>
+              
+              {/* Subtitle Text (optional) */}
+              {subtitle && (
+                <p className="popup-subtitle">{subtitle}</p>
+              )}
+            </div>
+            
             {/* Close Button (optional) */}
             {showCloseButton && (
               <button 

@@ -40,3 +40,45 @@ export const LICENSE_KEYS_COLUMNS = [
   { accessorKey: 'createdAt', header: 'Created At', type: 'datetime', sortable: true, filterable: true, width: 150 },
   { accessorKey: 'updatedAt', header: 'Updated At', type: 'datetime', sortable: true, filterable: true, width: 150 },
 ];
+
+// ======================================
+// VENDOR DISCOUNT COLUMNS
+// ======================================
+export const VENDOR_DISCOUNT_COLUMNS = [
+  { accessorKey: 'id', header: 'ID', type: 'integer', sortable: true, filterable: true, width: 80 },
+  { accessorKey: 'name', header: 'Discount Name', type: 'text', sortable: true, filterable: true, width: 200 },
+  { accessorKey: 'type', header: 'Type', type: 'text', sortable: true, filterable: true, width: 120 },
+  { accessorKey: 'value', header: 'Value', type: 'amount', sortable: true, filterable: true, width: 120 },
+  { accessorKey: 'effectiveDate', header: 'Effective Date', type: 'date', sortable: true, filterable: true, width: 150 },
+];
+
+// ======================================
+// REFERRAL PROGRAM COLUMNS
+// ======================================
+export const REFERRAL_PROGRAM_COLUMNS = [
+  { accessorKey: 'id', header: 'ID', type: 'integer', sortable: true, filterable: true, width: 80 },
+  { accessorKey: 'code', header: 'Referral Code', type: 'text', sortable: true, filterable: true, width: 150 },
+  { accessorKey: 'name', header: 'Referral Name', type: 'text', sortable: true, filterable: true, width: 200 },
+  { accessorKey: 'rewardType', header: 'Reward Type', type: 'text', sortable: true, filterable: true, width: 120 },
+  { accessorKey: 'rewardValue', header: 'Reward Value', type: 'amount', sortable: true, filterable: true, width: 120 },
+  { accessorKey: 'rewardPercentage', header: 'Reward %', type: 'float', sortable: true, filterable: true, width: 100 },
+  { accessorKey: 'maxPerReferrer', header: 'Max Per Referrer', type: 'integer', sortable: true, filterable: true, width: 150 },
+  { accessorKey: 'ownerType', header: 'Owner Type', type: 'text', sortable: true, filterable: true, width: 120 },
+  { accessorKey: 'status', header: 'Status', type: 'text', sortable: true, filterable: true, width: 100 },
+];
+
+// ======================================
+// OFFER MANAGEMENT COLUMNS
+// ======================================
+export const OFFER_MANAGEMENT_COLUMNS = [
+  { accessorKey: 'id', header: 'ID', type: 'integer', sortable: true, filterable: true, width: 80 },
+  { accessorKey: 'code', header: 'Offer Code', type: 'text', sortable: true, filterable: true, width: 150 },
+  { accessorKey: 'discountType', header: 'Discount Type', type: 'text', sortable: true, filterable: true, width: 120 },
+  { accessorKey: 'discountValue', header: 'Discount Value', type: 'amount', sortable: true, filterable: true, width: 120 },
+  { accessorKey: 'discountPercentage', header: 'Discount %', type: 'float', sortable: true, filterable: true, width: 100 },
+  { accessorKey: 'currency', header: 'Currency', type: 'text', sortable: true, filterable: true, width: 80 },
+  { accessorKey: 'validFrom', header: 'Valid From', type: 'date', sortable: true, filterable: true, width: 120 },
+  { accessorKey: 'validTo', header: 'Valid To', type: 'date', sortable: true, filterable: true, width: 120 },
+  { accessorKey: 'maxUses', header: 'Max Uses', type: 'integer', sortable: true, filterable: true, width: 100 },
+  { accessorKey: 'status', header: 'Status', type: 'text', sortable: true, filterable: true, width: 100 },
+];

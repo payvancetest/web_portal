@@ -5,6 +5,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  /* added margin right */
+  margin-right: 9rem;
 }
 
 /* toggle label */
@@ -66,7 +68,7 @@
 }
 
 .toggle-medium .toggle-button {
-  width: 50px;
+  width: 70px;
   height: 26px;
   border-radius: 13px;
 }

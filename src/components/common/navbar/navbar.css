@@ -1,10 +1,7 @@
-/* Root navbar */
 .app-navbar {
-  position: fixed;
-  top: 0;
-  left: 260px; /* width of sidebar */
-  right: 0;
-  height: 56px;
+  /* grid area should be navbar because it is the navbar */
+  grid-area: navbar;
+  height: 100%;
   background: var(--navbar-bg);
   border-bottom: 1px solid var(--navbar-border);
   display: flex;
@@ -12,12 +9,6 @@
   justify-content: space-between;
   padding: 0 16px;
   z-index: 900;
-  transition: left 0.3s ease;
-}
-
-/* Navbar when sidebar is collapsed */
-.app-navbar.sidebar-collapsed {
-  left: 60px; /* collapsed sidebar width */
 }
 
 /* Left */
@@ -62,6 +53,18 @@
 
 .navbar-btn:hover {
   background: var(--bg-secondary);
+}
+
+/* Active menu item */
+.navbar-btn.active {
+  background: var(--primary-500);
+  color: var(--text-primary);
+  border-color: var(--primary-600);
+  font-weight: 600;
+}
+
+.navbar-btn.active:hover {
+  background: var(--primary-400);
 }
 
 /* Avatar */

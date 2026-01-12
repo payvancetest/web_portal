@@ -14,7 +14,7 @@ const Navbar = ({ isSidebarCollapsed }) => {
   const navigate = useNavigate();
   const [isThemeDropdownOpen, setIsThemeDropdownOpen] = useState(false);
   const { theme, setTheme, isDark, isCustom } = useTheme();
-  
+
   // Determine page title and menu items based on current path
   const getPageConfig = () => {
     if (location.pathname === '/subscriptionplan') {
@@ -31,20 +31,60 @@ const Navbar = ({ isSidebarCollapsed }) => {
         menuItems: []
       };
     }
+    // Vendor Discount page menu items
+    if (location.pathname === '/vendordiscount') {
+      return {
+        title: 'Vendor Discounts',
+        menuItems: ['Vendor Discount', 'Offer Management', 'Referral Configuration']
+      };
+    }
+    // Offer Management page menu items
+    if (location.pathname === '/offermanagement') {
+      return {
+        title: 'Offer Management',
+        menuItems: ['Vendor Discount', 'Offer Management', 'Referral Configuration']
+      };
+    }
+    // Referral Configuration page menu items
+    if (location.pathname === '/referralconfiguration') {
+      return {
+        title: 'Referral Configuration',
+        menuItems: ['Vendor Discount', 'Offer Management', 'Referral Configuration']
+      };
+    }
+    // Add-on Plans page menu items
+    if (location.pathname === '/addonplans') {
+      return {
+        title: 'Add-on Plans',
+        menuItems: ['Subscription Plans', 'Add-on Plans']
+      };
+    }
     return {
       title: 'Dashboard',
-      menuItems:['Subscription Plans', 'Add-on Plans']
+      menuItems: []
     };
   };
 
   const { menuItems } = getPageConfig();
+
+  // Determine active menu item based on current path
+  const getActiveMenuItem = () => {
+    if (location.pathname === '/subscriptionplan') return 'Subscription Plans';
+    if (location.pathname === '/addonplans') return 'Add-on Plans';
+    if (location.pathname === '/vendordiscount') return 'Vendor Discount';
+    if (location.pathname === '/offermanagement') return 'Offer Management';
+    if (location.pathname === '/referralconfiguration') return 'Referral Configuration';
+    return '';
+  };
+
+  const activeMenuItem = getActiveMenuItem();
 
   const handleThemeChange = (selectedTheme) => {
 
     // Set the theme using ThemeContext
     setTheme(selectedTheme);
   };
-// handle menu click function
+  // handle menu click function
   const handleMenuClick = (item) => {
     if (item === 'Dashboard') {
       navigate('/dashboard');
@@ -52,6 +92,13 @@ const Navbar = ({ isSidebarCollapsed }) => {
       navigate('/subscriptionplan');
     } else if (item === 'Add-on Plans') {
       navigate('/addonplans');
+      // Vendor Discount page menu items 
+    } else if (item === 'Vendor Discount') {
+      navigate('/vendordiscount');
+    } else if (item === 'Offer Management') {
+      navigate('/offermanagement');
+    } else if (item === 'Referral Configuration') {
+      navigate('/referralconfiguration');
     }
   };
 
@@ -60,10 +107,10 @@ const Navbar = ({ isSidebarCollapsed }) => {
       {/* Left section */}
       <div className="navbar-left">
         {menuItems.map((item, index) => (
-          // Menu button with click handler
-          <button 
-            key={index} 
-            className="navbar-btn"
+          // Menu button with click handler and active state
+          <button
+            key={index}
+            className={`navbar-btn ${item === activeMenuItem ? 'active' : ''}`}
             onClick={() => handleMenuClick(item)}
           >
             {item}
@@ -75,7 +122,7 @@ const Navbar = ({ isSidebarCollapsed }) => {
       <div className="navbar-right">
         <div className="theme-button-container">
           {/* Theme button */}
-          <button 
+          <button
             className="navbar-btn theme-btn"
             onClick={() => setIsThemeDropdownOpen(!isThemeDropdownOpen)}
           >
@@ -88,7 +135,7 @@ const Navbar = ({ isSidebarCollapsed }) => {
             )}
           </button>
 
-          <ThemeDropdown 
+          <ThemeDropdown
             isOpen={isThemeDropdownOpen}
             onClose={() => setIsThemeDropdownOpen(false)}
             onThemeChange={handleThemeChange}

@@ -1,8 +1,9 @@
-
 .license-inventory-content {
+  padding: 5px 18px 18px 18px;
   background-color: var(--bg-secondary);
-  min-height: calc(100vh - var(--navbar-height));
-  margin-top: var(--navbar-height);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .license-inventory-header {
@@ -28,11 +29,11 @@
   border-radius: var(--border-radius-md, 8px);
   box-shadow: var(--shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.1));
   overflow: hidden;
-  height: calc(100vh - var(--navbar-height) - 180px);
-  min-height: 400px;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  border: 1px solid;
+  border: 1px solid var(--border-primary);
 }
 
 /* Responsive Design */
@@ -40,15 +41,15 @@
   .license-inventory-content {
     padding: var(--spacing-md, 16px);
   }
-  
+
   .license-inventory-title {
     font-size: 1.5rem;
   }
-  
+
   .license-inventory-subtitle {
     font-size: 14px;
   }
-  
+
   .license-inventory-table {
     height: calc(100vh - var(--navbar-height) - 200px);
   }
@@ -58,11 +59,11 @@
   .license-inventory-content {
     padding: var(--spacing-sm, 12px);
   }
-  
+
   .license-inventory-title {
     font-size: 1rem;
   }
-  
+
   .license-inventory-table {
     height: calc(100vh - var(--navbar-height) - 220px);
   }

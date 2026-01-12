@@ -23,12 +23,16 @@ const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
     { path: '/dashboard', icon: <i className="bi bi-house"></i>, label: 'Dashboard' },
     { path: '/subscriptionplan', icon: <i className="bi bi-currency-dollar"></i>, label: 'Plans' },
     { path: '/vendordiscount', icon: <i className="bi bi-percent"></i>, label: 'Discount and Offers' },
-    { path: '/offermanagement', icon: <i className="bi bi-check2"></i>, label: 'Approvals' },
-    { path: '/referralconfiguration', icon: <i className="bi bi-bar-chart"></i>, label: 'Audits' },
+    // change the pathApprovals and Audits 
+    { path: '/approvals', icon: <i className="bi bi-check2"></i>, label: 'Approvals' },
+    { path: '/audits', icon: <i className="bi bi-bar-chart"></i>, label: 'Audits' },
   ];
 
   // Check if current route is plan-related
   const isPlanRelatedRoute = location.pathname.startsWith('/subscriptionplan') || location.pathname.startsWith('/addonplan');
+
+  // Check if current route is discount/offer related
+  const isDiscountOfferRelatedRoute = location.pathname === '/vendordiscount' || location.pathname === '/offermanagement' || location.pathname === '/referralconfiguration';
 
   return (
     <aside className={`sidebar ${isCollapsed ? 'collapsed' : ''}`}>
@@ -65,7 +69,7 @@ const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
             <li
               key={item.path}
               // it checks the current path and if it matches the item path then it will add active class
-              className={(location.pathname === item.path) || (item.label === 'Plans' && isPlanRelatedRoute) ? 'active' : ''}
+              className={(location.pathname === item.path) || (item.label === 'Plans' && isPlanRelatedRoute) || (item.label === 'Discount and Offers' && isDiscountOfferRelatedRoute) ? 'active' : ''}
               title={isCollapsed ? item.label : ''}
             >
               <Link to={item.path}>
