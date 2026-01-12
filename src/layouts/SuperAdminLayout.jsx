@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import SuperAdminSidebar from '../components/common/sidebar/superadminsidebar/SuperadminSidebar';
-import Navbar from '../components/common/navbar/Navbar';
+import Navbar from '../components/common/navbar/navbar';
 // Imported the MainScreenContainer component
 import MainScreenContainer from '../components/common/mainscreencontainer/MainScreenContainer';
 import Footer from '../components/common/footer/Footer';
