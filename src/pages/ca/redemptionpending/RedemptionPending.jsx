@@ -122,11 +122,6 @@ const RedemptionPending = () => {
             Available Referrals Table
         ---------------------------- */}
         <div className="redemption-table-card">
-          <h3 className="section-title">Available Referrals</h3>
-          <p className="section-subtitle">
-            Select the referrals you want to redeem
-          </p>
-
           <DataTable
             data={tableData}
             columns={columns}
