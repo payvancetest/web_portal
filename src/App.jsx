@@ -7,7 +7,7 @@ import "react-toastify/dist/ReactToastify.css";
 // Sign In page component
 import SignIn from './pages/auth/login/signin/SignIn.jsx'
 // Dashboard component
-import Dashboard from './pages/superadmin/Dashboard/Dashboard.jsx' 
+import Dashboard from './pages/superadmin/dashboard/Dashboard.jsx' 
 // Vendor Dashboard component
 import VendorDashboard from './pages/vendor/dashboard/VendorDashboard.jsx'
 // Subscription Plan component
@@ -28,9 +28,12 @@ import AddonPlan from './pages/superadmin/subscriptionplan/AddonPlan.jsx'
  * Handles client-side routing using React Router
  */
 function App() {
+  // Get base path from environment or default to '/'
+  const basePath = import.meta.env.VITE_BASE_PATH || '/';
+  
   return (
-    // BrowserRouter enables routing using browser 
-    <BrowserRouter>
+    // BrowserRouter enables routing using browser with dynamic base path
+    <BrowserRouter basename={basePath}>
      {/* Toast container (add only once in whole app) */}
       <ToastContainer
         position="top-right"
