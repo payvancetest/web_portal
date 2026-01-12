@@ -32,7 +32,27 @@ export const API_ENDPOINTS = {
     CREATE: "/api/admin/addons",
     LIST: "/api/admin/addons",
     GET_BY_ID: (id) => `/api/admin/addons/${id}`
+  },
+
+  // VENDOR DISCOUNT ENDPOINTS
+  VENDOR_DISCOUNT: {
+    UPSERT: "/api/vendor-discount/upsert",
+    LIST: "/api/vendor-discount/all"
+  },
+
+  // REFERRAL PROGRAM ENDPOINTS
+  REFERRAL_PROGRAM: {
+    UPSERT: "/api/super-admin/referral-programs",
+    LIST: "/api/super-admin/referral-programs"
+  },
+
+  // COUPON / OFFER ENDPOINTS
+  COUPONS: {
+    UPSERT: "/api/super-admin/coupons",
+    LIST: "/api/super-admin/coupons"
   }
+
+
 };
 
 

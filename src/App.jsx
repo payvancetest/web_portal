@@ -7,7 +7,7 @@ import "react-toastify/dist/ReactToastify.css";
 // Sign In page component
 import SignIn from './pages/auth/login/signin/SignIn.jsx'
 // Dashboard component
-import Dashboard from './pages/superadmin/Dashboard/Dashboard.jsx' 
+import Dashboard from './pages/superadmin/dashboard/Dashboard.jsx' 
 // Vendor Dashboard component
 import VendorDashboard from './pages/vendor/dashboard/VendorDashboard.jsx'
 // Subscription Plan component
@@ -22,15 +22,27 @@ import AssignedClients from './pages/vendor/assignedclients/AssignedClients.jsx'
 // Add-on Plan component
 import AddonPlan from './pages/superadmin/subscriptionplan/AddonPlan.jsx'
 
+// Vendor Discount component
+import VendorDiscount from './pages/superadmin/discount&offers/VendorDiscount.jsx'
+
+// Offer Management component
+import OfferManagement from './pages/superadmin/discount&offers/OfferManagement.jsx'
+
+// Referral Configuration component
+import RefferalConfig from './pages/superadmin/discount&offers/RefferalConfig.jsx'
+
 
 /**
  * Main application component
  * Handles client-side routing using React Router
  */
 function App() {
+  // Get base path from environment or default to '/'
+  const basePath = import.meta.env.VITE_BASE_PATH || '/';
+  
   return (
-    // BrowserRouter enables routing using browser 
-    <BrowserRouter>
+    // BrowserRouter enables routing using browser with dynamic base path
+    <BrowserRouter basename={basePath}>
      {/* Toast container (add only once in whole app) */}
       <ToastContainer
         position="top-right"
@@ -51,7 +63,25 @@ function App() {
         <Route
           path="/subscriptionplan"
           element={<SubscriptionPlan />}
+        />   
+        {/* Vendor Discount route */}
+        <Route
+          path="/vendordiscount"
+          element={<VendorDiscount />}
         />
+
+        {/* Offer Management route */}
+        <Route
+          path="/offermanagement"
+          element={<OfferManagement />}
+        />
+
+        {/* Referral Configuration route */}
+        <Route
+          path="/referralconfiguration"
+          element={<RefferalConfig />}
+        />
+        
         <Route
           path="/profile"
           element={<ProfilePage/>}

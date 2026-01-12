@@ -6,7 +6,7 @@ import "./Footer.css";
  */
 const Footer = ({ text, children }) => {
   // Prefer children content if provided, otherwise use text, otherwise use default
-  const content = children ?? text ?? "v1.0.0 | 2024 Finalyst. All rights reserved.";  // Footer container
+  const content = children ?? text ?? "v1.0.0 | PayVance Innovations Private Limited © 2025. All rights reserved.";  // Footer container
   return <div className="footer">{content}</div>;
 };
 

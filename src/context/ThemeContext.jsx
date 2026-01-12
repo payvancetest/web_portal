@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 // Import theme CSS files directly
 import '../theme/LightTheme.css';
-import '../theme/DarkTheme.css';
+import '../theme/Darktheme.css';
 import '../theme/CustomTheme.css';
 
 // Create the theme context

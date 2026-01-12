@@ -47,7 +47,7 @@ const AssignedClients = () => {
   const fetchData = useCallback(async ({ page, size, sortField, sortOrder, filters }) => {
     try {
       setLoading(true);
-      
+
       // Map table parameters to API parameters
       const apiParams = {
         page: page || 0,
@@ -61,11 +61,11 @@ const AssignedClients = () => {
         // issuedToEmail: filters?.email,
         // issuedToPhone: filters?.phone,
       };
-      
+
       // Call Spring Boot API
       const response = await vendorLicenseServices.getLicenseKeys(apiParams);
       const data = response.data;
-      
+
       setTableData({
         content: data.content || [],
         totalElements: data.totalElements || 0,
@@ -73,12 +73,12 @@ const AssignedClients = () => {
         number: data.number || 0,
         size: data.size || 10,
       });
-      
+
     } catch (error) {
       console.error('Error fetching license keys:', error);
       // Handle error response
       const errorMessage = error.response?.data?.message || error.message || 'Failed to fetch license keys';
-      
+
       setTableData({
         content: [],
         totalElements: 0,
@@ -92,34 +92,34 @@ const AssignedClients = () => {
   }, []);
 
   return (
-    <PageContainer>
-      <VendorLayout>
-        <div className="assigned-clients-content">
-          <PageHeader 
-            title="Assigned Clients"
-            subtitle="Manage and issue licences to your clients"
-          />
+    // vendorlayout
+    <VendorLayout>
+      <div className="assigned-clients-content">
+        <PageHeader
+          title="Assigned Clients"
+          subtitle="Manage and issue licences to your clients"
+        />
 
-          <div className="assigned-clients-table">
-            <DataTable
-              data={tableData}
-              columns={LICENSE_KEYS_COLUMNS}
-              fetchData={fetchData}
-              loading={loading}
-              basePath="/vendor/assigned-clients"
-              primaryKeys={['id']}
-              showActions={true}
-              showEditButton={false}
-              showViewButton={true}
-              editButtonDisabled={false}
-              viewButtonDisabled={false}
-              customActions={customActions}
-              className="license-keys-table"
-            />
-          </div>
+        <div className="assigned-clients-table">
+          <DataTable
+            data={tableData}
+            columns={LICENSE_KEYS_COLUMNS}
+            fetchData={fetchData}
+            loading={loading}
+            basePath="/vendor/assigned-clients"
+            primaryKeys={['id']}
+            showActions={true}
+            showEditButton={false}
+            showViewButton={true}
+            editButtonDisabled={false}
+            viewButtonDisabled={false}
+            customActions={customActions}
+            className="license-keys-table"
+          />
         </div>
-      </VendorLayout>
-    </PageContainer>
+      </div>
+    </VendorLayout>
+    // vendorlayout end
   );
 };
 

@@ -4,9 +4,9 @@ import './SubscriptionCard.css';
 // imported the css file for the subscription card
 
 // created a subscription card component
-const SubscriptionCard = ({ 
-  plan, 
-  onEdit 
+const SubscriptionCard = ({
+  plan,
+  onEdit
 }) => {
   // Contains all subscription-related data
   const {
@@ -22,14 +22,14 @@ const SubscriptionCard = ({
 
   return (
     <div className="subscription-card">
-       {/* ---------- Header Section ---------- */}
+      {/* ---------- Header Section ---------- */}
       {/* Displays plan name, subtitle, and status badge */}
       <div className="subscription-card-header">
         <div>
           <h3 className="subscription-card-name">{name}</h3>
           <p className="subscription-card-desc">{subtitle}</p>
         </div>
-          {/* Status badge (e.g., Active / Inactive) */}
+        {/* Status badge (e.g., Active / Inactive) */}
         <span className={`subscription-status-badge ${status.toLowerCase() === 'active' ? 'status-active' : 'status-inactive'}`}>
           {status}
         </span>
@@ -38,16 +38,18 @@ const SubscriptionCard = ({
       {/* ---------- Pricing Section ---------- */}
       {/* Displays price and billing period */}
       <div className="subscription-card-pricing">
-        <h2 className="subscription-card-price">₹{price}</h2>
-        <p className="subscription-card-period">{period}</p>
-      </div>
+        <div className="subscription-pricing-info">
+          <h2 className="subscription-card-price">₹{price}</h2>
+          <p className="subscription-card-period">{period}</p>
+        </div>
 
-      {/* ---------- Stats Section ---------- */}
-      {/* Displays key metrics like code */}
-      <div className="subscription-card-stats">
-        <div className="subscription-stat-item">
-          <span className="subscription-stat-label">CODE</span>
-          <span className="subscription-stat-value">{stats.code}</span>
+        {/* ---------- Stats Section ---------- */}
+        {/* Displays key metrics like code */}
+        <div className="subscription-card-stats">
+          <div className="subscription-stat-item">
+            <span className="subscription-stat-label">CODE</span>
+            <span className="subscription-stat-value">{stats.code}</span>
+          </div>
         </div>
       </div>
 
@@ -66,13 +68,13 @@ const SubscriptionCard = ({
 
       {/* ---------- Edit Button ---------- */}
       {/* Allows editing of the plan */}
-      <button 
-        className="subscription-edit-btn" 
+      <button
+        className="subscription-edit-btn"
         onClick={() => onEdit && onEdit(plan)}
       >
         Edit Plan
       </button>
-    </div> 
+    </div>
     // End of SubscriptionCard
   );
 };

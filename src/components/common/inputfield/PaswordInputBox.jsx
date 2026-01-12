@@ -15,7 +15,7 @@
  *
  **/
 import { useRef, useState } from "react";
-import "./paswordInputBox.css";
+import "./PaswordInputBox.css";
 import { formConfig } from "../../../config/formConfig.js";
 
 const PaswordInputBox = ({ label, value, onChange }) => {

@@ -1,10 +1,15 @@
 /* src/pages/superadmin/subscriptionplan/SubscriptionPlan.css */
 
 /* subscription plan container */
-.subscription-container {
-    padding: 24px;
+.subscription-plan-page {
+    padding: 2px 18px 10px 18px;
+    /* Reduced from 5px ... 18px */
     background-color: var(--bg-secondary);
-    min-height: calc(100vh - 64px);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
 }
 
 /* subscription header */
@@ -12,8 +17,10 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
-    margin-top: 10px;
+    margin-bottom: 2px;
+    /* Reduced from 10px */
+    margin-top: 2px;
+    /* Reduced from 10px */
 }
 
 /* subscription title */
@@ -56,44 +63,47 @@
 
 /* plans grid */
 .plans-grid {
-    display: flex;
-    gap: 24px;
-    /* added the horizontal scroll */
-    max-height: 70vh;
-    overflow-x: auto;
-    padding-right: 8px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    /* Reduced from 12px */
+    margin-top: 4px;
+    /* Reduced from 10px */
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    width: 100%;
+    box-sizing: border-box;
 }
 
-/* added the horizontal scroll */
+/* Ensure cards fill grid slots correctly and override fixed widths */
 .plans-grid .subscription-card {
+    width: 95% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
     flex-shrink: 0;
-    /* added the margin for the card */
-    margin-top: 10px;
-    margin-bottom: 10px;
 }
 
 /* Responsive grid layout */
-@media (max-width: 1190px) {
+@media (max-width: 1200px) {
     .plans-grid {
-        flex-wrap: wrap;
+        grid-template-columns: repeat(3, 1fr);
+        /* 3 columns for smaller laptops */
     }
+}
 
-    /* added the horizontal scroll with respect to the screen size */
-    .plans-grid .subscription-card {
-        min-width: calc(50% - 12px);
+@media (max-width: 900px) {
+    .plans-grid {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 columns for tablets */
     }
 }
 
 /* Responsive grid layout */
 @media (max-width: 768px) {
     .plans-grid {
-        /* added the horizontal scroll with respect to the screen size */
-        flex-wrap: wrap;
-        flex-direction: column;
-    }
-
-    .plans-grid .subscription-card {
-        min-width: 100%;
+        grid-template-columns: 1fr;
     }
 
     .form-row {
@@ -120,9 +130,6 @@
     margin-bottom: 24px;
 }
 
-.form-actions {
-    margin-top: 32px;
-}
 
 .btn-full {
     width: 100%;

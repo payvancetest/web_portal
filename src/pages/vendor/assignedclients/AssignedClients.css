@@ -1,9 +1,11 @@
 /* Subscription Plans Page Styles */
 
 .assigned-clients-content {
+  padding: 5px 18px 18px 18px;
   background-color: var(--bg-secondary);
-  min-height: calc(100vh - var(--navbar-height));
-  margin-top: var(--navbar-height);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .assigned-clients-header {
@@ -29,11 +31,11 @@
   border-radius: var(--border-radius-md, 8px);
   box-shadow: var(--shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.1));
   overflow: hidden;
-  height: calc(100vh - var(--navbar-height) - 180px);
-  min-height: 400px;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  border: 1px solid;
+  border: 1px solid var(--border-primary);
   margin-top: 24px;
 }
 
@@ -108,15 +110,15 @@
   .assigned-clients-content {
     padding: 1rem;
   }
-  
+
   .assigned-clients-title {
     font-size: 1.5rem;
   }
-  
+
   .assigned-clients-subtitle {
     font-size: 1rem;
   }
-  
+
   .assigned-clients-table {
     height: calc(100vh - var(--navbar-height) - 200px);
   }
@@ -126,11 +128,11 @@
   .assigned-clients-page {
     padding: 12px;
   }
-  
+
   .assigned-clients-title {
     font-size: 20px;
   }
-  
+
   .assigned-clients-table {
     height: calc(100vh - var(--navbar-height) - 220px);
   }

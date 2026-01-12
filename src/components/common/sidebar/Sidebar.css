@@ -1,19 +1,14 @@
-/* Common Sidebar Styles - Shared between SuperAdmin and Vendor Sidebars */
-
-/* Root Sidebar */
 .sidebar {
-  width: 260px;
-  height: 100vh;
+  grid-area: sidebar;
+  width: var(--sidebar-width, 13rem);
+  height: 100%;
   background-color: var(--sidebar-bg);
   color: var(--text-primary);
   display: flex;
   flex-direction: column;
-  position: fixed;
-  left: 0;
-  top: 0;
   border-right: 1px solid var(--sidebar-border);
   z-index: 1000;
-  transition: width 0.3s ease;
+  /* transition removed - handled by grid */
   /* Prevent horizontal overflow and enable vertical scrolling */
   overflow-x: hidden;
   overflow-y: auto;
@@ -287,6 +282,7 @@
     opacity: 0;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -338,7 +334,8 @@
 
 /* Collapsed State */
 .sidebar.collapsed {
-  width: 60px;
+  /* Set the width to the collapsed state width */
+  width: var(--sidebar-width, 3.75rem);
   /* Ensure no horizontal overflow when collapsed */
   overflow-x: hidden;
 }
@@ -404,7 +401,9 @@
   background: none;
   border: none;
   color: var(--text-primary);
-  text-decoration: none; /* important for Link */
+  /* Ensure no text overflow when collapsed */
+  text-decoration: none;
+  /* important for Link */
   text-align: left;
   border-radius: 8px;
   cursor: pointer;
