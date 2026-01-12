@@ -25,7 +25,6 @@ const BankDetails = ({ bankData, setBankData }) => {
     setBankData(prev => ({ ...prev, [name]: value }));
   };
 
-
   return (
     <div className="profile-section">
       <div className="profile-section-title">Bank Details</div>

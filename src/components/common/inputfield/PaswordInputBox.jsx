@@ -1,3 +1,19 @@
+/**
+ * Copyright: © 2025 Payvance Innovation Pvt. Ltd.
+ *
+ * Organization: Payvance Innovation Pvt. Ltd.
+ *
+ * This is unpublished, proprietary, confidential source code of Payvance Innovation Pvt. Ltd.
+ * Payvance Innovation Pvt. Ltd. retains all title to and intellectual property rights in these materials.
+ *
+ **/
+
+/**
+ *
+ * author                version        date        change description
+ * Neha Tembhe           1.0.0         10/01/2026   Password model creation
+ *
+ **/
 import { useRef, useState } from "react";
 import "./paswordInputBox.css";
 import { formConfig } from "../../../config/formConfig.js";
@@ -25,6 +41,9 @@ const PaswordInputBox = ({ label, value, onChange }) => {
     });
   };
 
+  /* This function handles the width and position of the password box model
+     near the password input field.
+  */
   const handleFocus = () => {
     if (!inputRef.current) return;
     const rect = inputRef.current.getBoundingClientRect();

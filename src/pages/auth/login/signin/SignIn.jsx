@@ -63,7 +63,6 @@ const SignIn = () => {
   const [remember, setRemember] = useState(false);
   const [confirmPassword, setConfirmPassword] = useState("");
   const [tenantAdminRole, setTenantAdminRole] = useState(null);
-  
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -86,22 +85,6 @@ const SignIn = () => {
   fetchRoles();
 }, []);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Handle login button click for the sign in form
    if role=2 (tenent admin) then it redirect to the dashboard otherwise profile page
 */
@@ -111,7 +94,6 @@ const handleLogin = async () => {
      const result = await dispatch(
       login({ username: email, password })
     ).unwrap();
-
     const roleId = result.roleId;
     if (roleId === 2) {
       navigate("/dashboard");
@@ -131,7 +113,6 @@ const handleSignup = async () => {
     toast.error("Please complete OTP verification");
     return;
   }
-  
   if (
     !fullName ||
     !email ||
@@ -142,12 +123,10 @@ const handleSignup = async () => {
     toast.error("Please fill all required fields");
     return;
   }
-
   if (password !== confirmPassword) {
     toast.error("Confirm Password does not match Password");
     return;
   }
-
   const payload = {
     name: fullName,
     email: email,
@@ -276,36 +255,32 @@ const handleSignup = async () => {
               max={50}
             />
            <div className="form-group otp-row">
-  <div className="otp-input-col">
-    <InputField
-      label={formConfig.signin.mobileno.label}
-      type="tel"
-      value={mobileNumber}
-      onChange={(e) => setMobileNumber(e.target.value)}
-      name="mobileNumber"
-      validationType="MOBILE"
-      disabled={otpVerified}
-    />
-  </div>
-
-  <div className="otp-btn-col">
-  {!otpVerified ? (
-    <button
-      type="button"
-      className="otp-btn"
-      onClick={() => sendOtp(mobileNumber)}
-      disabled={otpLoading}
-    >
-      Send OTP
-    </button>
-  ) : (
-    <span className="otp-verified">✔ Verified</span>
-  )}
-</div>
-
-</div>
-
-
+            <div className="otp-input-col">
+              <InputField
+                label={formConfig.signin.mobileno.label}
+                type="tel"
+                value={mobileNumber}
+                onChange={(e) => setMobileNumber(e.target.value)}
+                name="mobileNumber"
+                validationType="MOBILE"
+                disabled={otpVerified}
+              />
+            </div>
+            <div className="otp-btn-col">
+            {!otpVerified ? (
+              <button
+                type="button"
+                className="otp-btn"
+                onClick={() => sendOtp(mobileNumber)}
+                disabled={otpLoading}
+              >
+                Send OTP
+              </button>
+            ) : (
+              <span className="otp-verified">✔ Verified</span>
+            )}
+          </div>
+          </div>
             <InputField 
               label={formConfig.signin.email.label} 
               type="email" 
@@ -355,59 +330,52 @@ const handleSignup = async () => {
         </div>
         {/* signup panel end */}
         {showOtpModal && (
-  <div className="otp-modal-overlay">
-    <div className="otp-modal">
+       <div className="otp-modal-overlay">
+      <div className="otp-modal">
       <h3>Verify OTP</h3>
       <p>Enter the 6-digit OTP sent to</p>
       <strong>+91 {mobileNumber}</strong>
 
      <div className="otp-box-wrapper">
-  {otp.map((digit, index) => (
-    <input
-      key={index}
-      id={`otp-${index}`}
-      type="text"
-      maxLength="1"
-      value={digit}
-      onChange={(e) => handleOtpChange(e.target.value, index)}
-      onKeyDown={(e) => handleOtpKeyDown(e, index)}
-      className="otp-box"
-    />
-  ))}
-</div>
-
+      {otp.map((digit, index) => (
+        <input
+          key={index}
+          id={`otp-${index}`}
+          type="text"
+          maxLength="1"
+          value={digit}
+          onChange={(e) => handleOtpChange(e.target.value, index)}
+          onKeyDown={(e) => handleOtpKeyDown(e, index)}
+          className="otp-box"
+        />
+      ))}
+    </div>
 
     <div className="otp-actions">
-  <Button
-    text="Verify OTP"
-   onClick={() => verifyOtp(mobileNumber)}
-    disabled={otpLoading}
-  />
-
- <button
-  className={`forgot ${!canResend ? "disabled-link" : ""}`}
-  disabled={!canResend || otpLoading}
-  onClick={() => resendOtp(mobileNumber)}
->
-  {canResend
-    ? "Resend OTP"
-    : `Resend OTP in ${resendTimer}s`}
-</button>
-
-
-  <button className="forgot" onClick={cancelOtp}>
-  Cancel
-</button>
-</div>
-
-
-    </div>
-  </div>
-)}
+      <Button
+        text="Verify OTP"
+      onClick={() => verifyOtp(mobileNumber)}
+        disabled={otpLoading}
+      />
+      <button
+        className={`forgot ${!canResend ? "disabled-link" : ""}`}
+        disabled={!canResend || otpLoading}
+        onClick={() => resendOtp(mobileNumber)}
+      >
+        {canResend
+          ? "Resend OTP"
+          : `Resend OTP in ${resendTimer}s`}
+      </button>
+          <button className="forgot" onClick={cancelOtp}>
+          Cancel
+        </button>
+        </div>
+            </div>
+          </div>
+        )}
 
       </div> {/* signin card end */}
     </div>
-    // signin wrapper end
   );
 };
 

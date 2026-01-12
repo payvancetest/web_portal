@@ -27,8 +27,6 @@ import { toast } from "react-toastify";
 import { useEffect } from "react";
 import { authServices } from "../../services/apiService";
 
-
-
 const ProfilePage = () => {
   const userId = useSelector((state) => state.auth.userId);
 
@@ -203,8 +201,8 @@ return (
 
         {/* Submit Button */}
        <div className="profile-footer">
-  <Button type="submit" text="Submit" />
-</div>
+        <Button type="submit" text="Submit" />
+      </div>
       </form>
     </div>
   );

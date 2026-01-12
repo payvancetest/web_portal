@@ -1,3 +1,20 @@
+/**
+ * Copyright: © 2025 Payvance Innovation Pvt. Ltd.
+ *
+ * Organization: Payvance Innovation Pvt. Ltd.
+ *
+ * This is unpublished, proprietary, confidential source code of Payvance Innovation Pvt. Ltd.
+ * Payvance Innovation Pvt. Ltd. retains all title to and intellectual property rights in these materials.
+ *
+ **/
+
+/**
+ *
+ * author                version        date        change description
+ * Neha Tembhe           1.0.0         10/01/2026   Common function file for otp verification.
+ *
+ **/
+
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { authServices } from "../services/apiService";
@@ -35,13 +52,10 @@ const useOtp = () => {
       toast.error("Enter valid mobile number");
       return;
     }
-
     try {
       setOtpLoading(true);
       await authServices.otpsend(mobile);
-
       toast.success("OTP sent successfully");
-
       setShowOtpModal(true);
       setOtp(Array(6).fill(""));
       setResendTimer(RESEND_TIME);
@@ -61,14 +75,12 @@ const useOtp = () => {
       toast.error("Enter valid OTP");
       return false;
     }
-
     try {
       setOtpLoading(true);
       await authServices.otpverify({
         mobile,
         otp: otpValue,
       });
-
       toast.success("OTP verified successfully");
       setOtpVerified(true);
       setShowOtpModal(false);
@@ -86,13 +98,10 @@ const useOtp = () => {
     try {
       setOtpLoading(true);
       await authServices.otpsend(mobile);
-
       toast.success("OTP resent successfully");
-
       setOtp(Array(6).fill(""));
       setResendTimer(RESEND_TIME);
       setCanResend(false);
-
       document.getElementById("otp-0")?.focus();
     } catch (error) {
       toast.error(error?.response?.data || "Failed to resend OTP");
@@ -104,11 +113,9 @@ const useOtp = () => {
   /* -------------------- INPUT HANDLERS -------------------- */
   const handleOtpChange = (value, index) => {
     if (!/^\d?$/.test(value)) return;
-
     const updatedOtp = [...otp];
     updatedOtp[index] = value;
     setOtp(updatedOtp);
-
     if (value && index < 5) {
       document.getElementById(`otp-${index + 1}`)?.focus();
     }
@@ -120,6 +127,7 @@ const useOtp = () => {
     }
   };
 
+   /*-------------------- OTP CANCEL HANDLER --------------------*/
   const cancelOtp = () => {
     setShowOtpModal(false);
     setOtp(Array(6).fill(""));
