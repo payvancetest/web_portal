@@ -27,15 +27,15 @@ pipeline {
                     echo "Detected branch: ${BRANCH_NAME}"
 
                     if (BRANCH_NAME == "dev") {
-                        PORT = 3000
+                        PORT = 3001
                         API_URL = "http://172.16.1.225:8090"
                         BASE_PATH = "/dev/"
                     } else if (BRANCH_NAME == "test") {
-                        PORT = 3001
+                        PORT = 3002
                         API_URL = "http://172.16.1.225:8091"
                         BASE_PATH = "/test/"
                     } else if (BRANCH_NAME == "demo") {
-                        PORT = 3002
+                        PORT = 3003
                         API_URL = "http://172.16.1.225:8092"
                         BASE_PATH = "/demo/"
                     } else {
