@@ -2,32 +2,20 @@
 
 /* Add-on plan page styles */
 .addon-plan-page {
-  padding: 59px;
-  min-height: 100%;
-  background-color: var(--bg-secondary);
-}
-
-/* Page header */
-.addon-plan-header {
-  margin-bottom: 32px;
-  margin-top: 2rem;
-}
-
-/* Add-on plans content */
-.addon-plans-content {
-  overflow-x: scroll;
-  overflow-y: hidden;
-  max-height: calc(100vh - 200px);
-  padding-top: 8px;
-  padding-bottom: 8px;
+  padding: 5px 18px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 /* Add-on plans grid */
-.addon-plans-grid {
-  display: flex;
-  flex-direction: row;
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 24px;
-  min-width: max-content;
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
 
@@ -36,16 +24,16 @@
   .addon-plan-page {
     padding: 16px;
   }
-  
+
   .addon-plan-title {
     font-size: 24px;
   }
-  
+
   .addon-plans-grid {
     grid-template-columns: 1fr;
     gap: 16px;
   }
-  
+
   .no-addon-plans {
     padding: 40px 16px;
   }

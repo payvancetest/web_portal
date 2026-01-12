@@ -11,17 +11,18 @@ import './Dashboard.css';
 // Dashboard component
 const Dashboard = () => {
   return (
-    // PageContainer: common wrapper
-    <PageContainer>
-      {/* SuperAdminLayout: layout component */}
-      <SuperAdminLayout>
+
+    // right now its hrdcoded
+    // /* superadminlayout */
+    <SuperAdminLayout>
+      <div className="dashboard-page">
         {/* Dashboard content header*/}
         <div className="dashboard-content">
           <div className="dashboard-header">
             <h1 className="dashboard-title">Super Admin Dashboard</h1>
             <p className="dashboard-subtitle">Welcome to your dashboard!</p>
           </div>
-          
+
           <div className="dashboard-grid">
             <div className="dashboard-card">
               <div className="card-icon">
@@ -33,7 +34,7 @@ const Dashboard = () => {
                 <span className="card-change positive">+12.5%</span>
               </div>
             </div>
-            
+
             <div className="dashboard-card">
               <div className="card-icon">
                 <i className="bi bi-currency-dollar"></i>
@@ -44,7 +45,7 @@ const Dashboard = () => {
                 <span className="card-change positive">+8.2%</span>
               </div>
             </div>
-            
+
             <div className="dashboard-card">
               <div className="card-icon">
                 <i className="bi bi-graph-up"></i>
@@ -55,7 +56,7 @@ const Dashboard = () => {
                 <span className="card-change negative">-2.1%</span>
               </div>
             </div>
-            
+
             <div className="dashboard-card">
               <div className="card-icon">
                 <i className="bi bi-activity"></i>
@@ -68,8 +69,8 @@ const Dashboard = () => {
             </div>
           </div>
         </div>
-      </SuperAdminLayout>
-    </PageContainer>
+      </div>
+    </SuperAdminLayout>
   );
 };
 

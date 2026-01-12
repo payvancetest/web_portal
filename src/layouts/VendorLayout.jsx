@@ -1,10 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import VendorSidebar from '../components/common/sidebar/vendorsidebar/VendorSidebar';
-import Navbar from '../components/common/navbar/vendornavbar/Navbar';
+// Import the Navbar component
+import Navbar from '../components/common/navbar/navbar';
+// Import the PageContainer component
+import PageContainer from '../components/common/pagecontainer/PageContainer';
 // Imported the MainScreenContainer component
 import MainScreenContainer from '../components/common/mainscreencontainer/MainScreenContainer';
+// Import the Footer component
 import Footer from '../components/common/footer/Footer';
-import { useEffect } from 'react';
+// Import the common layout styles
+import './CommonLayout.css';
 
 const VendorLayout = ({ children }) => {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
@@ -20,15 +25,24 @@ const VendorLayout = ({ children }) => {
     // Add resize listener
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, []);  
+  }, []);
 
 
   return (
-    <>
-      <VendorSidebar 
+    // PageContainer provides the main layout grid structure
+    <PageContainer
+      className="layout-grid"
+      style={{
+        '--sidebar-width': isSidebarCollapsed ? '3.75rem' : '13rem',
+        '--navbar-height': '56px'
+      }}
+    >
+      {/* VendorSidebar - occupies the sidebar area */}
+      <VendorSidebar
         isCollapsed={isSidebarCollapsed}
         setIsCollapsed={setIsSidebarCollapsed}
       />
+      {/* Navbar - occupies the navbar area */}
       <Navbar isSidebarCollapsed={isSidebarCollapsed} />
 
       {/* Main content area */}
@@ -37,10 +51,12 @@ const VendorLayout = ({ children }) => {
         <div className="main-content">
           {children}
         </div>
+        <Footer />
+        {/* footer */}
       </MainScreenContainer>
-      {/* End of MainScreenContainer */}
-      <Footer />
-    </>
+      {/* mainscreencontainerend */}
+    </PageContainer>
+    // /* pagecontainer end */
   );
 };
 

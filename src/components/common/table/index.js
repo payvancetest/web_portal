@@ -7,5 +7,12 @@ export { default as SearchFilter } from './SearchFilter';
 export { 
   COLUMN_TYPES,
   LICENSE_BATCH_COLUMNS,
-  LICENSE_KEYS_COLUMNS 
+  // license keys columns
+  LICENSE_KEYS_COLUMNS,
+  // vendor discount columns
+  VENDOR_DISCOUNT_COLUMNS,
+  // referral program columns
+  REFERRAL_PROGRAM_COLUMNS,
+  // offer management columns
+  OFFER_MANAGEMENT_COLUMNS
 } from '../../../config/columnConfig';

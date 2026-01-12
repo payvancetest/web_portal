@@ -1,9 +1,11 @@
 /* Dashboard Styles - Using LightTheme.css Variables */
 
 .vendor-dashboard-content {
+  padding: 5px 18px 18px 18px;
   background-color: var(--bg-secondary);
-  min-height: calc(100vh - var(--navbar-height));
-  margin-top: var(--navbar-height);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 /* Dashboard Header */
@@ -108,26 +110,26 @@
   .vendor-dashboard-content {
     padding: 1rem;
   }
-  
+
   .vendor-dashboard-title {
     font-size: 1.5rem;
   }
-  
+
   .vendor-dashboard-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
-  
+
   .vendor-dashboard-card {
     padding: 1rem;
   }
-  
+
   .card-icon {
     width: 40px;
     height: 40px;
     font-size: 1rem;
   }
-  
+
   .card-value {
     font-size: 1.25rem;
   }
@@ -137,13 +139,13 @@
   .vendor-dashboard-content {
     padding: 0.75rem;
   }
-  
+
   .vendor-dashboard-card {
     flex-direction: column;
     text-align: center;
     gap: 0.75rem;
   }
-  
+
   .card-icon {
     width: 36px;
     height: 36px;

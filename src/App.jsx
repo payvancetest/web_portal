@@ -22,6 +22,15 @@ import AssignedClients from './pages/vendor/assignedclients/AssignedClients.jsx'
 // Add-on Plan component
 import AddonPlan from './pages/superadmin/subscriptionplan/AddonPlan.jsx'
 
+// Vendor Discount component
+import VendorDiscount from './pages/superadmin/discount&offers/VendorDiscount.jsx'
+
+// Offer Management component
+import OfferManagement from './pages/superadmin/discount&offers/OfferManagement.jsx'
+
+// Referral Configuration component
+import RefferalConfig from './pages/superadmin/discount&offers/RefferalConfig.jsx'
+
 
 /**
  * Main application component
@@ -54,7 +63,25 @@ function App() {
         <Route
           path="/subscriptionplan"
           element={<SubscriptionPlan />}
+        />   
+        {/* Vendor Discount route */}
+        <Route
+          path="/vendordiscount"
+          element={<VendorDiscount />}
         />
+
+        {/* Offer Management route */}
+        <Route
+          path="/offermanagement"
+          element={<OfferManagement />}
+        />
+
+        {/* Referral Configuration route */}
+        <Route
+          path="/referralconfiguration"
+          element={<RefferalConfig />}
+        />
+        
         <Route
           path="/profile"
           element={<ProfilePage/>}
