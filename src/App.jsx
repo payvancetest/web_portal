@@ -12,6 +12,8 @@ import Dashboard from './pages/superadmin/Dashboard/Dashboard.jsx'
 import VendorDashboard from './pages/vendor/dashboard/VendorDashboard.jsx'
 // Subscription Plan component
 import SubscriptionPlan from './pages/superadmin/subscriptionplan/SubscriptionPlan.jsx'
+import ProfilePage from './pages/profile/ProfilePage.jsx';
+import PartnerSignup from './pages/auth/partner/PartnerSignup.jsx';
 // License Inventory component
 import LicenseInventory from './pages/vendor/licenseInventory/LicenseInventory.jsx'
 // Assigned Clients component
@@ -46,6 +48,15 @@ function App() {
         {/* Redirects base URL (/) to /signin */}
         <Route path="/" element={<Navigate to="/signin" replace />} />
 
+        <Route
+          path="/subscriptionplan"
+          element={<SubscriptionPlan />}
+        />
+        <Route
+          path="/profile"
+          element={<ProfilePage/>}
+        />
+        <Route path="/partnerwithus" element={<PartnerSignup />} />
         {/* Dashboard route */}
         <Route path="/dashboard" element={<Dashboard />} />
         {/* License Inventory route */}
