@@ -7,7 +7,7 @@
   --primary-50: #fdf4f0;
   --primary-100: #fce9d6;
   --primary-200: #fad8b5;
-  --primary-300: #f7c08c;
+  --primary-300: #fad8b5;
   --primary-400: #f3a25d;
   --primary-500: #f0803c;
   --primary-600: #e65d2b;
@@ -25,7 +25,7 @@
   --purple-600: #c026d3;
   --purple-700: #a21caf;
   --purple-800: #86198f;
-  --purple-900: #6b21a8;
+  --purple-900: #7E56E4;
 
   /* Background Colors - Warmer and More Defined */
   --bg-primary: #fffefe;
@@ -35,7 +35,7 @@
 
   /* Text Colors - More Contrast */
   --text-primary: #3d2817;
-  --text-secondary: #f6f1ef;
+  --text-secondary: #000000;
   --text-tertiary: #8d6e63;
   --text-quaternary: #a1887f;
   --text-inverse: #fdfaf6;
@@ -51,9 +51,11 @@
   --link-active: #a21caf;
 
   /* State Colors - Same as before */
+  /* added the background color for the success and error */
+  --success-bg: rgba(34, 197, 94, 0.1);
   --success: #10b981;
   --warning: #f59e0b;
-  --error: #f43f5e;
+  --error: #ef4444;
   --error-bg: rgba(244, 63, 94, 0.12);
   --info: #8b5cf6;
 
@@ -63,7 +65,7 @@
   --shadow-xl: 0 20px 25px rgba(240, 128, 60, 0.20);
 
   /* Gradient Definitions - More Vibrant */
-  --gradient-primary: linear-gradient(135deg, #fdf4f0 0%, #faf0ff 25%, #fce9d6 50%, #f5e0ff 75%, #fdfaf6 100%);
+  --gradient-primary: #e179ef;
   --gradient-secondary: linear-gradient(135deg, #e6a8fa 0%, #f0803c 25%, #fad8b5 50%, #dc87f6 75%, #f7c08c 100%);
   --gradient-hero: linear-gradient(135deg, #fdf4f0 0%, #eec8fd 30%, #fce9d6 60%, #e6a8fa 100%);
 
@@ -72,7 +74,7 @@
   --sidebar-border: #f0e4d8;
   --navbar-bg: #fffbfa;
   --navbar-border: #f0e4d8;
-  --card-bg: #fdfaf6;
+  --card-bg: white;
   --input-bg: #ffffff;
   --button-primary-bg: #d064ef;
   --button-primary-hover: #c026d3;
@@ -177,7 +179,7 @@
   border-color: var(--navbar-border);
 }
 
-[data-theme="custom"] .superadmin-sidebar {
+[data-theme="custom"] .sidebar {
   background: var(--sidebar-bg);
   border-color: var(--sidebar-border);
 }

@@ -11,6 +11,28 @@ export const API_ENDPOINTS = {
   PROFILE: {
     CREATE: "/api/profile/upsert",  
   },
+  
+  // VENDOR LICENSE ENDPOINTS
+  VENDOR_LICENSES: {
+    BATCHES: "/api/vendor/licenses/batches",
+    BATCH_DETAIL: (id) => `/api/vendor/licenses/batches/${id}`,
+    KEYS: "/api/vendor/licenses/keys",
+    ISSUE_KEY: (id) => `/api/vendor/licenses/keys/${id}/issue`,
+  },
+  
+  // ADMIN ENDPOINTS
+  PLANS: {
+    CREATE: "/api/admin/plans",
+    LIST: "/api/admin/plans",       
+    GET_BY_ID: (id) => `/api/admin/plans/${id}` 
+  },
+
+  // ADD-ON ENDPOINTS
+  ADDONS: {
+    CREATE: "/api/admin/addons",
+    LIST: "/api/admin/addons",
+    GET_BY_ID: (id) => `/api/admin/addons/${id}`
+  }
 };
 
 

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import './SuperAdminSidebar.css';
+import '../Sidebar.css';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
@@ -27,8 +27,11 @@ const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
     { path: '/referralconfiguration', icon: <i className="bi bi-bar-chart"></i>, label: 'Audits' },
   ];
 
+  // Check if current route is plan-related
+  const isPlanRelatedRoute = location.pathname.startsWith('/subscriptionplan') || location.pathname.startsWith('/addonplan');
+
   return (
-    <aside className={`superadmin-sidebar ${isCollapsed ? 'collapsed' : ''}`}>
+    <aside className={`sidebar ${isCollapsed ? 'collapsed' : ''}`}>
       {/* Header */}
       <div className="sidebar-header">
         <div className="header-content">
@@ -61,7 +64,8 @@ const SuperAdminSidebar = ({ isCollapsed, setIsCollapsed }) => {
           {menuItems.map((item) => (
             <li
               key={item.path}
-              className={location.pathname === item.path ? 'active' : ''}
+              // it checks the current path and if it matches the item path then it will add active class
+              className={(location.pathname === item.path) || (item.label === 'Plans' && isPlanRelatedRoute) ? 'active' : ''}
               title={isCollapsed ? item.label : ''}
             >
               <Link to={item.path}>

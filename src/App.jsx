@@ -6,14 +6,21 @@ import "react-toastify/dist/ReactToastify.css";
 
 // Sign In page component
 import SignIn from './pages/auth/login/signin/SignIn.jsx'
-
 // Dashboard component
-import Dashboard from './pages/superadmin/Dashboard/Dashboard.jsx'  
-
+import Dashboard from './pages/superadmin/Dashboard/Dashboard.jsx' 
+// Vendor Dashboard component
+import VendorDashboard from './pages/vendor/dashboard/VendorDashboard.jsx'
 // Subscription Plan component
 import SubscriptionPlan from './pages/superadmin/subscriptionplan/SubscriptionPlan.jsx'
 import ProfilePage from './pages/profile/ProfilePage.jsx';
 import PartnerSignup from './pages/auth/partner/PartnerSignup.jsx';
+// License Inventory component
+import LicenseInventory from './pages/vendor/licenseInventory/LicenseInventory.jsx'
+// Assigned Clients component
+import AssignedClients from './pages/vendor/assignedclients/AssignedClients.jsx'
+
+// Add-on Plan component
+import AddonPlan from './pages/superadmin/subscriptionplan/AddonPlan.jsx'
 
 
 /**
@@ -39,10 +46,6 @@ function App() {
         {/* Sign In page route*/}
         <Route path="/signin" element={<SignIn />} />
         {/* Redirects base URL (/) to /signin */}
-        
-        {/* Dashboard route */}
-        <Route path="/dashboard" element={<Dashboard />} />
-        
         <Route path="/" element={<Navigate to="/signin" replace />} />
 
         <Route
@@ -54,6 +57,20 @@ function App() {
           element={<ProfilePage/>}
         />
         <Route path="/partnerwithus" element={<PartnerSignup />} />
+        {/* Dashboard route */}
+        <Route path="/dashboard" element={<Dashboard />} />
+        {/* License Inventory route */}
+        <Route path="/licenseinventory" element={<LicenseInventory />} />
+
+        {/* Vendor Dashboard route */}
+        <Route path="/vendordashboard" element={<VendorDashboard />} />
+         {/* Subscription Plan route */}
+        <Route path="/subscriptionplan" element={<SubscriptionPlan />} />
+        {/* Assigned Clients route */}
+        <Route path="/assignedclients" element={<AssignedClients />} />
+        {/* Add-on Plans Route */}
+        <Route path="/addonplans" element={<AddonPlan />} />
+    
       </Routes>
     </BrowserRouter>
   )

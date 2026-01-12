@@ -105,7 +105,6 @@ const handleLogin = async () => {
   }
 };
 
-
 /* Handle signup button click for the sign up form  */
 const handleSignup = async () => {
   // Check OTP verification first

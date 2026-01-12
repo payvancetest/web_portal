@@ -1,9 +1,13 @@
 /* In src/components/common/pagecontainer/PageContainer.css */
 .page-container {
   padding: 2rem;
-  height: 100%; /* Subtract padding */
+  height: 100%;
+  /* Subtract padding */
   background-color: var(--bg-secondary);
-  box-sizing: border-box; /* Include padding in height calculation */
+  box-sizing: border-box;
+  /* Include padding in height calculation */
+  /* keep the width for page container 100% */
+  width: 100%;
 
 }
 body {
