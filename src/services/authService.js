@@ -5,6 +5,7 @@ export const AUTH_KEYS = {
   ACCESS_TOKEN: "accessToken",
   ROLE_ID: "roleId",
   REDIRECT_URL: "redirectUrl",
+  USER_ID: "userId",
 };
 
 // ======================================
@@ -24,6 +25,7 @@ export const setAuthData = (data) => {
 export const getAccessToken = () => localStorage.getItem(AUTH_KEYS.ACCESS_TOKEN);
 export const getRoleId = () => localStorage.getItem(AUTH_KEYS.ROLE_ID);
 export const getRedirectUrl = () => localStorage.getItem(AUTH_KEYS.REDIRECT_URL);
+export const getUserId = () => localStorage.getItem(AUTH_KEYS.USER_ID);
 
 // ======================================
 // CLEAR AUTH DATA

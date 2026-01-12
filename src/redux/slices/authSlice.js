@@ -4,6 +4,7 @@ import {
   getAccessToken,
   getRoleId,
   getRedirectUrl,
+  getUserId,
   clearAuthData,
 } from "../../utils/storage";
 
@@ -28,6 +29,7 @@ export const login = createAsyncThunk(
 const initialState = {
   accessToken: getAccessToken(),
   roleId: getRoleId(),
+  userId: getUserId(),
   redirectUrl: getRedirectUrl(),
   isAuthenticated: !!getAccessToken(),
   loading: false,
@@ -45,6 +47,7 @@ const authSlice = createSlice({
       clearAuthData();
       state.accessToken = null;
       state.roleId = null;
+      state.userId = null;
       state.redirectUrl = null;
       state.isAuthenticated = false;
       state.error = null;
@@ -58,11 +61,12 @@ const authSlice = createSlice({
         state.error = null;
       })
       .addCase(login.fulfilled, (state, action) => {
-        const { accessToken, roleId, redirectUrl } = action.payload;
+        const { accessToken, roleId, redirectUrl, userId } = action.payload;
 
         state.loading = false;
         state.accessToken = accessToken;
         state.roleId = roleId;
+        state.userId = userId;
         state.redirectUrl = redirectUrl;
         state.isAuthenticated = true;
       })

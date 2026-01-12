@@ -5,12 +5,13 @@ export const AUTH_KEYS = {
   ACCESS_TOKEN: "accessToken",
   ROLE_ID: "roleId",
   REDIRECT_URL: "redirectUrl",
+  USER_ID: "userId",
 };
 
 // ======================================
 // SET AUTH DATA
 // ======================================
-export const setAuthData = ({ accessToken, roleId, redirectUrl }) => {
+export const setAuthData = ({ accessToken, roleId, redirectUrl, userId }) => {
   if (accessToken) {
     localStorage.setItem(AUTH_KEYS.ACCESS_TOKEN, accessToken);
   }
@@ -21,6 +22,10 @@ export const setAuthData = ({ accessToken, roleId, redirectUrl }) => {
 
   if (redirectUrl) {
     localStorage.setItem(AUTH_KEYS.REDIRECT_URL, redirectUrl);
+  }
+
+  if (userId) {
+    localStorage.setItem(AUTH_KEYS.USER_ID, userId);
   }
 };
 
@@ -35,6 +40,9 @@ export const getRoleId = () =>
 
 export const getRedirectUrl = () =>
   localStorage.getItem(AUTH_KEYS.REDIRECT_URL);
+
+export const getUserId = () =>
+  localStorage.getItem(AUTH_KEYS.USER_ID);
 
 // ======================================
 // CLEAR AUTH DATA (LOGOUT)

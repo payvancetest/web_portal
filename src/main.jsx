@@ -5,6 +5,8 @@ import App from "./App.jsx";
 import store from "./redux/store"; 
 import "./index.css";
 import { ThemeProvider } from './context/ThemeContext.jsx'
+import "./styles/formLayout.css";
+
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
