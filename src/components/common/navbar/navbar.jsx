@@ -52,6 +52,13 @@ const Navbar = ({ isSidebarCollapsed }) => {
         menuItems: ['Vendor Discount', 'Offer Management', 'Referral Configuration']
       };
     }
+    // Add-on Plans page menu items
+    if (location.pathname === '/addonplans') {
+      return {
+        title: 'Add-on Plans',
+        menuItems: ['Subscription Plans', 'Add-on Plans']
+      };
+    }
     return {
       title: 'Dashboard',
       menuItems: []
