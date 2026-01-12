@@ -128,12 +128,16 @@ const ProfilePage = () => {
     }
 
     try {
-      await profileServices.createOrUpdateProfile(payload);
+      const res = await profileServices.createOrUpdateProfile(payload);
+      if (res?.data?.success === false) {
+        toast.error(res.data.message || "Profile submission failed");
+        return;
+      }
       toast.success("Profile data submitted successfully");
-    } catch (error) {
-      toast.error("Failed to submit profile data");
-    }
-  };
+          } catch (error) {
+            toast.error("Failed to submit profile data");
+          }
+        };
 
 return (
     <div className="form-page">
