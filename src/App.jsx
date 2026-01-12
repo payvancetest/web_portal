@@ -30,6 +30,9 @@ import OfferManagement from './pages/superadmin/discount&offers/OfferManagement.
 
 // Referral Configuration component
 import RefferalConfig from './pages/superadmin/discount&offers/RefferalConfig.jsx'
+import CADashboard from './pages/ca/dashboard/CADashboard.jsx';
+import RedemptionPending from './pages/ca/redemptionpending/RedemptionPending.jsx';
+import Redemption from './pages/ca/redemption/Redemption.jsx';
 
 
 /**
@@ -100,7 +103,12 @@ function App() {
         <Route path="/assignedclients" element={<AssignedClients />} />
         {/* Add-on Plans Route */}
         <Route path="/addonplans" element={<AddonPlan />} />
-    
+         {/* CA Dashboard route */}
+        <Route path="/cadashboard" element={<CADashboard/>} />
+        {/* Redemption Pending route */}
+        <Route path="/redemption/pending" element={<RedemptionPending />} />
+        {/* Redemption route */}
+        <Route path="/redemption" element={<Redemption />} />
       </Routes>
     </BrowserRouter>
   )

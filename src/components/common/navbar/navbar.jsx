@@ -17,6 +17,15 @@ const Navbar = ({ isSidebarCollapsed }) => {
 
   // Determine page title and menu items based on current path
   const getPageConfig = () => {
+     if (
+    location.pathname === '/redemption' ||
+    location.pathname === '/redemption/pending'
+  ) {
+    return {
+      title: 'Redemption',
+      menuItems: ['Redemption', 'Pending'],
+    };
+  }
     if (location.pathname === '/subscriptionplan') {
       return {
         title: 'Subscription Plans',
@@ -69,6 +78,8 @@ const Navbar = ({ isSidebarCollapsed }) => {
 
   // Determine active menu item based on current path
   const getActiveMenuItem = () => {
+    if (location.pathname === '/redemption') return 'Redemption';
+    if (location.pathname === '/redemption/pending') return 'Pending';
     if (location.pathname === '/subscriptionplan') return 'Subscription Plans';
     if (location.pathname === '/addonplans') return 'Add-on Plans';
     if (location.pathname === '/vendordiscount') return 'Vendor Discount';
@@ -88,7 +99,14 @@ const Navbar = ({ isSidebarCollapsed }) => {
   const handleMenuClick = (item) => {
     if (item === 'Dashboard') {
       navigate('/dashboard');
-    } else if (item === 'Subscription Plans') {
+    }
+     else if (item === 'Redemption') {
+    navigate('/redemption');
+   } 
+    else if (item === 'Pending') {
+      navigate('/redemption/pending');
+    }  
+    else if (item === 'Subscription Plans') {
       navigate('/subscriptionplan');
     } else if (item === 'Add-on Plans') {
       navigate('/addonplans');
