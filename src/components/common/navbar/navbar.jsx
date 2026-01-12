@@ -7,7 +7,7 @@ import ThemeDropdown from '../themedropdown/ThemeDropdown';
 // import theme context
 import { useTheme } from '../../../context/ThemeContext';
 // import navbar css
-import './Navbar.css';
+import './navbar.css';
 
 const Navbar = ({ isSidebarCollapsed }) => {
   const location = useLocation();
