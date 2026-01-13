@@ -34,38 +34,7 @@ const RedemptionPending = () => {
   const [loading, setLoading] = useState(false);
   const [selectedRows, setSelectedRows] = useState([]);
 
-  /* ---------------------------
-     Table columns
-  ---------------------------- */
-  const columns = useMemo(
-    () => [
-      {
-        field: "referralId",
-        headerName: "Referral ID",
-      },
-      {
-        field: "clientName",
-        headerName: "Client Name",
-      },
-      {
-        field: "amount",
-        headerName: "Amount",
-        renderCell: (row) => `₹${row.amount?.toLocaleString()}`,
-      },
-      {
-        field: "earnedDate",
-        headerName: "Earned Date",
-      },
-      {
-        field: "status",
-        headerName: "Status",
-        renderCell: (row) => (
-          <span className="status-badge available">Available</span>
-        ),
-      },
-    ],
-    []
-  );
+
 
   /* ---------------------------
      Fetch data
@@ -139,7 +108,6 @@ const RedemptionPending = () => {
         <div className="redemption-table-card">
           <DataTable
             data={tableData}
-            columns={columns}
             fetchData={fetchData}
             loading={loading}
             selectableRows

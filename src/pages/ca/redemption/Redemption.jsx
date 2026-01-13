@@ -48,7 +48,7 @@ const Redemption = () => {
         sortDir: sortOrder || 'desc',
 
         // Map DataTable filters → API filters
-        ...(filters?.status && { status: filters.status }),
+        ...(filters?.search && { status: filters.status }),
         ...(filters?.search && { referredTenantName: filters.search }),
       };
 
@@ -63,7 +63,7 @@ const Redemption = () => {
         size: data?.size || 10,
       });
     } catch (error) {
-      console.error('Error fetching redemption list:', error);
+      toast.error('Error fetching redemption list:', error);
       setTableData({
         content: [],
         totalElements: 0,
