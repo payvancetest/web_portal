@@ -114,10 +114,13 @@ pipeline {
                 script {
                     def containerName = "${IMAGE_NAME}-${BRANCH_NAME}"
                     sh """
-                        echo "Deploying FE container..."
-                        docker compose -f docker-compose.${BRANCH_NAME}.yml down || true
-                        echo "Removing existing container: ${containerName}"
+                        echo "Stopping old container if exists..."
+                        docker stop ${containerName} || true
+
+                        echo "Removing old container if exists..."
                         docker rm ${containerName} || true
+
+                        echo "Starting new container..."
                         docker compose -f docker-compose.${BRANCH_NAME}.yml up -d
                     """
                 }
