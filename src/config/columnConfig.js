@@ -82,3 +82,15 @@ export const OFFER_MANAGEMENT_COLUMNS = [
   { accessorKey: 'maxUses', header: 'Max Uses', type: 'integer', sortable: true, filterable: true, width: 100 },
   { accessorKey: 'status', header: 'Status', type: 'text', sortable: true, filterable: true, width: 100 },
 ];
+
+// ======================================
+// REDEMPTION COLUMN
+// ======================================
+export const REDEMPTION_COLUMNS = [
+  { accessorKey: 'referredTenantId', header: 'Tenant ID', type: 'integer', sortable: true, filterable: true, width: 20 },
+  { accessorKey: 'referredTenantName', header: 'Referred Tenant Name', type: 'text', sortable: true, filterable: true, width: 220 },
+  { accessorKey: 'rewardedAmount', header: 'Reward Amount', type: 'amount', sortable: true, filterable: true, width: 10 },
+  { accessorKey: 'status', header: 'Status', type: 'status', sortable: true, filterable: true, width: 120 },
+  { accessorKey: 'createdAt', header: 'Created At', type: 'date', sortable: true, filterable: true, width: 150 },
+];
+

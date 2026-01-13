@@ -19,7 +19,7 @@ import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { authServices } from "../services/apiService";
 
-const RESEND_TIME = 120;
+const RESEND_TIME = 60;
 
 const useOtp = () => {
   const [otp, setOtp] = useState(Array(6).fill(""));

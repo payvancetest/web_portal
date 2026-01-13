@@ -86,6 +86,7 @@ const handleSignup = async () => {
     phone: mobileNumber,
     email: email,
     password: password,
+    orgName: "payvance"
   };
   try {
     const response = await authServices.signup(payload);

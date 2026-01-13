@@ -18,7 +18,7 @@ export const login = createAsyncThunk(
       const response = await loginUser(username, password);
       return response;
     } catch (error) {
-      return rejectWithValue(error?.message || "Login failed");
+      return rejectWithValue(error || "Login failed");
     }
   }
 );

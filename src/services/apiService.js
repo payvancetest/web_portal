@@ -189,6 +189,28 @@ export const vendorLicenseServices = {
 };
 
 // ======================================
+// COUPON / OFFER SERVICES
+// ======================================
+export const caServices = {
+  redemption: (params = {}) => {
+  const queryParams = new URLSearchParams();
+
+  if (params.page !== undefined) queryParams.append('page', params.page);
+  if (params.size !== undefined) queryParams.append('size', params.size);
+  if (params.sortBy) queryParams.append('sortBy', params.sortBy);
+  if (params.sortDir) queryParams.append('sortDir', params.sortDir);
+
+  // Filters
+  if (params.status) queryParams.append('status', params.status);
+  if (params.referredTenantName) queryParams.append('referredTenantName', params.referredTenantName);
+
+  const url = `${API_ENDPOINTS.CA.REDEMPTION}?${queryParams.toString()}`;
+  return api.get(url);
+},
+
+};
+
+// ======================================
 // DEFAULT EXPORT (optional)
 // ======================================
 export default api;

@@ -69,7 +69,7 @@ const ProfilePage = () => {
     let payload = {
       userId,
       roleId: selectedRoleId,
-      status: "INACTIVE",
+      status: "REJECTED",
    
       /* Vendor */
       name: vendorData.businessName || "",
@@ -112,7 +112,6 @@ const ProfilePage = () => {
     if (showCA) {
       payload = {
         ...payload,
-        caDetails: {
           name: caData.name || "",
           email: caData.email || "",
           phone: caData.phone || "",
@@ -123,7 +122,6 @@ const ProfilePage = () => {
           firmName: caData.firmName || "",
           icaiMemberNo: caData.icaiMemberNo || "",
           aadharNo: caData.aadharNo || "",
-        },
       };
     }
 

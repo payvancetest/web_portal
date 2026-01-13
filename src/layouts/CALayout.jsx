@@ -1,14 +1,24 @@
-import React, { useState, useEffect } from 'react';
+/**
+ * Copyright: © 2025 Payvance Innovation Pvt. Ltd.
+ *
+ * Organization: Payvance Innovation Pvt. Ltd.
+ *
+ * This is unpublished, proprietary, confidential source code of Payvance Innovation Pvt. Ltd.
+ * Payvance Innovation Pvt. Ltd. retains all title to and intellectual property rights in these materials.
+ *
+ **/
 
-// Import the Navbar component
+/**
+ *
+ * author                version        date        change description
+ * Neha Tembhe           1.0.0         13/01/2026   CA layout component
+ *
+ **/
+import { useState, useEffect } from 'react';
 import Navbar from '../components/common/navbar/navbar';
-// Import the PageContainer component
 import PageContainer from '../components/common/pagecontainer/PageContainer';
-// Imported the MainScreenContainer component
 import MainScreenContainer from '../components/common/mainscreencontainer/MainScreenContainer';
-// Import the Footer component
 import Footer from '../components/common/footer/Footer';
-// Import the common layout styles
 import './CommonLayout.css';
 import CASidebar from '../components/common/sidebar/casidebar/CASidebar';
 

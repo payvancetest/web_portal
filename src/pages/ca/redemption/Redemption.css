@@ -1,26 +1,13 @@
-/* src/pages/redemption/Redemption.css */
 
 .redemption-page {
   padding: 20px;
 }
 
-.redemption-card {
-  background: var(--card-bg, #ffffff);
-  border: 1px solid #e5e7eb;
+.redemption-table-card {
+  background: var(--card-bg);
   border-radius: 12px;
   padding: 16px;
-  margin-top: 1%;
+  box-shadow: var(--card-shadow);
 }
 
-/* Status badge */
-.status {
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 500;
-}
 
-.status.available {
-  background-color: #dcfce7;
-  color: #15803d;
-}
