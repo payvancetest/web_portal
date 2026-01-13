@@ -114,10 +114,10 @@ pipeline {
                 script {
                     def containerName = "${IMAGE_NAME}-${BRANCH_NAME}"
                     sh """
-                        echo "Stopping old container if exists..."
+                        echo "Stopping old container if exists...."
                         docker stop ${containerName} || true
 
-                        echo "Removing old container if exists..."
+                        echo "Removing old container if exists...."
                         docker rm ${containerName} || true
 
                         echo "Starting new container..."
