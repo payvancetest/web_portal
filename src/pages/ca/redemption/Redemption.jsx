@@ -80,13 +80,13 @@ const Redemption = () => {
 
   return (
     <CALayout>
-      <div className="redemption-page">
+      <div className="redemption-content">
         <PageHeader
           title="Redemption"
           subtitle="View your referral reward redemptions"
         />
 
-        <div className="redemption-table-card">
+        <div className="redemption-table">
           <DataTable
             data={tableData}
             columns={REDEMPTION_COLUMNS}
