@@ -17,5 +17,10 @@ services:
         VITE_VERSION: ${VITE_VERSION}
     image: 172.16.1.225:5000/web_portal_fe:${VERSION}
     ports:
-      - "3002:3000"
+      - "3003:3000"
+    networks:
+      - web_portal_shared
     restart: unless-stopped
+networks:
+  web_portal_shared:
+    external: true

@@ -27,15 +27,15 @@ pipeline {
                     echo "Detected branch: ${BRANCH_NAME}"
 
                     if (BRANCH_NAME == "dev") {
-                        PORT = 3000
+                        PORT = 3001
                         API_URL = "http://172.16.1.225:8090"
                         BASE_PATH = "/dev/"
                     } else if (BRANCH_NAME == "test") {
-                        PORT = 3001
+                        PORT = 3002
                         API_URL = "http://172.16.1.225:8091"
                         BASE_PATH = "/test/"
                     } else if (BRANCH_NAME == "demo") {
-                        PORT = 3002
+                        PORT = 3003
                         API_URL = "http://172.16.1.225:8092"
                         BASE_PATH = "/demo/"
                     } else {
@@ -112,9 +112,15 @@ pipeline {
         stage('Deploy Container') {
             steps {
                 script {
+                    def containerName = "${IMAGE_NAME}-${BRANCH_NAME}"
                     sh """
-                        echo "Deploying FE container..."
-                        docker compose -f docker-compose.${BRANCH_NAME}.yml down || true
+                        echo "Stopping old container if exists...."
+                        docker stop ${containerName} || true
+
+                        echo "Removing old container if exists...."
+                        docker rm ${containerName} || true
+
+                        echo "Starting new container..."
                         docker compose -f docker-compose.${BRANCH_NAME}.yml up -d
                     """
                 }

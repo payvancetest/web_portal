@@ -14,9 +14,9 @@ React Demo Container (Port 3000) → /demo path → Backend 8092
 
 | Environment | Container Port | Host Port | URL | Base Path | Backend URL |
 |------------|----------------|-----------|-----|-----------|-------------|
-| Dev | 3000 | 3000 | http://172.16.1.225:3000/dev/ | /dev/ | http://172.16.1.225:8090 |
-| Test | 3000 | 3001 | http://172.16.1.225:3001/test/ | /test/ | http://172.16.1.225:8091 |
-| Demo | 3000 | 3002 | http://172.16.1.225:3002/demo/ | /demo/ | http://172.16.1.225:8092 |
+| Dev | 3000 | 3001 | http://172.16.1.225:3001/dev/ | /dev/ | http://172.16.1.225:8090 |
+| Test | 3000 | 3002 | http://172.16.1.225:3002/test/ | /test/ | http://172.16.1.225:8091 |
+| Demo | 3000 | 3003 | http://172.16.1.225:3003/demo/ | /demo/ | http://172.16.1.225:8092 |
 
 ## 🐳 Local Development
 
@@ -100,7 +100,7 @@ cd web_portal
 docker-compose -f docker-compose.dev.yml up --build
 
 # 3. Access application
-open http://localhost:3000/dev/
+open http://localhost:3001/dev/
 ```
 
 ## 🔄 Deployment Process
@@ -114,17 +114,17 @@ open http://localhost:3000/dev/
 ## 📡 Full-Stack Integration
 
 ### Development Environment:
-- **Frontend**: `http://172.16.1.225:3000/dev/`
+- **Frontend**: `http://172.16.1.225:3001/dev/`
 - **Backend**: `http://172.16.1.225:8090`
 - **Registry**: `172.16.1.225:5000`
 
 ### Testing Environment:
-- **Frontend**: `http://172.16.1.225:3001/test/`
+- **Frontend**: `http://172.16.1.225:3002/test/`
 - **Backend**: `http://172.16.1.225:8091`
 - **Registry**: `172.16.1.225:5000`
 
 ### Demo Environment:
-- **Frontend**: `http://172.16.1.225:3002/demo/`
+- **Frontend**: `http://172.16.1.225:3003/demo/`
 - **Backend**: `http://172.16.1.225:8092`
 - **Registry**: `172.16.1.225:5000`
 
