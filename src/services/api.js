@@ -50,6 +50,10 @@ export const API_ENDPOINTS = {
   COUPONS: {
     UPSERT: "/api/super-admin/coupons",
     LIST: "/api/super-admin/coupons"
+  },
+
+   CA: {
+    REDEMPTION: "/api/ca/referrals/redemptions",
   }
 
 

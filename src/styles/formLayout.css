@@ -183,7 +183,7 @@
   transition: opacity 0.2s ease;
   min-width: 140px;
   height: 44px;
-  margin-right: -1000px;
+  margin-right: -550%;
 }
 
 .profile-footer button:hover:not(:disabled) {

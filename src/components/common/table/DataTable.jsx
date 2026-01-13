@@ -53,7 +53,7 @@ const DataTable = ({
         if (col.type === 'date') {
           return formatDate(value);
         } else if (['integer', 'float', 'double'].includes(col.type)) {
-          return <div style={{ textAlign: 'right' }}>{formatNumber(value, col.type)}</div>;
+          return <div style={{ textAlign: 'left' }}>{formatNumber(value, col.type)}</div>;
         } else if (col.type === 'amount') {
           return (
             <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold' }}>

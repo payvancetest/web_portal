@@ -14,5 +14,7 @@ export {
   // referral program columns
   REFERRAL_PROGRAM_COLUMNS,
   // offer management columns
-  OFFER_MANAGEMENT_COLUMNS
+  OFFER_MANAGEMENT_COLUMNS,
+  // redemption column
+  REDEMPTION_COLUMNS
 } from '../../../config/columnConfig';

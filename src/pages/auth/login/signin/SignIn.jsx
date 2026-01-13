@@ -99,10 +99,10 @@ const handleLogin = async () => {
     if (roleId === 2 || roleId === 1) {
       navigate("/dashboard");
     } else {
-      navigate("/profile");
+      navigate("/cadashboard");
     }
   } catch (error) {
-    toast.error("Login failed. Please check your credentials.");
+    toast.error(error);
   }
 };
 

@@ -34,7 +34,7 @@
 
 .password-wrapper {
  position: relative;
- width: 318px;
+ width: 329px;
 } 
 /* ✅ Make valid rules turn green */
 .validation-box li.valid {
@@ -44,7 +44,7 @@
 }
 
 
-/* 🔑 Password Input */
+/* Password Input */
 .password-input {
   display: flex;
   align-items: center;

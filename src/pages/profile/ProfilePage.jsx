@@ -69,7 +69,7 @@ const ProfilePage = () => {
     let payload = {
       userId,
       roleId: selectedRoleId,
-      status: "INACTIVE",
+      status: "REJECTED",
    
       /* Vendor */
       name: vendorData.businessName || "",
@@ -112,7 +112,6 @@ const ProfilePage = () => {
     if (showCA) {
       payload = {
         ...payload,
-        caDetails: {
           name: caData.name || "",
           email: caData.email || "",
           phone: caData.phone || "",
@@ -123,17 +122,20 @@ const ProfilePage = () => {
           firmName: caData.firmName || "",
           icaiMemberNo: caData.icaiMemberNo || "",
           aadharNo: caData.aadharNo || "",
-        },
       };
     }
 
     try {
-      await profileServices.createOrUpdateProfile(payload);
+      const res = await profileServices.createOrUpdateProfile(payload);
+      if (res?.data?.success === false) {
+        toast.error(res.data.message || "Profile submission failed");
+        return;
+      }
       toast.success("Profile data submitted successfully");
-    } catch (error) {
-      toast.error("Failed to submit profile data");
-    }
-  };
+          } catch (error) {
+            toast.error("Failed to submit profile data");
+          }
+        };
 
 return (
     <div className="form-page">
