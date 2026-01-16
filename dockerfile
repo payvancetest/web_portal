@@ -1,26 +1,12 @@
-# Simple React container without nginx
-FROM node:20-alpine
-
-# Set working directory
+FROM node:20-alpine AS build
 WORKDIR /app
-
-# Copy package.json and package-lock.json
 COPY package*.json ./
-
-# Install dependencies
-RUN npm install
-
-# Copy all source files
+RUN npm ci
 COPY . .
-
-# Build React app
 RUN npm run build
 
-# Expose port 3000
-EXPOSE 3000
-
-# Serve built app with a simple static server
-RUN npm install -g serve
-
-# Command to run app
-CMD ["serve", "-s", "dist", "-l", "3000"]
+FROM nginx:alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx","-g","daemon off;"]
