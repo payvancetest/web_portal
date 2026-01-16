@@ -25,4 +25,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/testing1003/web-portal:${{ github.ref_name }}
+          tags: ghcr.io/payvancetest/web-portal:${{ github.ref_name }}
